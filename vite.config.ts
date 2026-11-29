@@ -1,0 +1,28 @@
+/// <reference types="vitest/config" />
+import { fileURLToPath, URL } from "node:url";
+import { defineConfig } from "vite";
+import { reactRouter } from "@react-router/dev/vite";
+import { reactCompilerPreset } from "@vitejs/plugin-react";
+import babel from "@rolldown/plugin-babel";
+
+export default defineConfig({
+  // React Router's plugin handles React itself. The React Compiler runs through Babel,
+  // as on the JWT Validator site.
+  // Vitest sets VITEST. Without React Router's dev server, the hot-reload code that its
+  // plugin adds to each page fails with "can't detect preamble", so tests run without it.
+  plugins: [
+    !process.env.VITEST && reactRouter(),
+    babel({ presets: [reactCompilerPreset()] }),
+  ],
+  resolve: {
+    alias: {
+      "@": fileURLToPath(new URL("./src", import.meta.url)),
+    },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./src/test/setup.ts"],
+    // Component tests sit beside their components.
+    include: ["src/**/*.test.{ts,tsx}"],
+  },
+});

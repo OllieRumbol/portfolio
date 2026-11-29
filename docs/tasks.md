@@ -2,7 +2,7 @@
 
 > **What this document is for:** It answers *what do we do next?* It splits the approved design into small, verifiable steps and tracks progress against them.
 
-Last updated: 2026-11-26
+Last updated: 2026-11-29
 
 Tests are numbered as in plan section 7.2. A task that adds a test makes it pass for the pages that exist at that point. Later tasks keep it passing.
 
@@ -28,6 +28,12 @@ Base branch: release/redesign
     - The local `.claude/launch.json` runs `npm run dev` on the new port.
   - Verify: `npm ci && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm outdated`
   - Notes:
+    - Node: the machine had 24.19 (plan risk 1). The owner installed Node 26 on 2026-11-29 (v26.13.1). An old global npm 10.7.0 hid the bundled npm 11.20.0, and the owner approved its removal.
+    - Packages outside the `Done when` list: `@react-router/node` and `isbot`, because React Router's default server entry imports them for pre-rendering. `@vitejs/plugin-react` only for `reactCompilerPreset`: in framework mode, React Router's own plugin handles React.
+    - Vitest runs without React Router's plugin. Its hot-reload code fails in tests with "can't detect preamble" (`vite.config.ts`).
+    - `npm outdated` lists only TypeScript 7.0.2, which plan 6 allows. Its exit code is 1 for that reason.
+    - Prettier ignores `/.claude` (local, untracked) and `/.vscode`, whose old `prop-types` snippets file is not on the delete list. Owner to decide if it goes.
+    - Carried forward: no favicon now that `public/` is gone, and no task adds one. Raised with the owner. `README.md` still has the Create React App text: T4. `basename`, `prerender` and the other pages: T2. Test 25 (no Articles or CV route): T2. The testimonials fixture from the git history (`f8a8089`): T6.
 
 - [ ] **T2 — Pre-render every page under /portfolio/ and prove it**
   - Refs: spec 4.1 defect 4, spec 5.1, spec 6.1.7 items 1, 2, 4 and 5, spec 6.2, spec 6.7; plan 1.1, plan 2, plan 3.5 (build and routing, page addresses, old addresses, unknown addresses), plan 7.1, plan 9 risks 2 and 9
@@ -309,4 +315,4 @@ Goal: The new site is live, and the old deployment is gone.
 
 ## Blocked
 
-- Phase 1 waits for `release/redesign`, which is created from `main` after the pull request for this file merges.
+None. `release/redesign` was created from `main` on 2026-11-29.
