@@ -7,8 +7,9 @@
 
 # test output
 /coverage
-playwright-report/
-test-results/
+
+# local Claude Code settings, never committed
+/.claude
 
 # misc
 .DS_Store
