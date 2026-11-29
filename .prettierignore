@@ -1,0 +1,6 @@
+build
+.react-router
+/docs
+/.vscode
+/.claude
+package-lock.json

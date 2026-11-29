@@ -2,9 +2,11 @@
 
 > **What this document is for:** It answers *what do we do next?* It splits the approved design into small, verifiable steps and tracks progress against them.
 
-Last updated: 2026-11-26
+Last updated: 2026-11-29
 
 Tests are numbered as in plan section 7.2. A task that adds a test makes it pass for the pages that exist at that point. Later tasks keep it passing.
+
+**`npm outdated` in a Verify** passes when it lists only `typescript`, which plan section 3.5 holds at 6.0. Its exit code is then 1. Any other package listed is a failure. The owner chose this on 2026-11-29.
 
 **The page checks** are tests 2, 3, 7, 8, 9, 11, 12 and 27 to 30. From T10 on, each task makes them pass for its part of the site, in every state that part has.
 
@@ -15,7 +17,7 @@ Base branch: release/redesign
 
 `release/redesign` is created from `main` after the pull request for this file merges (plan section 1.1, option A).
 
-- [ ] **T1 — Replace the old app with the new toolchain**
+- [x] **T1 — Replace the old app with the new toolchain**
   - Refs: spec 3, spec 4.1 defects 7 and 9, spec 6.1.1, spec 6.1.8 item 7, spec 8 assumption 7; plan 2, plan 3.1, plan 3.2, plan 3.5 (TypeScript), plan 6 (dependencies), plan 8.2, plan 9 risk 1
   - Depends on: —
   - Done when:
@@ -28,6 +30,11 @@ Base branch: release/redesign
     - The local `.claude/launch.json` runs `npm run dev` on the new port.
   - Verify: `npm ci && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm outdated`
   - Notes:
+    - Evidence: pull request #14. Node 26.13.1 installed by the owner on 2026-11-29 (plan risk 1), with npm 11.20.0.
+    - Extra packages: `@react-router/node` and `isbot` (React Router's default server entry imports them), and `@vitejs/plugin-react` only for `reactCompilerPreset`.
+    - Vitest runs without React Router's plugin, whose hot-reload code fails in tests (`vite.config.ts`).
+    - `npm outdated` lists only TypeScript 7, which passes (see the note at the top).
+    - Carried forward: favicon (no task yet, raised with the owner), README (T4), `prerender` and test 25 (T2), the testimonials fixture from `f8a8089` (T6).
 
 - [ ] **T2 — Pre-render every page under /portfolio/ and prove it**
   - Refs: spec 4.1 defect 4, spec 5.1, spec 6.1.7 items 1, 2, 4 and 5, spec 6.2, spec 6.7; plan 1.1, plan 2, plan 3.5 (build and routing, page addresses, old addresses, unknown addresses), plan 7.1, plan 9 risks 2 and 9
@@ -309,4 +316,4 @@ Goal: The new site is live, and the old deployment is gone.
 
 ## Blocked
 
-- Phase 1 waits for `release/redesign`, which is created from `main` after the pull request for this file merges.
+None. `release/redesign` was created from `main` on 2026-11-29.
