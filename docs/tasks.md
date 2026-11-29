@@ -6,6 +6,8 @@ Last updated: 2026-11-29
 
 Tests are numbered as in plan section 7.2. A task that adds a test makes it pass for the pages that exist at that point. Later tasks keep it passing.
 
+**`npm outdated` in a Verify** passes when it lists only `typescript`, which plan section 3.5 holds at 6.0. Its exit code is then 1. Any other package listed is a failure. The owner chose this on 2026-11-29.
+
 **The page checks** are tests 2, 3, 7, 8, 9, 11, 12 and 27 to 30. From T10 on, each task makes them pass for its part of the site, in every state that part has.
 
 ## Phase 1 — Foundation
@@ -31,7 +33,7 @@ Base branch: release/redesign
     - Evidence: pull request #14. Node 26.13.1 installed by the owner on 2026-11-29 (plan risk 1), with npm 11.20.0.
     - Extra packages: `@react-router/node` and `isbot` (React Router's default server entry imports them), and `@vitejs/plugin-react` only for `reactCompilerPreset`.
     - Vitest runs without React Router's plugin, whose hot-reload code fails in tests (`vite.config.ts`).
-    - `npm outdated` exits 1 with only TypeScript 7 listed, which plan 6 allows.
+    - `npm outdated` lists only TypeScript 7, which passes (see the note at the top).
     - Carried forward: favicon (no task yet, raised with the owner), README (T4), `prerender` and test 25 (T2), the testimonials fixture from `f8a8089` (T6).
 
 - [ ] **T2 — Pre-render every page under /portfolio/ and prove it**
