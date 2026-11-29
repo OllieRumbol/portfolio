@@ -15,7 +15,7 @@ Base branch: release/redesign
 
 `release/redesign` is created from `main` after the pull request for this file merges (plan section 1.1, option A).
 
-- [ ] **T1 — Replace the old app with the new toolchain**
+- [x] **T1 — Replace the old app with the new toolchain**
   - Refs: spec 3, spec 4.1 defects 7 and 9, spec 6.1.1, spec 6.1.8 item 7, spec 8 assumption 7; plan 2, plan 3.1, plan 3.2, plan 3.5 (TypeScript), plan 6 (dependencies), plan 8.2, plan 9 risk 1
   - Depends on: —
   - Done when:
@@ -28,12 +28,11 @@ Base branch: release/redesign
     - The local `.claude/launch.json` runs `npm run dev` on the new port.
   - Verify: `npm ci && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build && npm outdated`
   - Notes:
-    - Node: the machine had 24.19 (plan risk 1). The owner installed Node 26 on 2026-11-29 (v26.13.1). An old global npm 10.7.0 hid the bundled npm 11.20.0, and the owner approved its removal.
-    - Packages outside the `Done when` list: `@react-router/node` and `isbot`, because React Router's default server entry imports them for pre-rendering. `@vitejs/plugin-react` only for `reactCompilerPreset`: in framework mode, React Router's own plugin handles React.
-    - Vitest runs without React Router's plugin. Its hot-reload code fails in tests with "can't detect preamble" (`vite.config.ts`).
-    - `npm outdated` lists only TypeScript 7.0.2, which plan 6 allows. Its exit code is 1 for that reason.
-    - Outside the list: `package.json` version 2.0.0 for the rebuild, and `/.claude` (local settings) in `.gitignore`. Prettier ignores `/.claude` and `/.vscode`, whose old `prop-types` snippets file is not on the delete list. Owner to decide if it goes.
-    - Carried forward: no favicon now that `public/` is gone, and no task adds one. Raised with the owner. `README.md` still has the Create React App text: T4. `basename`, `prerender` and the other pages: T2. Test 25 (no Articles or CV route): T2. The testimonials fixture from the git history (`f8a8089`): T6.
+    - Evidence: pull request #14. Node 26.13.1 installed by the owner on 2026-11-29 (plan risk 1), with npm 11.20.0.
+    - Extra packages: `@react-router/node` and `isbot` (React Router's default server entry imports them), and `@vitejs/plugin-react` only for `reactCompilerPreset`.
+    - Vitest runs without React Router's plugin, whose hot-reload code fails in tests (`vite.config.ts`).
+    - `npm outdated` exits 1 with only TypeScript 7 listed, which plan 6 allows.
+    - Carried forward: favicon (no task yet, raised with the owner), README (T4), `prerender` and test 25 (T2), the testimonials fixture from `f8a8089` (T6).
 
 - [ ] **T2 — Pre-render every page under /portfolio/ and prove it**
   - Refs: spec 4.1 defect 4, spec 5.1, spec 6.1.7 items 1, 2, 4 and 5, spec 6.2, spec 6.7; plan 1.1, plan 2, plan 3.5 (build and routing, page addresses, old addresses, unknown addresses), plan 7.1, plan 9 risks 2 and 9
