@@ -6,6 +6,9 @@ import { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 
 export default defineConfig({
+  // The address of the built scripts, styles and fonts, as on the JWT Validator site
+  // (plan section 2). React Router's basename does not set it.
+  base: "/portfolio/",
   // React Router's plugin handles React itself. The React Compiler runs through Babel,
   // as on the JWT Validator site.
   // Vitest sets VITEST. Without React Router's dev server, the hot-reload code that its

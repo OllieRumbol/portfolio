@@ -50,6 +50,14 @@ Base branch: release/redesign
     - `docs/adr/0001-pre-rendered-pages-on-github-pages.md` records the decision in plan section 1.1.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm outdated`
   - Notes:
+    - The owner approved three plan changes on 2026-11-30: section 3.5 "Build and routing" (the `buildEnd` move) and "Old addresses" (the script in every page's `<head>`), and risk 2 (the page's own 404 status in the console).
+    - The owner approved a fourth plan change on 2026-11-30, after the reviews: section 6 "Untrusted HTML" allows `dangerouslySetInnerHTML` only for the fixed inline scripts in `root.tsx` (old addresses and theme).
+    - React Router 8.5.3 writes each pre-rendered page under the basename, in `build/client/portfolio/`, while Vite writes the scripts to `build/client/assets`. The `buildEnd` hook in `react-router.config.ts` moves the pages up to `build/client` and renames `404/index.html` to `404.html`. ADR 0001 records it (plan risk 2).
+    - The old-address script is in the `<head>` of every page, so React never adds it in the browser, where it would not run. It acts only at the home page's address.
+    - At an unknown address, the browser logs the page's own 404 status as a console error. The file and console test ignores only that message. A file that fails to load still fails the test.
+    - A new page needs a route in `src/routes.ts` and its address in `prerender`.
+    - Placeholders: the five page descriptions in `src/content/site.ts` and each page's text. Test 19 fails on them at the release.
+    - Carried forward: `npx playwright install --with-deps chromium` in CI (T3), the Playwright setup in the README (T4), the site address in `site.ts` (T6), axe (T8), the not-found page's real content (T19), the Open Graph tags and the rest of test 1 (T20).
 
 - [ ] **T3 — Add the CI and deploy workflows and the Dependabot settings**
   - Refs: spec 4.1 defects 7 and 8, spec 6.1.2 rule 3, spec 6.1.8 items 2, 5, 6 and 7, spec 6.6 (performance); plan 6 (workflows, dependencies), plan 7.1, plan 8.2
@@ -66,6 +74,7 @@ Base branch: release/redesign
     - `checks`, `e2e` and `lighthouse` pass on this task's pull request.
   - Verify: `npm run spell && npm run lighthouse && npm outdated`, then `gh pr checks <this pull request>`
   - Notes:
+    - The owner decided on 2026-11-30 that this task's pull request also ticks T2, once its CI has passed. `release/redesign` needed no checks when T2 merged, and no CI existed before this task. Cut T2's Notes to 5 lines at the same time.
 
 - [ ] **T4 — Write the README and the root files**
   - Refs: spec 6.1.8 item 8; plan 3.5 (root files)
