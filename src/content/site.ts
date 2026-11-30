@@ -1,7 +1,4 @@
-// Site-wide content: the address and each page's title and description (plan section 3.4).
-
-// Link-preview tags need full addresses (plan section 2).
-export const siteAddress = "https://ollierumbol.github.io/portfolio/";
+// Site-wide content: each page's title and description (plan section 3.4).
 
 export type PageText = { title: string; description: string };
 

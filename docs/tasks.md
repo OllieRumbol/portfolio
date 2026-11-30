@@ -50,6 +50,12 @@ Base branch: release/redesign
     - `docs/adr/0001-pre-rendered-pages-on-github-pages.md` records the decision in plan section 1.1.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm outdated`
   - Notes:
+    - React Router 8.5.3 writes each pre-rendered page under the basename, in `build/client/portfolio/`, while Vite writes the scripts to `build/client/assets`. The `buildEnd` hook in `react-router.config.ts` moves the pages up to `build/client` and renames `404/index.html` to `404.html`. ADR 0001 records it (plan risk 2).
+    - The old-address script is in the `<head>` of every page, so React never adds it in the browser, where it would not run. It acts only at the home page's address.
+    - At an unknown address, the browser logs the page's own 404 status as a console error. The file and console test ignores only that message. A file that fails to load still fails the test.
+    - A new page needs a route in `src/routes.ts` and its address in `prerender`.
+    - Placeholders: the five page descriptions in `src/content/site.ts` and each page's text. Test 19 fails on them at the release.
+    - Carried forward: `npx playwright install --with-deps chromium` in CI (T3), the Playwright setup in the README (T4), the site address in `site.ts` (T6), axe (T8), the not-found page's real content (T19), the Open Graph tags and the rest of test 1 (T20).
 
 - [ ] **T3 — Add the CI and deploy workflows and the Dependabot settings**
   - Refs: spec 4.1 defects 7 and 8, spec 6.1.2 rule 3, spec 6.1.8 items 2, 5, 6 and 7, spec 6.6 (performance); plan 6 (workflows, dependencies), plan 7.1, plan 8.2
