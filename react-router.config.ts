@@ -18,7 +18,14 @@ export default {
     // React Router writes each page under the basename, for example
     // client/portfolio/experience/index.html. Vite writes the scripts to client/assets.
     // GitHub Pages serves the client folder itself at /portfolio/, so the pages move up.
+    // The home page replaces the SPA fallback that React Router writes to client/index.html.
     const pages = join(client, reactRouterConfig.basename);
+    if (pages === client) {
+      // With basename "/", the rm below would delete the whole build.
+      throw new Error(
+        "buildEnd expects a basename such as /portfolio/, not /.",
+      );
+    }
     await cp(pages, client, { recursive: true, force: true });
     await rm(pages, { recursive: true });
 

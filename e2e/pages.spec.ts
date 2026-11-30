@@ -13,8 +13,6 @@ test.describe("each page is its own HTML file (test 1)", () => {
       const response = await page.goto(address);
 
       expect(response?.status()).toBe(200);
-      // The title is in the HTML the server sends, so the page was built ahead of time.
-      expect(await response?.text()).toContain(`<title>${text.title}</title>`);
       await expect(page).toHaveTitle(text.title);
       await expect(
         page.locator('head meta[name="description"]'),
@@ -24,6 +22,25 @@ test.describe("each page is its own HTML file (test 1)", () => {
       ).toBeVisible();
     });
   }
+
+  // Link-preview crawlers do not run scripts (spec section 6.6), so the title and the
+  // description must be in the HTML the server sends. That proves the page was built ahead of time.
+  test.describe("with scripts turned off", () => {
+    test.use({ javaScriptEnabled: false });
+
+    for (const { address, text } of sitePages) {
+      test(`/portfolio/${address} has its title and description in the HTML`, async ({
+        page,
+      }) => {
+        await page.goto(address);
+
+        await expect(page).toHaveTitle(text.title);
+        await expect(
+          page.locator('head meta[name="description"]'),
+        ).toHaveAttribute("content", text.description);
+      });
+    }
+  });
 
   test("no two pages share a title or a description", () => {
     const titles = sitePages.map((page) => page.text.title);
@@ -36,10 +53,10 @@ test.describe("each page is its own HTML file (test 1)", () => {
   test("an address without its trailing slash moves to the page", async ({
     page,
   }) => {
-    const response = await page.goto("experience");
+    const response = await page.goto("experience?from=link");
 
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveURL(/\/portfolio\/experience\/$/);
+    await expect(page).toHaveURL(/\/portfolio\/experience\/\?from=link$/);
   });
 });
 
@@ -88,6 +105,11 @@ test.describe("no Articles, Certification or CV (test 25)", () => {
         /\b(Articles?|Certifications?|CV)\b/,
       );
       await expect(page.locator('a[href$=".pdf"]')).toHaveCount(0);
+      for (const link of await page.locator("a[href]").all()) {
+        const href = (await link.getAttribute("href")) ?? "";
+        const path = new URL(href, page.url()).pathname;
+        expect(path).not.toMatch(/\/(articles|certification|cv)(\/|$)/i);
+      }
     });
   }
 });
@@ -122,8 +144,9 @@ test.describe("files and console", () => {
 
       // The scripts that hydrate the page, at the least.
       expect(files.length).toBeGreaterThan(0);
+      expect(baseURL, "use.baseURL in playwright.config.ts").toBeTruthy();
       for (const file of files) {
-        expect(file.url.startsWith(baseURL ?? "")).toBe(true);
+        expect(file.url.startsWith(String(baseURL)), file.url).toBe(true);
         expect(file.status, file.url).toBe(200);
       }
       expect(errors).toEqual([]);

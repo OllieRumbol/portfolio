@@ -30,6 +30,16 @@ test.describe("old addresses (test 4)", () => {
     });
   }
 
+  // The old site's address had no trailing slash, so old links may look like this.
+  test("/portfolio#/aboutMe, without the slash, opens the Experience page", async ({
+    page,
+  }) => {
+    await page.goto("/portfolio#/aboutMe");
+
+    await expect(page).toHaveURL(/\/portfolio\/experience\/$/);
+    await expect(page).toHaveTitle(pages.experience.title);
+  });
+
   test("the old address is replaced, so Back does not return to it", async ({
     page,
   }) => {

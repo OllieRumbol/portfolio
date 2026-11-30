@@ -47,24 +47,30 @@ async function notFound(response) {
 }
 
 // Returns the decoded path of the address, or null when it cannot be decoded.
-function pathOf(url) {
+function decode(rawPath) {
   try {
-    return decodeURIComponent(new URL(url, "http://localhost").pathname);
+    return decodeURIComponent(rawPath);
   } catch {
     return null;
   }
 }
 
-const server = createServer(async (request, response) => {
-  const pathname = pathOf(request.url);
+// Redirects to the folder address with its trailing slash. The query stays, as on GitHub Pages.
+function redirectToFolder(response, url) {
+  response.writeHead(301, { Location: `${url.pathname}/${url.search}` });
+  response.end();
+}
+
+async function handle(request, response) {
+  const url = new URL(request.url, "http://localhost");
+  const pathname = decode(url.pathname);
   if (pathname === null) {
     await notFound(response);
     return;
   }
 
   if (pathname === base.slice(0, -1)) {
-    response.writeHead(301, { Location: base });
-    response.end();
+    redirectToFolder(response, url);
     return;
   }
   if (!pathname.startsWith(base)) {
@@ -86,8 +92,7 @@ const server = createServer(async (request, response) => {
   }
   if (found?.isDirectory()) {
     if (!pathname.endsWith("/")) {
-      response.writeHead(301, { Location: `${pathname}/` });
-      response.end();
+      redirectToFolder(response, url);
       return;
     }
     const index = join(path, "index.html");
@@ -97,6 +102,18 @@ const server = createServer(async (request, response) => {
     }
   }
   await notFound(response);
+}
+
+// An error answers 500 and keeps the server running, so one failing test shows the cause
+// and the tests after it still run.
+const server = createServer(async (request, response) => {
+  try {
+    await handle(request, response);
+  } catch (error) {
+    console.error(error);
+    response.writeHead(500, { "Content-Type": "text/plain; charset=utf-8" });
+    response.end(String(error));
+  }
 });
 
 server.listen(port, () => {
