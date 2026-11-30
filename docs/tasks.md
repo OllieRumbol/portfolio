@@ -74,6 +74,7 @@ Base branch: release/redesign
     - `checks`, `e2e` and `lighthouse` pass on this task's pull request.
   - Verify: `npm run spell && npm run lighthouse && npm outdated`, then `gh pr checks <this pull request>`
   - Notes:
+    - The owner decided on 2026-11-30 that this task's pull request also ticks T2, once its CI has passed. `release/redesign` needed no checks when T2 merged, and no CI existed before this task. Cut T2's Notes to 5 lines at the same time.
 
 - [ ] **T4 — Write the README and the root files**
   - Refs: spec 6.1.8 item 8; plan 3.5 (root files)
