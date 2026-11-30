@@ -88,7 +88,9 @@ Base branch: release/redesign
     - The owner has turned on Dependabot alerts and "Automatically delete head branches". Security updates stay off until the release (plan 6).
     - A test pull request into `release/redesign` with a failing check cannot merge. It is closed afterwards.
   - Verify: `gh api repos/OllieRumbol/portfolio/rulesets`, then `gh api repos/OllieRumbol/portfolio/rulesets/<id>` for each ruleset, `gh api repos/OllieRumbol/portfolio/vulnerability-alerts`, `gh api repos/OllieRumbol/portfolio --jq .delete_branch_on_merge`, and the test pull request's merge state.
-  - Notes: The owner makes these changes in the repository settings. This task gives the steps one part at a time and checks the result.
+  - Notes:
+    - The owner makes these changes in the repository settings. This task gives the steps one part at a time and checks the result.
+    - "Automatically delete head branches" was turned on early, on 2026-11-30. `gh api` returned `true`. This task checks that it is still on.
 
 ## Phase 2 — Shared parts
 
