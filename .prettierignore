@@ -1,5 +1,7 @@
 build
 .react-router
+playwright-report
+test-results
 /docs
 /.vscode
 /.claude

@@ -5,7 +5,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 
 export default defineConfig(
-  { ignores: ["build", ".react-router"] },
+  { ignores: ["build", ".react-router", "playwright-report", "test-results"] },
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
   {
@@ -24,7 +24,12 @@ export default defineConfig(
     languageOptions: { globals: globals.browser },
   },
   {
-    files: ["vite.config.ts", "react-router.config.ts"],
+    files: [
+      "vite.config.ts",
+      "react-router.config.ts",
+      "playwright.config.ts",
+      "e2e/**/*.ts",
+    ],
     languageOptions: { globals: globals.node },
   },
   {

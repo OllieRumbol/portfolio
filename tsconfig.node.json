@@ -10,7 +10,14 @@
     "forceConsistentCasingInFileNames": true,
     "noFallthroughCasesInSwitch": true,
     "isolatedModules": true,
-    "noEmit": true
+    "noEmit": true,
+    // The e2e tests import the content from src with its extension, as Playwright needs.
+    "allowImportingTsExtensions": true
   },
-  "include": ["vite.config.ts", "react-router.config.ts"]
+  "include": [
+    "vite.config.ts",
+    "react-router.config.ts",
+    "playwright.config.ts",
+    "e2e"
+  ]
 }
