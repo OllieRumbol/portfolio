@@ -9,7 +9,8 @@ module.exports = {
       // The same server as the end-to-end tests, with GitHub Pages' rules (plan section 7.1).
       startServerCommand: `node scripts/serve-pages.mjs ${port}`,
       startServerReadyPattern: "Serving",
-      // Every page. Lighthouse uses its mobile profile unless told otherwise.
+      // Every page, as in e2e/everyPage.ts. A new page is added in both places.
+      // Lighthouse uses its mobile profile unless told otherwise.
       url: [base, `${base}experience/`, `${base}projects/`, `${base}claude/`],
       // One run can be slow by chance, so the score is the median of 3 runs.
       numberOfRuns: 3,
