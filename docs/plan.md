@@ -49,7 +49,7 @@ The site has no runtime configuration and **no secrets**: nothing is fetched at 
 | `prerender` | `/`, `/experience`, `/projects`, `/claude`, `/404` | `react-router.config.ts` | One HTML file for each page. `/404` matches the catch-all route and becomes `404.html` (section 3.5). |
 | `appDirectory` | `src` | `react-router.config.ts` | Keeps the owner's React folder structure (section 3.1). |
 | Site address | `https://ollierumbol.github.io/portfolio/` | `src/content/site.ts` | Used for link-preview tags, which need full addresses. |
-| Node version | `26` | `.nvmrc` | The same as the JWT Validator site and the Draughts web app. The owner's machine has 24.19, so risk 1 in section 9 applies. |
+| Node version | `26` | `.nvmrc` | The same as the JWT Validator site and the Draughts web app. The owner's machine has 26.13.1, installed on 2026-11-29. |
 | Content dates | for example `2026-11-18` | `src/content/*.ts` | "Last updated" and "counted on" dates are content, set by hand when the content changes (spec section 6.1.6, item 4). |
 | Theme choice | `"light"` or `"dark"` | The reader's browser storage, key `theme` | Remembers the reader's choice on that device (spec section 6.5, item 3). Not a secret, and no personal data. |
 
