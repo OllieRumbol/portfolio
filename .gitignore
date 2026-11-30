@@ -9,6 +9,7 @@
 /coverage
 /playwright-report
 /test-results
+/.lighthouseci
 
 # local Claude Code settings, never committed
 /.claude

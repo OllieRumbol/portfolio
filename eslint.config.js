@@ -5,7 +5,15 @@ import reactHooks from "eslint-plugin-react-hooks";
 import globals from "globals";
 
 export default defineConfig(
-  { ignores: ["build", ".react-router", "playwright-report", "test-results"] },
+  {
+    ignores: [
+      "build",
+      ".react-router",
+      "playwright-report",
+      "test-results",
+      ".lighthouseci",
+    ],
+  },
   js.configs.recommended,
   tseslint.configs.recommendedTypeChecked,
   {

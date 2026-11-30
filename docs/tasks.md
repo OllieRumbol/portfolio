@@ -36,7 +36,7 @@ Base branch: release/redesign
     - `npm outdated` lists only TypeScript 7, which passes (see the note at the top).
     - Carried forward: favicon (T7), README (T4), `prerender` and test 25 (T2), the testimonials fixture from `f8a8089` (T6).
 
-- [ ] **T2 — Pre-render every page under /portfolio/ and prove it**
+- [x] **T2 — Pre-render every page under /portfolio/ and prove it**
   - Refs: spec 4.1 defect 4, spec 5.1, spec 6.1.7 items 1, 2, 4 and 5, spec 6.2, spec 6.7; plan 1.1, plan 2, plan 3.5 (build and routing, page addresses, old addresses, unknown addresses), plan 7.1, plan 9 risks 2 and 9
   - Depends on: T1
   - Done when:
@@ -50,16 +50,13 @@ Base branch: release/redesign
     - `docs/adr/0001-pre-rendered-pages-on-github-pages.md` records the decision in plan section 1.1.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm outdated`
   - Notes:
-    - The owner approved three plan changes on 2026-11-30: section 3.5 "Build and routing" (the `buildEnd` move) and "Old addresses" (the script in every page's `<head>`), and risk 2 (the page's own 404 status in the console).
-    - The owner approved a fourth plan change on 2026-11-30, after the reviews: section 6 "Untrusted HTML" allows `dangerouslySetInnerHTML` only for the fixed inline scripts in `root.tsx` (old addresses and theme).
-    - React Router 8.5.3 writes each pre-rendered page under the basename, in `build/client/portfolio/`, while Vite writes the scripts to `build/client/assets`. The `buildEnd` hook in `react-router.config.ts` moves the pages up to `build/client` and renames `404/index.html` to `404.html`. ADR 0001 records it (plan risk 2).
-    - The old-address script is in the `<head>` of every page, so React never adds it in the browser, where it would not run. It acts only at the home page's address.
-    - At an unknown address, the browser logs the page's own 404 status as a console error. The file and console test ignores only that message. A file that fails to load still fails the test.
-    - A new page needs a route in `src/routes.ts` and its address in `prerender`.
-    - Placeholders: the five page descriptions in `src/content/site.ts` and each page's text. Test 19 fails on them at the release.
-    - Carried forward: `npx playwright install --with-deps chromium` in CI (T3), the Playwright setup in the README (T4), the site address in `site.ts` (T6), axe (T8), the not-found page's real content (T19), the Open Graph tags and the rest of test 1 (T20).
+    - Evidence: pull request #17, ticked in pull request #18 after its CI passed (the owner's decision, 2026-11-30). The owner approved four plan changes on 2026-11-30: section 3.5 "Build and routing" and "Old addresses", risk 2, and section 6 "Untrusted HTML".
+    - The `buildEnd` hook in `react-router.config.ts` moves the pages from `build/client/portfolio/` up to `build/client` and renames `404/index.html` to `404.html` (ADR 0001, plan risk 2).
+    - The old-address script is in every page's `<head>` and acts only at the home page's address. The console test ignores only the not-found page's own 404 status.
+    - A new page needs a route in `src/routes.ts` and its address in `prerender`. Placeholders: the page descriptions in `src/content/site.ts` and each page's text (test 19 fails on them at the release).
+    - Carried forward: the Playwright setup in the README (T4), the site address in `site.ts` (T6), axe (T8), the not-found page's content (T19), the Open Graph tags and the rest of test 1 (T20).
 
-- [ ] **T3 — Add the CI and deploy workflows and the Dependabot settings**
+- [x] **T3 — Add the CI and deploy workflows and the Dependabot settings**
   - Refs: spec 4.1 defects 7 and 8, spec 6.1.2 rule 3, spec 6.1.8 items 2, 5, 6 and 7, spec 6.6 (performance); plan 6 (workflows, dependencies), plan 7.1, plan 8.2
   - Depends on: T2
   - Done when:
@@ -74,7 +71,11 @@ Base branch: release/redesign
     - `checks`, `e2e` and `lighthouse` pass on this task's pull request.
   - Verify: `npm run spell && npm run lighthouse && npm outdated`, then `gh pr checks <this pull request>`
   - Notes:
-    - The owner decided on 2026-11-30 that this task's pull request also ticks T2, once its CI has passed. `release/redesign` needed no checks when T2 merged, and no CI existed before this task. Cut T2's Notes to 5 lines at the same time.
+    - Evidence: pull request #18. `checks`, `e2e` and `lighthouse` passed in CI run 46408509822. This pull request also ticked T2 (the owner's decision, 2026-11-30).
+    - `release-check` runs the Playwright project `release` (`e2e/release/`), with test 21 (every external link responds, apart from LinkedIn). T18 adds test 19 to it.
+    - The spell check covers `src/content/**/*.ts` only, with cspell's code dictionaries off. The en-GB dictionary accepts "-ize" forms, "center" and "gray", so the owner's wording review catches those. `@cspell/dict-en-gb` is LGPL-3.0, a dev dependency only.
+    - `npm run lighthouse` uses port 4175, the installed Chrome and no upload. CI keeps the reports as an artifact. A new page needs its address in `lighthouserc.cjs` as well as in `e2e/everyPage.ts`.
+    - Carried forward: the README, with `spell`, `lighthouse` and `release-check`, and `README.md` in `cspell.config.yaml` (T4). The rulesets (T5). Firefox and WebKit in the `e2e` job for test 27 (T8).
 
 - [ ] **T4 — Write the README and the root files**
   - Refs: spec 6.1.8 item 8; plan 3.5 (root files)
