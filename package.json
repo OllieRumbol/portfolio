@@ -10,8 +10,11 @@
     "lint": "eslint . --max-warnings 0",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "spell": "cspell --no-progress",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test --project=chromium",
+    "lighthouse": "lhci collect && lhci assert",
+    "release-check": "playwright test --project=release"
   },
   "engines": {
     "node": ">=26"
@@ -25,7 +28,9 @@
   },
   "devDependencies": {
     "@babel/core": "^8.1.4",
+    "@cspell/dict-en-gb": "^5.0.38",
     "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.16.1",
     "@playwright/test": "^1.65.1",
     "@react-router/dev": "^8.5.3",
     "@rolldown/plugin-babel": "^0.3.2",
@@ -38,6 +43,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "babel-plugin-react-compiler": "^1.0.0",
+    "cspell": "^10.6.0",
     "eslint": "^10.16.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.14.0",

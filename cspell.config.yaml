@@ -1,0 +1,12 @@
+# Spell check in British English, on the content files (plan section 7.1, test 20).
+version: "0.2"
+# en-GB only, so an American spelling such as "color" is reported (spec section 6.1.2, rule 3).
+language: en-GB
+import:
+  - "@cspell/dict-en-gb/cspell-ext.json"
+# The text a reader sees comes from these files. T4 adds README.md when it is rewritten.
+files:
+  - "src/content/**/*.ts"
+# Names and terms that are spelt correctly but are not in the dictionary.
+words:
+  - Bourne

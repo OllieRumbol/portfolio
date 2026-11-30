@@ -75,6 +75,11 @@ Base branch: release/redesign
   - Verify: `npm run spell && npm run lighthouse && npm outdated`, then `gh pr checks <this pull request>`
   - Notes:
     - The owner decided on 2026-11-30 that this task's pull request also ticks T2, once its CI has passed. `release/redesign` needed no checks when T2 merged, and no CI existed before this task. Cut T2's Notes to 5 lines at the same time.
+    - `release-check` runs the Playwright project `release` (`e2e/release/`). No task wrote test 21, so this task writes it: every external link on every page responds, apart from LinkedIn. It passes with no external link yet. T18 adds test 19 to the same project.
+    - The spell check covers `src/content/**/*.ts` only. The old README fails it ("optimizes"), so T4 adds `README.md` to `cspell.config.yaml` when it rewrites it.
+    - `@cspell/dict-en-gb` is LGPL-3.0, as plan 7.1 chose. It is a dev dependency only and is not shipped with the site.
+    - `npm run lighthouse` runs `lhci collect` and `lhci assert` on port 4175, with no upload. CI keeps the reports as an artifact, not on a public upload service. It uses the installed Chrome: the runner's in CI, the owner's locally.
+    - Carried forward: the README describes `spell`, `lighthouse` and `release-check` (T4). The rulesets require `checks`, `e2e`, `lighthouse` and `release-check` (T5). T8 installs Firefox and WebKit in the `e2e` job for test 27.
 
 - [ ] **T4 — Write the README and the root files**
   - Refs: spec 6.1.8 item 8; plan 3.5 (root files)

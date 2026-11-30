@@ -11,7 +11,21 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
   use: { baseURL },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    // `npm run e2e`: the tests that run on every pull request.
+    {
+      name: "chromium",
+      testIgnore: "release/**",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    // `npm run release-check`: the tests that run only on the release pull request into main
+    // (plan section 8.2). They depend on other sites, or fail while the content is unfinished.
+    {
+      name: "release",
+      testMatch: "release/**/*.spec.ts",
+      use: { ...devices["Desktop Chrome"] },
+    },
+  ],
   webServer: {
     command: `node scripts/serve-pages.mjs ${port}`,
     url: baseURL,
