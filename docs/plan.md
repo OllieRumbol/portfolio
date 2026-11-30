@@ -3,7 +3,7 @@
 > **What this document is for:** It answers *how will we build it?* It turns the approved requirements in spec.md into a design, and it is agreed before any code is written.
 
 Status: Approved (2026-11-18). Review fixes approved with the tasks on 2026-11-19. Dependabot version updates approved on 2026-11-26.
-Last updated: 2026-11-26
+Last updated: 2026-11-30
 
 ---
 
@@ -194,9 +194,9 @@ There is no database. All content is in `src/content/`, as typed constants, chec
 
 | Decision | Choice | Why | Alternatives rejected |
 | --- | --- | --- | --- |
-| Build and routing | React Router 8 framework mode, `ssr: false`, `prerender` | Section 1.1. | Section 1.1. **An ADR records this:** `docs/adr/0001-pre-rendered-pages-on-github-pages.md`. |
+| Build and routing | React Router 8 framework mode, `ssr: false`, `prerender` | Section 1.1. React Router writes the pages under the basename folder, so a `buildEnd` hook moves them up to `build/client`, where GitHub Pages serves them (ADR 0001). | Section 1.1. **An ADR records this:** `docs/adr/0001-pre-rendered-pages-on-github-pages.md`. |
 | Page addresses | `/portfolio/`, `/portfolio/experience/`, `/portfolio/projects/`, `/portfolio/claude/` | Real addresses, each with its own HTML file, so each has its own preview (spec section 6.1.7, item 1). | Hash addresses (section 1.1, option C). |
-| Old addresses | A small script in the home page's HTML reads the old `#/` address and moves the reader: `#/aboutMe` to Experience, `#/projects` to Projects, and `#/articles`, `#/cv` and anything else to the home page | The old site used hash addresses, which always load the home page's file. The browser never sends the part after `#` to the server, so only a script can redirect it (spec section 6.1.7, item 5). | A `404.html` redirect: it cannot see the `#` part either. |
+| Old addresses | A small script in the `<head>` of every page reads the old `#/` address at the home page's address and moves the reader: `#/aboutMe` to Experience, `#/projects` to Projects, and `#/articles`, `#/cv` and anything else to the home page | The old site used hash addresses, which always load the home page's file. The browser never sends the part after `#` to the server, so only a script can redirect it (spec section 6.1.7, item 5). | A `404.html` redirect: it cannot see the `#` part either. |
 | Unknown addresses | A catch-all route renders the "Page not found" page. It is pre-rendered at `/404` and copied to `404.html` in the build output, with a link home. In the browser, any unknown address matches the same catch-all route, so the page hydrates with no mismatch. The address the reader asked for is shown only after hydration. | GitHub Pages serves a site's `404.html` for an unknown address (spec section 6.1.7, item 4). This is proved under `/portfolio/` before any page is built (risk 2). | A blank page. |
 | "Now" on the timelines | The pre-rendered HTML places "Now" at the build date. After hydration, an effect moves it to the reader's date. The date is passed into the timeline functions, so tests can set it. | The site deploys only on a merge (spec section 6.1.8, item 5), so a build can stay live for months. Calculating the date during rendering would show the build date for that time. Calculating it during the first browser render would not match the pre-rendered HTML. | A scheduled rebuild: a workflow that deploys on a timer is a second deploy event, which spec section 6.1.8, item 5 does not allow. |
 | Printing | A print stylesheet in `base.css`: light theme colours, no top bar and no theme toggle, every tab panel shown, no animation, and link addresses shown after external links. | Spec section 6.7: a reader can print a page or save it as a PDF. | No print styles, which would print the dark theme and hide panels. |
@@ -381,7 +381,7 @@ The npm scripts the checks use: `typecheck`, `lint`, `format:check`, `spell`, `t
 | # | Risk | Likelihood | Mitigation |
 | --- | --- | --- | --- |
 | 1 | The owner's machine has Node 24.19, and the project uses Node 26 | High | Before any code is written, `node -v` is checked. If it is not 26, the owner installs Node 26, or `.nvmrc` stays on 24 with the owner's approval. CI uses `.nvmrc`. |
-| 2 | Pre-rendered folders, the `404.html` copy and the `basename` do not behave on GitHub Pages as the documentation says | Medium | Before any page is built, a skeleton of every page is built and proved with `scripts/serve-pages.mjs`, which copies GitHub Pages' rules: every page, `404.html` and every script, style and font loads under `/portfolio/`, with no console error. The live behaviour is checked at the release (test 22). |
+| 2 | Pre-rendered folders, the `404.html` copy and the `basename` do not behave on GitHub Pages as the documentation says | Medium | Before any page is built, a skeleton of every page is built and proved with `scripts/serve-pages.mjs`, which copies GitHub Pages' rules: every page, `404.html` and every script, style and font loads under `/portfolio/`, with no console error. At an unknown address, the browser's own report of the page's 404 status is expected, and is not counted. The live behaviour is checked at the release (test 22). |
 | 3 | The animations and fonts push the mobile Lighthouse score under 90 | Medium | Test 13 runs on every pull request, so the task that causes a drop is the one that fixes it. Fonts are limited to the weights used. |
 | 4 | Content shows unstyled or in the wrong theme before the script runs | Medium | The theme script runs in `<head>` before paint (section 3.5). Test 6 checks for a flash. |
 | 5 | The owner's review of the wording and extracts takes longer than the build | Medium | Each page's pull request carries its own wording table, so the review is in small parts. Unapproved extracts and placeholders fail only the release checks, which run only on pull requests into `main` (section 8.2). |

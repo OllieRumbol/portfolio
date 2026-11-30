@@ -50,6 +50,7 @@ Base branch: release/redesign
     - `docs/adr/0001-pre-rendered-pages-on-github-pages.md` records the decision in plan section 1.1.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm outdated`
   - Notes:
+    - The owner approved three plan changes on 2026-11-30: section 3.5 "Build and routing" (the `buildEnd` move) and "Old addresses" (the script in every page's `<head>`), and risk 2 (the page's own 404 status in the console).
     - React Router 8.5.3 writes each pre-rendered page under the basename, in `build/client/portfolio/`, while Vite writes the scripts to `build/client/assets`. The `buildEnd` hook in `react-router.config.ts` moves the pages up to `build/client` and renames `404/index.html` to `404.html`. ADR 0001 records it (plan risk 2).
     - The old-address script is in the `<head>` of every page, so React never adds it in the browser, where it would not run. It acts only at the home page's address.
     - At an unknown address, the browser logs the page's own 404 status as a console error. The file and console test ignores only that message. A file that fails to load still fails the test.
