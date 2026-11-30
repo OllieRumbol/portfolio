@@ -7,6 +7,11 @@ import:
 # The text a reader sees comes from these files. T4 adds README.md when it is rewritten.
 files:
   - "src/content/**/*.ts"
+# cspell turns on its code dictionaries for .ts files. The typescript and npm dictionaries hold
+# American words such as "color", so they are turned off for the content, which is prose.
+dictionaries:
+  - "!typescript"
+  - "!npm"
 # Names and terms that are spelt correctly but are not in the dictionary.
 words:
   - Bourne
