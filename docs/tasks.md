@@ -2,7 +2,7 @@
 
 > **What this document is for:** It answers *what do we do next?* It splits the approved design into small, verifiable steps and tracks progress against them.
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 Tests are numbered as in plan section 7.2. A task that adds a test makes it pass for the pages that exist at that point. Later tasks keep it passing.
 
@@ -34,7 +34,7 @@ Base branch: release/redesign
     - Extra packages: `@react-router/node` and `isbot` (React Router's default server entry imports them), and `@vitejs/plugin-react` only for `reactCompilerPreset`.
     - Vitest runs without React Router's plugin, whose hot-reload code fails in tests (`vite.config.ts`).
     - `npm outdated` lists only TypeScript 7, which passes (see the note at the top).
-    - Carried forward: favicon (no task yet, raised with the owner), README (T4), `prerender` and test 25 (T2), the testimonials fixture from `f8a8089` (T6).
+    - Carried forward: favicon (T7), README (T4), `prerender` and test 25 (T2), the testimonials fixture from `f8a8089` (T6).
 
 - [ ] **T2 — Pre-render every page under /portfolio/ and prove it**
   - Refs: spec 4.1 defect 4, spec 5.1, spec 6.1.7 items 1, 2, 4 and 5, spec 6.2, spec 6.7; plan 1.1, plan 2, plan 3.5 (build and routing, page addresses, old addresses, unknown addresses), plan 7.1, plan 9 risks 2 and 9
@@ -114,6 +114,7 @@ Base branch: release/redesign
     - Geist and Geist Mono are self-hosted, with only the weights plan section 3.5 names.
     - The theme script in `<head>` sets the theme before the page paints. The toggle switches the theme, the icon and the label, and the choice holds across pages and reloads. If storage is blocked, the theme follows the device.
     - The top bar and the footer match the approved mock-ups at 375 px and 1280 px, in both themes. Both have "Message me on LinkedIn".
+    - A favicon in `public/` uses the OB mark from the top bar, as an SVG with a PNG fallback, linked from `root.tsx`. The old icon went with `public/` in T1. The owner chose this on 2026-11-30.
     - Tests 6, 10 and 30 pass.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse && npm outdated`
   - Notes:
