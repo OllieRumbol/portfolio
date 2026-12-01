@@ -1,4 +1,4 @@
-import styles from "./Tag.module.css";
+import styles from "@/components/ui/Tag.module.css";
 
 type TagProps = { name: string };
 

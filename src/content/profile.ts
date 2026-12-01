@@ -6,7 +6,7 @@ export const profile = {
   jobTitle: "Full Stack Developer",
   summary: [
     "I build business systems with .NET, React and Azure, in small teams, from the database to the pipeline.",
-    "I take each project from the agreed requirements to a tested release.",
+    "I work across the full stack, from the first requirement to the release.",
     "I plan and build with Claude, and each step is agreed in writing before any code.",
     "Read about my experience, my projects and how I work with Claude.",
   ].join(" "),

@@ -1,5 +1,5 @@
 import type { Stat as StatContent } from "@/types/content";
-import styles from "./Stat.module.css";
+import styles from "@/components/ui/Stat.module.css";
 
 type StatProps = { stat: StatContent };
 

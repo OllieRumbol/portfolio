@@ -24,6 +24,16 @@ describe("Section", () => {
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
+  it("adds the class the page passes, for the content width", () => {
+    render(
+      <Section heading="Experience, drawn to scale" className="wrap">
+        <p>The career strip</p>
+      </Section>,
+    );
+
+    expect(screen.getByRole("region")).toHaveClass("wrap");
+  });
+
   it("shows the link beside the heading when it has one", async () => {
     const Stub = createRoutesStub([
       {

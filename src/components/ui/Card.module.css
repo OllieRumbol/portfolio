@@ -1,5 +1,6 @@
 /* From .card in docs/design/mockups/d-modern-v3.html. */
 .card {
+  grid-column: span 12;
   min-width: 0;
   display: flex;
   flex-direction: column;

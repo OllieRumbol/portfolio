@@ -8,7 +8,7 @@ describe("profile", () => {
   });
 
   it("has a summary of three or four sentences", () => {
-    const sentences = profile.summary.split(/(?<=[.!?])\s+(?=[A-Z])/);
+    const sentences = profile.summary.split(/(?<=[.!?])\s+/);
 
     expect(sentences.length).toBeGreaterThanOrEqual(3);
     expect(sentences.length).toBeLessThanOrEqual(4);

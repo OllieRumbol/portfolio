@@ -1,4 +1,4 @@
-import styles from "./Chip.module.css";
+import styles from "@/components/ui/Chip.module.css";
 
 type ChipProps = { text: string };
 
