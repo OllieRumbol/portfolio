@@ -94,7 +94,7 @@ Base branch: release/redesign
     - `cspell.config.yaml` checks `README.md`, with `mockups` and `nvmrc` added as words. `SECURITY.md` and `CONTRIBUTING.md` are not spell checked.
     - Carried forward: the branch rules in the README (T5). Firefox, WebKit and axe in the README (T8). Test 19 in the README's `release-check` row (T18). `e2e:live` in the README (T21).
 
-- [ ] **T5 — Protect `main` and `release/**` and turn on Dependabot alerts**
+- [x] **T5 — Protect `main` and `release/**` and turn on Dependabot alerts**
   - Refs: spec 6.1.8 items 1 to 4, spec 9; plan 6 (dependencies), plan 8.2, plan 8.3
   - Depends on: T3
   - Done when:
@@ -104,8 +104,11 @@ Base branch: release/redesign
     - A test pull request into `release/redesign` with a failing check cannot merge. It is closed afterwards.
   - Verify: `gh api repos/OllieRumbol/portfolio/rulesets`, then `gh api repos/OllieRumbol/portfolio/rulesets/<id>` for each ruleset, `gh api repos/OllieRumbol/portfolio/vulnerability-alerts`, `gh api repos/OllieRumbol/portfolio --jq .delete_branch_on_merge`, and the test pull request's merge state.
   - Notes:
-    - The owner makes these changes in the repository settings. This task gives the steps one part at a time and checks the result.
-    - "Automatically delete head branches" was turned on early, on 2026-11-30. `gh api` returned `true`. This task checks that it is still on.
+    - Evidence: pull request #21, and test pull request #20, whose failing `checks` blocked the merge (`BLOCKED`, `viewerCanMergeAsAdmin: false`). The owner changed the settings on 2026-12-01, and `gh api` checked each one.
+    - The rulesets copy the JWT Validator site's: "Protect main" (`checks`, `e2e`, `lighthouse`, `release-check`) and "Protect release branches" (`release/**/*`, the first three). Checks come from GitHub Actions. No bypass.
+    - Dependabot alerts are on. Security updates stay off until the release. The README's "Branches" section describes the rulesets (from T4).
+    - No pull request into `main` can merge until the four checks pass. Only a branch that holds `ci.yml`, such as `release/redesign` or a branch from it, can pass before the release.
+    - Carried forward: turn on Dependabot security updates after the release (T23). Not checked: whether the `release/**` ruleset blocks pushing a new release branch (`do_not_enforce_on_create: false`). Check it before the next release branch.
 
 ## Phase 2 — Shared parts
 
