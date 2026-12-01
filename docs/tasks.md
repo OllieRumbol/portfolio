@@ -115,7 +115,7 @@ Base branch: release/redesign
 Goal: Every page shares one set of content types, one look, one top bar, one footer, one theme and one set of checks, before any page is built.
 Base branch: release/redesign
 
-- [ ] **T6 — Add the content types and the shared content**
+- [x] **T6 — Add the content types and the shared content**
   - Refs: spec 5.2, spec 6.1.1, spec 6.1.2 rule 4, spec 6.1.5 item 5; plan 3.3, plan 3.4
   - Depends on: T2
   - Done when:
@@ -125,13 +125,11 @@ Base branch: release/redesign
     - Missing content uses the placeholder form in plan section 3.4.
   - Verify: `npm run typecheck && npm run lint && npm test`
   - Notes:
-    - `src/types/content.ts` copies plan section 3.3. Prettier puts one field on each line, and the plan's comments sit above their fields. `src/types/content.test.ts` checks `Month` with `@ts-expect-error` lines, so `npm run typecheck` is its real test.
-    - `site.ts` exports `siteAddress`, `gitHub` and `linkedIn`, the last two as `Link` objects. `profile.ts` exports `profile` with `name`, `jobTitle` and `summary`. The summary is a draft of four sentences. Its first sentence is the approved home mock-up's wording. The owner approves the rest in this task's pull request (plan section 3.7).
-    - The UI parts are in `src/components/ui/`. Each has a CSS module copied from the approved mock-ups: `Card`, `Tag`, `Chip` and `Section` from `d-modern-v3.html`, and `Stat` from `projects-v3.html`. They use the colour variables that T7 adds to `tokens.css`, so they have no colours until T7. A card spans all 12 grid columns, as in the mock-up, and a page passes a class for a wider layout. The content width (`.wrap`) belongs to `base.css` in T7, and a page puts it on a `Section` through `className`. The mock-up's `.card .kicker` and `.card .link` are left out, because no card in the approved mock-ups uses them.
-    - `Section` is a region named by its `h2`, with an optional link beside the heading. The link is a React Router `Link`, so it is for internal addresses only.
-    - Work outside the `Done when` list: `src/content/placeholders.test.ts` checks that every placeholder in `src/content` and `src/pages` uses the form `[PLACEHOLDER: what is missing]`. Test 19, which fails on any placeholder, is still T18's. `tsconfig.node.json` gains the `@/` alias, because the e2e tests import `site.ts`, which now has a type-only `@/` import. Playwright removes it before the tests run, and `npm run e2e` passes. `cspell.config.yaml` skips `*.test.ts`, because the tests next to the content are code, not text a reader sees.
-    - Carried forward from T1: the testimonials fixture from `f8a8089` is T12's (its `Done when` holds `testimonials.original.ts`).
-    - Spec 6.1.5 item 5 (adding a project needs content only): the `CaseStudy` type makes it possible. T16 tests it with a component test.
+    - Evidence: pull request #22. Probes for each rule, and both review rounds, are in its description.
+    - The summary in `profile.ts` is a draft. The owner approves its wording in pull request #22 (plan section 3.7). T10 shows it.
+    - The UI parts use T7's colour variables, so they have no colours until T7. A page passes `className` to `Card` for a wider grid span, and to `Section` for the content width. `Section`'s link is internal only.
+    - Outside the list: a placeholder-form test on `src/content` and `src/pages`. `tsconfig.node.json` has the `@/` alias for the e2e tests. The spell check skips `*.test.ts`.
+    - Carried forward: the testimonials fixture from `f8a8089` (T12). The test for spec 6.1.5 item 5 (T16).
 
 - [ ] **T7 — Add the design tokens, theme, print styles, top bar and footer**
   - Refs: spec 6.1.9 item 1, spec 6.5 items 1, 2, 3, 8 and 9, spec 6.6 (accessibility, privacy), spec 6.7; plan 3.5 (styling, fonts, theme, printing, light theme badge green), plan 3.6, plan 4
