@@ -87,6 +87,13 @@ The end-to-end tests and Lighthouse serve the built site with `scripts/serve-pag
 - Each task in `docs/tasks.md` is a branch named `task/<id>-<short-name>` from the release branch. Its pull request merges into the release branch.
 - One pull request merges the release branch into `main`.
 
+Rulesets protect `main` and every `release/` branch:
+
+- A change needs a pull request. No approval is needed, so the owner can merge his own work.
+- A pull request into a release branch merges only when `checks`, `e2e` and `lighthouse` pass. A pull request into `main` also needs `release-check`.
+- Nobody can bypass the rules, and nobody can force push.
+- `main` cannot be deleted. A finished release branch can be deleted.
+
 ## Deployment
 
 [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys the site with GitHub's Pages actions:

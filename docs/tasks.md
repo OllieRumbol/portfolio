@@ -110,7 +110,9 @@ Base branch: release/redesign
     - The first `release/**` target was saved as `release/**/`, which matched no branch. The owner changed it to `release/**/*`. `gh api .../rules/branches/release/redesign` then listed the rules.
     - `release-check` could be required on `main` although it had only run as "skipped" on pull requests into `release/**`.
     - Test pull request #20 adds a type error, so `checks` fails. It is closed without merging, and its branch is deleted.
-    - From now on, no pull request into `main` can merge until the four checks pass. Only `release/redesign` has `ci.yml`, so the release pull request is the only one that can pass before the release.
+    - From now on, no pull request into `main` can merge until the four checks pass. Only a branch that holds `ci.yml`, such as `release/redesign` or a branch from it, can pass before the release.
+    - Not checked: whether the `release/**` ruleset (`do_not_enforce_on_create: false`, as on the JWT Validator site) blocks pushing a new release branch whose commit has no passing checks. GitHub's ruleset pages do not say. Check it before the next release branch is created.
+    - The README's "Branches" section now describes the rulesets (carried forward from T4).
 
 ## Phase 2 — Shared parts
 
