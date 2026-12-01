@@ -1,0 +1,30 @@
+/* From .band and .band-head in docs/design/mockups/d-modern-v3.html. */
+.section {
+  padding-top: clamp(64px, 9vw, 128px);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-bottom: 28px;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.head a {
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.head a:hover {
+  color: var(--green);
+}

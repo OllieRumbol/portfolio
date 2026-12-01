@@ -1,0 +1,12 @@
+/* From .tag in docs/design/mockups/d-modern-v3.html. */
+.tag {
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: nowrap;
+}
