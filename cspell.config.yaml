@@ -4,9 +4,10 @@ version: "0.2"
 language: en-GB
 import:
   - "@cspell/dict-en-gb/cspell-ext.json"
-# The text a reader sees comes from these files. T4 adds README.md when it is rewritten.
+# The text a reader sees comes from these files, and the README is the repository's front page.
 files:
   - "src/content/**/*.ts"
+  - "README.md"
 # cspell turns on its code dictionaries for .ts files. They hold American words, such as "color"
 # (typescript, npm) and "analyze" (aws), so they are turned off for the content, which is prose.
 # The en-GB dictionary itself accepts "-ize" forms, "center" and "gray", so the owner's wording
@@ -20,3 +21,6 @@ dictionaries:
 # Names and terms that are spelt correctly but are not in the dictionary.
 words:
   - Bourne
+  # File and folder names in the README.
+  - mockups
+  - nvmrc

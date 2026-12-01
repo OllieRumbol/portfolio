@@ -77,7 +77,7 @@ Base branch: release/redesign
     - `npm run lighthouse` uses port 4175, the installed Chrome and no upload. CI keeps the reports as an artifact. A new page needs its address in `lighthouserc.cjs` as well as in `e2e/everyPage.ts`.
     - Carried forward: the README, with `spell`, `lighthouse` and `release-check`, and `README.md` in `cspell.config.yaml` (T4). The rulesets (T5). Firefox and WebKit in the `e2e` job for test 27 (T8).
 
-- [ ] **T4 — Write the README and the root files**
+- [x] **T4 — Write the README and the root files**
   - Refs: spec 6.1.8 item 8; plan 3.5 (root files)
   - Depends on: T3
   - Done when:
@@ -88,6 +88,11 @@ Base branch: release/redesign
     - Every command in the README runs as written.
   - Verify: `npm run format:check && npm run spell`, then run each command in the README.
   - Notes:
+    - Evidence: pull request #19. `checks`, `e2e` and `lighthouse` passed in CI run 46605188635. Each command in the README ran as written on 2026-12-01.
+    - The README follows the Draughts and JWT Validator READMEs. `LICENSE`, `SECURITY.md` and `CONTRIBUTING.md` follow TrackpadWhiteboard's. `LICENSE` names "Oliver Bourne", 2026.
+    - `SECURITY.md` asks for a GitHub issue. Private vulnerability reporting is off in the repository settings.
+    - `cspell.config.yaml` checks `README.md`, with `mockups` and `nvmrc` added as words. `SECURITY.md` and `CONTRIBUTING.md` are not spell checked.
+    - Carried forward: the branch rules in the README (T5). Firefox, WebKit and axe in the README (T8). Test 19 in the README's `release-check` row (T18). `e2e:live` in the README (T21).
 
 - [ ] **T5 — Protect `main` and `release/**` and turn on Dependabot alerts**
   - Refs: spec 6.1.8 items 1 to 4, spec 9; plan 6 (dependencies), plan 8.2, plan 8.3
