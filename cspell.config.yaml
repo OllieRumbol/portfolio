@@ -8,6 +8,9 @@ import:
 files:
   - "src/content/**/*.ts"
   - "README.md"
+# The tests next to the content are code, not text a reader sees.
+ignorePaths:
+  - "**/*.test.ts"
 # cspell turns on its code dictionaries for .ts files. They hold American words, such as "color"
 # (typescript, npm) and "analyze" (aws), so they are turned off for the content, which is prose.
 # The en-GB dictionary itself accepts "-ize" forms, "center" and "gray", so the owner's wording

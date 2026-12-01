@@ -115,7 +115,7 @@ Base branch: release/redesign
 Goal: Every page shares one set of content types, one look, one top bar, one footer, one theme and one set of checks, before any page is built.
 Base branch: release/redesign
 
-- [ ] **T6 — Add the content types and the shared content**
+- [x] **T6 — Add the content types and the shared content**
   - Refs: spec 5.2, spec 6.1.1, spec 6.1.2 rule 4, spec 6.1.5 item 5; plan 3.3, plan 3.4
   - Depends on: T2
   - Done when:
@@ -125,6 +125,11 @@ Base branch: release/redesign
     - Missing content uses the placeholder form in plan section 3.4.
   - Verify: `npm run typecheck && npm run lint && npm test`
   - Notes:
+    - Evidence: pull request #22. Probes for each rule, and both review rounds, are in its description.
+    - The summary in `profile.ts` is a draft. The owner approves its wording in pull request #22 (plan section 3.7). T10 shows it.
+    - The UI parts use T7's colour variables, so they have no colours until T7. A page passes `className` to `Card` for a wider grid span, and to `Section` for the content width. `Section`'s link is internal only.
+    - Outside the list: a placeholder-form test on `src/content` and `src/pages`. `tsconfig.node.json` has the `@/` alias for the e2e tests. The spell check skips `*.test.ts`.
+    - Carried forward: the testimonials fixture from `f8a8089` (T12). The test for spec 6.1.5 item 5 (T16).
 
 - [ ] **T7 — Add the design tokens, theme, print styles, top bar and footer**
   - Refs: spec 6.1.9 item 1, spec 6.5 items 1, 2, 3, 8 and 9, spec 6.6 (accessibility, privacy), spec 6.7; plan 3.5 (styling, fonts, theme, printing, light theme badge green), plan 3.6, plan 4

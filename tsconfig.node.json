@@ -12,7 +12,12 @@
     "isolatedModules": true,
     "noEmit": true,
     // The e2e tests import the content from src with its extension, as Playwright needs.
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    // The content files they import use the @/ alias for type-only imports, which
+    // are removed before the tests run, so only the type check needs to resolve it.
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
   "include": [
     "vite.config.ts",
