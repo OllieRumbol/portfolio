@@ -88,6 +88,12 @@ Base branch: release/redesign
     - Every command in the README runs as written.
   - Verify: `npm run format:check && npm run spell`, then run each command in the README.
   - Notes:
+    - The README follows the Draughts and JWT Validator READMEs. `SECURITY.md` and `CONTRIBUTING.md` follow TrackpadWhiteboard's. `LICENSE` is copied from TrackpadWhiteboard, with the same holder, "Oliver Bourne", and year, 2026, the year the current code was written.
+    - `SECURITY.md` asks for a GitHub issue, as TrackpadWhiteboard does. Private vulnerability reporting is off in the repository settings.
+    - `cspell.config.yaml` now checks `README.md`, with `mockups` and `nvmrc` added as words. `SECURITY.md` and `CONTRIBUTING.md` are not spell checked.
+    - Each command in the README ran as written on 2026-12-01. The two addresses were opened in the browser.
+    - The README describes no branch rules, because none exist until T5.
+    - Carried forward: the README's Playwright install line gains Firefox and WebKit, and axe is described (T8). The `e2e:live` script is added to the README (T21). The branch rules are added to the README (T5).
 
 - [ ] **T5 — Protect `main` and `release/**` and turn on Dependabot alerts**
   - Refs: spec 6.1.8 items 1 to 4, spec 9; plan 6 (dependencies), plan 8.2, plan 8.3
