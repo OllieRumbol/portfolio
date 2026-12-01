@@ -24,3 +24,6 @@ export const pages = {
     description: "[PLACEHOLDER: description of the not-found page]",
   },
 } satisfies Record<string, PageText>;
+
+// T5 test: a type error, so the checks job fails. This pull request is closed, not merged.
+export const brokenOnPurpose: number = "not a number";
