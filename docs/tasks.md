@@ -106,6 +106,11 @@ Base branch: release/redesign
   - Notes:
     - The owner makes these changes in the repository settings. This task gives the steps one part at a time and checks the result.
     - "Automatically delete head branches" was turned on early, on 2026-11-30. `gh api` returned `true`. This task checks that it is still on.
+    - The owner turned on both rulesets and Dependabot alerts on 2026-12-01. They copy the JWT Validator rulesets: names "Protect main" and "Protect release branches", checks from GitHub Actions, "up to date" not required. `gh api` confirmed each one.
+    - The first `release/**` target was saved as `release/**/`, which matched no branch. The owner changed it to `release/**/*`. `gh api .../rules/branches/release/redesign` then listed the rules.
+    - `release-check` could be required on `main` although it had only run as "skipped" on pull requests into `release/**`.
+    - Test pull request #20 adds a type error, so `checks` fails. It is closed without merging, and its branch is deleted.
+    - From now on, no pull request into `main` can merge until the four checks pass. Only `release/redesign` has `ci.yml`, so the release pull request is the only one that can pass before the release.
 
 ## Phase 2 — Shared parts
 
