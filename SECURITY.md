@@ -1,6 +1,6 @@
 # Security
 
-This repository is a static portfolio site. It has no accounts, no forms and no server.
+This repository is a static portfolio site. It has no accounts, no forms and no server-side code.
 
 ## Report a problem
 

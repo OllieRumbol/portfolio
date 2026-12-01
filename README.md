@@ -16,7 +16,7 @@ Live site: <https://ollierumbol.github.io/portfolio/>
 
 ## How it is built
 
-- [React Router](https://reactrouter.com/) 8 in framework mode builds each page into its own HTML file, so each page has its own address and its own link preview. GitHub Pages serves the files. [ADR 0001](docs/adr/0001-pre-rendered-pages-on-github-pages.md) explains why.
+- [React Router](https://reactrouter.com/) 8 in framework mode builds each page into its own HTML file, so each page has its own address, title and description, which link previews and search results show. GitHub Pages serves the files. [ADR 0001](docs/adr/0001-pre-rendered-pages-on-github-pages.md) explains why.
 - [React](https://react.dev/) 19, with the [React Compiler](https://react.dev/learn/react-compiler).
 - [TypeScript](https://www.typescriptlang.org/) 6.0. Version 7 is out, but `typescript-eslint` does not support it yet.
 - The text of the site is typed data in `src/content/`.
@@ -54,18 +54,18 @@ Before the first end-to-end test, install Chromium for Playwright:
 npx playwright install chromium
 ```
 
-| Command                        | What it does                                                                                                                                    |
-| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run typecheck`            | Type checks the site, the end-to-end tests and the config files                                                                                 |
-| `npm run lint`                 | Runs ESLint. Any warning fails.                                                                                                                 |
-| `npm run format:check`         | Checks the formatting. `npm run format` fixes it.                                                                                               |
-| `npm run spell`                | Checks the spelling of the content and this README in British English                                                                           |
-| `npm test`                     | Runs the unit and component tests                                                                                                               |
-| `npm run build`                | Builds the site into `build/client`                                                                                                             |
-| `npm run e2e`                  | Runs the end-to-end tests in Chromium against the built site. Build first.                                                                      |
-| `npm run lighthouse`           | Checks the performance score of every page with Lighthouse: mobile profile, median of 3 runs, at least 90. Build first. It needs Google Chrome. |
-| `npm run release-check`        | Runs the tests for a release: every external link responds. Build first. It needs an internet connection.                                       |
-| `npm audit --audit-level=high` | Fails on a package with a known high or critical vulnerability                                                                                  |
+| Command                        | What it does                                                                                                                                                |
+| ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run typecheck`            | Type checks the site, the end-to-end tests and the TypeScript config files                                                                                  |
+| `npm run lint`                 | Runs ESLint. Any warning fails.                                                                                                                             |
+| `npm run format:check`         | Checks the formatting. `npm run format` fixes it.                                                                                                           |
+| `npm run spell`                | Checks the spelling of the content and this README in British English                                                                                       |
+| `npm test`                     | Runs the unit and component tests                                                                                                                           |
+| `npm run build`                | Builds the site into `build/client`                                                                                                                         |
+| `npm run e2e`                  | Runs the end-to-end tests in Chromium against the built site. Build first.                                                                                  |
+| `npm run lighthouse`           | Checks the performance score of every page with Lighthouse: mobile profile, median of 3 runs, at least 90. Build first. It needs Google Chrome or Chromium. |
+| `npm run release-check`        | Runs the tests for a release: every external link responds. Build first. It needs an internet connection.                                                   |
+| `npm audit --audit-level=high` | Fails on a package with a known high or critical vulnerability                                                                                              |
 
 The end-to-end tests and Lighthouse serve the built site with `scripts/serve-pages.mjs`. It follows GitHub Pages' rules: a folder serves its `index.html`, and an unknown address serves `404.html`.
 
