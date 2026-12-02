@@ -38,4 +38,35 @@ test.describe("print (test 30)", () => {
       expect(overflow).toBe(0);
     });
   }
+
+  test("a printed page shows each external link's address, and nothing moves", async ({
+    page,
+  }) => {
+    await page.goto("");
+    // An element with a transition and an animation of its own, to show the print rule
+    // turns both off.
+    await page.evaluate(() => {
+      const moving = document.createElement("div");
+      moving.id = "moving";
+      moving.style.transition = "opacity 1s";
+      moving.style.animation = "spin 1s infinite";
+      document.body.append(moving);
+    });
+
+    await page.emulateMedia({ media: "print" });
+
+    const gitHub = page
+      .getByRole("contentinfo")
+      .getByRole("link", { name: "GitHub" });
+    const href = await gitHub.getAttribute("href");
+    const after = await gitHub.evaluate(
+      (link) => getComputedStyle(link, "::after").content,
+    );
+    expect(after).toBe(`" (${href})"`);
+    await expect(page.locator("#moving")).toHaveCSS(
+      "transition-duration",
+      "0s",
+    );
+    await expect(page.locator("#moving")).toHaveCSS("animation-name", "none");
+  });
 });

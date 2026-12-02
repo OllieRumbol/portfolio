@@ -150,6 +150,8 @@ Base branch: release/redesign
     - Outside the list: `vite.config.ts` lets Vitest read `tokens.css` (`css.include`), for test 10. `tsconfig.node.json` adds the DOM types, for the e2e tests' browser callbacks. A favicon test is in `e2e/pages.spec.ts`.
     - The top bar writes only `backdrop-filter`. With the `-webkit-` line as well, the minifier kept only the prefixed one, which Chromium ignores. The build adds the prefix.
     - The button styles are in `TopBar.module.css` for now. T12's contact action may need them shared.
+    - Open for the owner: below 641 px the top bar has no page links, which conflicts with spec 6.1.7 item 1. In the dark theme only colour marks the current page (2.28:1 against the other links).
+    - Review fixes: `npm update` brought every direct dependency but TypeScript to its latest version (the `npm outdated` rule), `scroll-padding-top` keeps focus clear of the sticky bar, and test 30 checks link addresses and no motion in print.
 
 - [ ] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2

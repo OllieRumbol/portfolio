@@ -27,6 +27,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* The sticky top bar is 64 px high. Without this, a focused element or a linked section
+     can scroll under it. */
+  scroll-padding-top: 80px;
 }
 
 body {
