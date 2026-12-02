@@ -248,7 +248,7 @@ The site makes no network calls at run time, so most failure kinds do not apply.
 
 | Situation | Behaviour |
 | --- | --- |
-| JavaScript fails or is turned off | Every page shows all its text, links and finished drawings from the pre-rendered HTML. Tabs show every panel. Only the interactions are lost (spec section 6.7). |
+| JavaScript fails or is turned off | Every page shows all its text, links and finished drawings from the pre-rendered HTML. On a phone, the page links in the top bar are in a menu that needs JavaScript, and the OB mark still links home. Tabs show every panel. Only the interactions are lost (spec section 6.7). |
 | Fonts fail to load | The system font stack is used: `system-ui` and `ui-monospace`. Layout still fits, because widths do not depend on Geist. |
 | Browser storage is blocked or throws | The theme follows the device setting, and the toggle still works for that visit. |
 | `IntersectionObserver` is missing | Drawings show their finished state at once. |
@@ -304,7 +304,7 @@ There is nothing to observe at run time: no server and no analytics (spec sectio
 | # | Test | Spec | Defect it catches |
 | --- | --- | --- | --- |
 | 1 | Each of the four pages is its own HTML file, returns status 200 at its address, and has its own `title`, `description` and Open Graph tags with a full image address | 6.1.7 item 1, 6.6 | A page that shares the home page's preview, or a missing page |
-| 2 | With JavaScript turned off, each page shows its headings, every project, every year's projects, every PageSuite role and every link | 6.7, 6.5 item 10 | Content that only appears after the script runs |
+| 2 | With JavaScript turned off, each page shows its headings, every project, every year's projects, every PageSuite role and every link. The top bar's page links are checked at desktop width, because on a phone they are in the menu (spec 6.7) | 6.7, 6.5 item 10 | Content that only appears after the script runs |
 | 3 | Every internal link on every page leads to a page or section that exists | 6.1.7 items 1 and 4 | A broken link between pages |
 | 4 | Old addresses: `#/aboutMe` opens Experience, `#/projects` opens Projects, `#/articles`, `#/cv` and an unknown `#/` address open the home page | 6.1.7 item 5, 6.2 | A blank page for an old shared link |
 | 5 | An unknown address under `/portfolio/` shows "Page not found" with a link home | 6.1.7 item 4 | A blank or default GitHub page |
