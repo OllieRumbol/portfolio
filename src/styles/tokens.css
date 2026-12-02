@@ -18,6 +18,9 @@
   --glow: rgba(21, 128, 61, 0.14);
   --shadow:
     0 1px 2px rgba(12, 20, 16, 0.04), 0 12px 32px -16px rgba(12, 20, 16, 0.12);
+  /* The phone menu's panel, from docs/design/mockups/phone-menu.html. In dark it adds a drop
+     shadow, so the panel stands off the page behind it. */
+  --menu-shadow: var(--shadow);
   /* The draughts board squares. */
   --sq-dark: #15803d;
   --sq-light: #e3f3e8;
@@ -45,6 +48,9 @@
     --on-green: #06240f;
     --glow: rgba(74, 222, 128, 0.12);
     --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    --menu-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.03) inset,
+      0 16px 32px -16px rgba(0, 0, 0, 0.6);
     --sq-dark: #1c6b3c;
     --sq-light: #1b231e;
   }

@@ -149,7 +149,7 @@ Base branch: release/redesign
     - The button styles are in `TopBar.module.css`. T12's contact action may need them shared.
     - T7b adds the phone menu, because the top bar has no page links below 641 px (spec 6.1.7 item 1). It also adds a bolder current page link with a green dot, which the owner chose on 2026-12-02, because only colour marked it (2.28:1 in dark).
 
-- [ ] **T7b — Add the phone menu and the current page mark**
+- [x] **T7b — Add the phone menu and the current page mark**
   - Refs: spec 6.1.7 item 1, spec 6.5 items 5, 8 and 9, spec 6.6 (accessibility); plan 3.2, plan 3.6, plan 7.2 test 31
   - Depends on: T7
   - Done when:
@@ -162,6 +162,11 @@ Base branch: release/redesign
     - Test 31 passes. Tests 6, 10 and 30 still pass.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse && npm outdated`
   - Notes:
+    - Evidence: pull request #24. Verify passed on `dab4be2`, every probe failed as expected, and every review finding is fixed. Test 31 is `e2e/phone-menu.spec.ts`.
+    - `TopBar` holds the menu state. `MenuButton` and `PhoneMenu` are their own components. The panel is a second navigation, "Menu", so tests find the bar's links in "Main". Testing Library does not skip `inert`, so tests check it.
+    - Outside the Done-when list, with tests: the menu closes on any change of page and stays closed on a return, on Tab out of the bar, and when the window grows past 640 px (`phoneWidth` in `TopBar.tsx` must match the CSS). Choosing an item focuses the button.
+    - The scrim is outside `<header>`, because the header's `backdrop-filter` holds a fixed child inside the bar. New token `--menu-shadow`: the dark panel's drop shadow from `phone-menu.html`.
+    - The owner accepted on 2026-12-02 that the phone menu needs JavaScript (spec 6.7, plan 4). Test 2 (T8) checks the top bar's page links at desktop width.
 
 - [ ] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2
