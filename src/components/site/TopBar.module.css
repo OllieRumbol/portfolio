@@ -1,0 +1,93 @@
+/* From .bar, nav, .brand, .mark, .links and nav .button in
+   docs/design/mockups/d-modern-v3.html, and the current page in experience.html. */
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
+  /* The build adds the -webkit- prefix for Safari. Writing both lines made the minifier keep
+     only the prefixed one, which Chromium ignores. */
+  backdrop-filter: blur(14px);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  height: 64px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: auto;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  gap: 24px;
+}
+
+.links a {
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.links a:hover,
+.links a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--green);
+  border-radius: 10px;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.contact:hover {
+  filter: brightness(1.05);
+}
+
+.long {
+  margin-right: 0.28em;
+}
+
+@media (max-width: 900px) {
+  .long {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .links,
+  .contact {
+    display: none;
+  }
+}

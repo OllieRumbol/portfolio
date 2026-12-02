@@ -27,5 +27,8 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     // Component tests sit beside their components.
     include: ["src/**/*.test.{ts,tsx}"],
+    // Vitest replaces CSS with an empty string unless it is listed here. The contrast test
+    // (test 10) reads the colours from tokens.css.
+    css: { include: [/tokens\.css/] },
   },
 });
