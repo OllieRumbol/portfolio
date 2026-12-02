@@ -1,8 +1,38 @@
-import { render, screen, within } from "@testing-library/react";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { TopBar } from "@/components/site/TopBar";
+
+// jsdom has no matchMedia. This one starts at phone width, and resizeTo changes the width.
+let phoneWidth = true;
+const widthListeners = new Set<() => void>();
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", (query: string) => ({
+    media: query,
+    get matches() {
+      return phoneWidth;
+    },
+    addEventListener: (_type: string, listener: () => void) =>
+      widthListeners.add(listener),
+    removeEventListener: (_type: string, listener: () => void) =>
+      widthListeners.delete(listener),
+  }));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  widthListeners.clear();
+  phoneWidth = true;
+});
+
+function resizeTo(phone: boolean) {
+  phoneWidth = phone;
+  act(() => {
+    widthListeners.forEach((listener) => listener());
+  });
+}
 
 function renderAt(address: string) {
   const Stub = createRoutesStub([{ path: "*", Component: TopBar }]);
@@ -225,6 +255,20 @@ describe("TopBar phone menu", () => {
 
     expect(screen.getByRole("link", { name: "Page link" })).toHaveFocus();
     expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
+  // As when a phone turns sideways and back.
+  it("closes when the window grows past the phone width, and stays closed", async () => {
+    const user = userEvent.setup();
+    renderAt("/");
+
+    const button = await screen.findByRole("button", { name: "Menu" });
+    await user.click(button);
+    resizeTo(false);
+    resizeTo(true);
+
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(phoneMenu()).toHaveAttribute("inert");
   });
 
   it("stays open while focus moves inside the menu", async () => {

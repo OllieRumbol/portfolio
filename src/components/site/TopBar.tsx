@@ -9,6 +9,10 @@ import styles from "@/components/site/TopBar.module.css";
 
 const menuId = "site-menu";
 
+// The width at which the menu button shows. It must match the 640 px media queries in
+// TopBar.module.css, MenuButton.module.css and PhoneMenu.module.css.
+const phoneWidth = "(max-width: 640px)";
+
 // The bar at the top of every page. NavLink marks the current page with aria-current.
 // At 640 px and below, the page links move into a menu that drops from under the bar
 // (docs/design/mockups/phone-menu.html).
@@ -61,6 +65,21 @@ export function TopBar() {
 
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [menuOpen]);
+
+  // When the window grows past the phone width, as when a phone turns sideways, the bar's
+  // own links show again and the menu closes. It does not open again when the window
+  // narrows.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const phone = matchMedia(phoneWidth);
+    function closeWhenWider() {
+      if (!phone.matches) setOpenOn(null);
+    }
+
+    phone.addEventListener("change", closeWhenWider);
+    return () => phone.removeEventListener("change", closeWhenWider);
   }, [menuOpen]);
 
   return (

@@ -176,6 +176,19 @@ test.describe("phone menu at 375 px (test 31)", () => {
     await expectClosed(page);
   });
 
+  test("the menu closes when the window grows past 640 px, and stays closed", async ({
+    page,
+  }) => {
+    await page.goto("");
+    await openMenu(page);
+
+    await page.setViewportSize({ width: 812, height: 375 });
+    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
+    await page.setViewportSize({ width: 375, height: 812 });
+
+    await expectClosed(page);
+  });
+
   test("Tab skips the closed menu", async ({ page }) => {
     await page.goto("");
     await menuButton(page).focus();
