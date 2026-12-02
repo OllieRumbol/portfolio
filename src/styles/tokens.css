@@ -1,0 +1,51 @@
+/* Every colour on the site (plan section 3.6). The values come from the approved mock-ups:
+   d-modern-v3.html for the two themes, and claude.html for the terminal.
+   The theme script in root.tsx sets data-theme on <html> before the page paints. */
+
+:root {
+  --bg: #f4f6f3;
+  --surface: #ffffff;
+  --raised: #f4f6f3;
+  --line: #e2e6e1;
+  --ink: #0c1410;
+  --muted: #5a665f;
+  --green: #15803d;
+  --green-soft: #e3f3e8;
+  /* Green text on the pale green badge background. The approved green gives 4.36 there,
+     under the 4.5 that WCAG AA needs (plan section 3.5, "Light theme badge green"). */
+  --green-on-soft: #147a3a;
+  --on-green: #ffffff;
+  --glow: rgba(21, 128, 61, 0.14);
+  --shadow:
+    0 1px 2px rgba(12, 20, 16, 0.04), 0 12px 32px -16px rgba(12, 20, 16, 0.12);
+  /* The draughts board squares. */
+  --sq-dark: #15803d;
+  --sq-light: #e3f3e8;
+
+  /* The build hook terminal on the Claude page, drawn as a terminal in both themes.
+     The red marks the failed build line in that drawing only. */
+  --term-bg: #0b100d;
+  --term-ink: #cfe8d7;
+  --term-ok: #6ee7a0;
+  --term-error: #ff8f8f;
+}
+
+/* Screen only, so a page always prints in the light theme (spec section 6.7). */
+@media screen {
+  :root[data-theme="dark"] {
+    --bg: #090c0a;
+    --surface: #111512;
+    --raised: #171c18;
+    --line: #232a25;
+    --ink: #eef3ef;
+    --muted: #98a59d;
+    --green: #4ade80;
+    --green-soft: #12301f;
+    --green-on-soft: #4ade80;
+    --on-green: #06240f;
+    --glow: rgba(74, 222, 128, 0.12);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset;
+    --sq-dark: #1c6b3c;
+    --sq-light: #1b231e;
+  }
+}

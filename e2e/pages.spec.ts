@@ -153,3 +153,23 @@ test.describe("files and console", () => {
     });
   }
 });
+
+// The favicon: the OB mark as an SVG, with a PNG for browsers without SVG icons
+// (T7, chosen by the owner on 2026-11-30).
+test("every page links the SVG favicon and its PNG fallback", async ({
+  page,
+  request,
+}) => {
+  for (const address of everyAddress) {
+    await page.goto(address);
+
+    for (const type of ["image/svg+xml", "image/png"]) {
+      const icon = page.locator(`head link[rel="icon"][type="${type}"]`);
+      await expect(icon, `${address} ${type}`).toHaveCount(1);
+      const href = await icon.getAttribute("href");
+      const response = await request.get(new URL(href ?? "", page.url()).href);
+      expect(response.status(), String(href)).toBe(200);
+      expect(response.headers()["content-type"]).toContain(type);
+    }
+  }
+});

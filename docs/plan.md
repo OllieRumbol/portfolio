@@ -92,6 +92,8 @@ Each component keeps its styles next to it in a CSS module, for example `RoleSte
 
 * `docs/design/mockups/d-modern-v3.html`, `experience.html`, `projects-v3.html` and `claude.html`: the approved design. Their CSS and scripts are the reference for each component's look and behaviour. Each component is built against its mock-up and measured against it (section 7.2, test 12).
 * `docs/design/mockups/not-found.html`: the approved not-found page. It is not linked from the other mock-ups, because the site never links to it.
+* `docs/design/mockups/phone-menu.html`: the approved phone navigation for the top bar on every page (spec section 6.5, item 5).
+* `docs/design/mockups/current-page-options.html`: option C is the approved current page mark in the desktop top bar (spec section 6.5, item 5). The other options are not built from.
 * `docs/design/mockups/projects.html` and `projects-v2.html`: superseded by `projects-v3.html`. Not built from.
 * `docs/design/mockups/hero-options.html`: not used. It is a record of the title options.
 * The mock-ups' external links have no `target`. The pages follow spec section 6.1.7, item 3, not the mock-ups (section 6, external links).
@@ -218,7 +220,7 @@ There is no database. All content is in `src/content/`, as typed constants, chec
 
 | Item | Choice |
 | --- | --- |
-| References | The four approved page mock-ups and the not-found page mock-up in `docs/design/mockups/` (spec section 6.5, item 5). The owner rejected three earlier directions as basic and untidy. |
+| References | The four approved page mock-ups, the phone menu mock-up and the not-found page mock-up in `docs/design/mockups/` (spec section 6.5, item 5). The owner rejected three earlier directions as basic and untidy. |
 | Character | Modern, clean, smart and unique (spec section 6.5, item 1). |
 | Signature | Small, accurate, interactive details that come from something real (spec section 6.5, item 6). For each page: **home**, the arrow that lands in the "o" of Bourne and the three project drawings; **Experience**, the career drawn to scale, the 2026 chart, the PageSuite steps, the skill map and the grade chart; **Projects**, the drawings that play on screen and the "How it's built" diagrams; **Claude**, the work loop, the rule that lights for a file, the build hook terminal and the counted results; **not found**, the 0 of 404 drawn as the home page's target, with the arrow landing in the outer ring. |
 | Type | Geist for everything, Geist Mono for code, tokens and file names. Sizes from the mock-ups: page titles `clamp(3rem, 9vw, 6.5rem)`, section titles `clamp(1.9rem, 3.6vw, 2.9rem)`, body 1rem with line height 1.6, small labels 0.8 to 0.9rem. |
@@ -331,6 +333,7 @@ There is nothing to observe at run time: no server and no analytics (spec sectio
 | 28 | On every page, no cookie is set, and no request goes to another origin | 6.6 privacy | A tracker, or a font or script loaded from another site |
 | 29 | Every external link opens in a new tab with `rel="noopener noreferrer"`. No internal link does. | 6.1.7 item 3 | A link copied from the mock-ups without a new tab |
 | 30 | Print: with print media, each page has no top bar, shows every tab panel in light theme colours, and nothing overflows the page width | 6.7 | A page that prints dark, or with hidden panels |
+| 31 | At 375 px, the menu button opens a menu that links to every page and to LinkedIn, and marks the current page. The menu closes with its button, a link, a tap outside it and Escape, and Escape returns focus to the button. Tab skips a closed menu. At 1280 px the button is hidden, the links show, and the current link is bolder with a green dot. The links do not move when the current page changes. | 6.1.7 item 1, 6.5 item 8, 6.6 accessibility | A page that a phone reader cannot reach, a menu that traps or loses focus, or a current page that only colour marks |
 
 ---
 

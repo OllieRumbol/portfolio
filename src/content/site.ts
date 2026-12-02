@@ -14,6 +14,16 @@ export const linkedIn: Link = {
   href: "https://www.linkedin.com/in/oliver-bourne-a17aa91a3/",
 };
 
+// The contact action on every page (spec section 6.1.9, item 1).
+export const contactLabel = "Message me on LinkedIn";
+
+// The pages in the top bar, at their real addresses under the basename.
+export const pageLinks: Link[] = [
+  { label: "Experience", href: "/experience/" },
+  { label: "Projects", href: "/projects/" },
+  { label: "Claude", href: "/claude/" },
+];
+
 export type PageText = { title: string; description: string };
 
 export const pages = {

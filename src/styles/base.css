@@ -1,0 +1,137 @@
+/* The global rules: type, content width, radii, focus and printing (plan sections 3.5
+   and 3.6). Everything else is in a CSS module next to its component. The values come
+   from the approved mock-ups. */
+
+:root {
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, Consolas, monospace;
+
+  --text-page-title: clamp(3rem, 9vw, 6.5rem);
+  --text-section-title: clamp(1.9rem, 3.6vw, 2.9rem);
+  --text-small: 0.875rem;
+
+  --content-width: 1136px;
+  --side-padding: 20px;
+
+  --radius-large: 24px;
+  --radius-card: 20px;
+  --radius-button: 12px;
+  --radius-chip: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* The sticky top bar is 64 px high. Without this, a focused element or a linked section
+     can scroll under it. */
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(
+    900px 480px at 85% -120px,
+    var(--glow),
+    transparent 70%
+  );
+  background-repeat: no-repeat;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: var(--text-page-title);
+  font-weight: 600;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+h3 {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* The content width, as .wrap in the mock-ups. */
+.wrap {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--side-padding);
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* A reader can print a page or save it as a PDF (spec section 6.7, plan section 3.5).
+   tokens.css keeps the dark theme to the screen, so the light colours print. */
+@media print {
+  body {
+    background-image: none;
+  }
+
+  /* The top bar and the theme toggle are of no use on paper. */
+  [data-print="hide"] {
+    display: none !important;
+  }
+
+  /* Every tab panel is shown, so nothing is missing from the page. */
+  [role="tabpanel"][hidden] {
+    display: block !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  /* An external link shows its address, which paper cannot follow. */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+  }
+}
