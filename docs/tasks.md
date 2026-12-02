@@ -168,6 +168,7 @@ Base branch: release/redesign
     - New token `--menu-shadow`: in dark, `phone-menu.html` adds a drop shadow to the panel that the shared `--shadow` does not have.
     - Testing Library does not skip an `inert` element, so the unit tests check `inert` themselves.
     - Test 31 is `e2e/phone-menu.spec.ts`. The menu, the button and the desktop mark were measured against both mock-ups at 375 px and 1280 px, in both themes: no differences.
+    - The owner accepted on 2026-12-02 that the phone menu needs JavaScript (spec 6.7). The popover feature, which works without JavaScript, was rejected as more work and more to prove in Safari and Firefox.
 
 - [ ] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2

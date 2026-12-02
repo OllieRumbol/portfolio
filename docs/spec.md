@@ -406,7 +406,7 @@ The exact content of each row is checked against the setup at the design step.
 
 ### 6.7 Edge cases
 
-* JavaScript is slow or fails: the reader still sees the text and links of the page they opened.
+* JavaScript is slow or fails: the reader still sees the text and links of the page they opened. On a phone, the page links are in a menu that needs JavaScript. Without it, the OB mark still links to the home page. The owner accepted this on 2026-12-02.
 * A project has no live site, or no image.
 * A linked project site is offline: the portfolio is not affected.
 * Very long testimonial text on a phone.
