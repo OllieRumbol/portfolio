@@ -38,16 +38,25 @@ describe("ThemeToggle", () => {
     ).toBeInTheDocument();
   });
 
-  it("still switches the theme when storage is blocked", async () => {
+  it("still switches the theme when storage is blocked, with no error", async () => {
     vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
       throw new DOMException("Storage is blocked", "SecurityError");
     });
+    // React reports an error thrown in a click handler to the window.
+    const errors: unknown[] = [];
+    const recordError = (event: ErrorEvent) => {
+      errors.push(event.error);
+      event.preventDefault();
+    };
+    window.addEventListener("error", recordError);
     render(<ThemeToggle />);
 
     await userEvent.click(
       screen.getByRole("button", { name: "Switch to dark theme" }),
     );
+    window.removeEventListener("error", recordError);
 
     expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(errors).toEqual([]);
   });
 });
