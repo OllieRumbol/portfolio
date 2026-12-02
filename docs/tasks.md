@@ -143,6 +143,13 @@ Base branch: release/redesign
     - Tests 6, 10 and 30 pass.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse && npm outdated`
   - Notes:
+    - The owner chose the footer on 2026-12-02: "Oliver Bourne, Full Stack Developer" on the left, "Message me on LinkedIn" and "GitHub" on the right, and no page links. The mock-up footers hold only draft text.
+    - Below 641 px the top bar hides the page links and the LinkedIn button, as the mock-up does. The footer keeps "Message me on LinkedIn" at every width.
+    - The dark theme is inside `@media screen` in `tokens.css`, so every page prints light. Without JavaScript the page shows the light theme. The print rule that shows hidden tab panels is in `base.css`; test 30 checks it when T13 and T14 add tab panels.
+    - `public/favicon.png` is rendered from `public/favicon.svg` at 32 × 32 px with Playwright's Chromium (an `<img>` of the SVG, screenshot with no background).
+    - Outside the list: `vite.config.ts` lets Vitest read `tokens.css` (`css.include`), for test 10. `tsconfig.node.json` adds the DOM types, for the e2e tests' browser callbacks. A favicon test is in `e2e/pages.spec.ts`.
+    - The top bar writes only `backdrop-filter`. With the `-webkit-` line as well, the minifier kept only the prefixed one, which Chromium ignores. The build adds the prefix.
+    - The button styles are in `TopBar.module.css` for now. T12's contact action may need them shared.
 
 - [ ] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2
