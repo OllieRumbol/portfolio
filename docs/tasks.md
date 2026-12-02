@@ -131,7 +131,7 @@ Base branch: release/redesign
     - Outside the list: a placeholder-form test on `src/content` and `src/pages`. `tsconfig.node.json` has the `@/` alias for the e2e tests. The spell check skips `*.test.ts`.
     - Carried forward: the testimonials fixture from `f8a8089` (T12). The test for spec 6.1.5 item 5 (T16).
 
-- [ ] **T7 — Add the design tokens, theme, print styles, top bar and footer**
+- [x] **T7 — Add the design tokens, theme, print styles, top bar and footer**
   - Refs: spec 6.1.9 item 1, spec 6.5 items 1, 2, 3, 8 and 9, spec 6.6 (accessibility, privacy), spec 6.7; plan 3.5 (styling, fonts, theme, printing, light theme badge green), plan 3.6, plan 4
   - Depends on: T6
   - Done when:
@@ -143,15 +143,11 @@ Base branch: release/redesign
     - Tests 6, 10 and 30 pass.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse && npm outdated`
   - Notes:
-    - The owner chose the footer on 2026-12-02: "Oliver Bourne, Full Stack Developer" on the left, "Message me on LinkedIn" and "GitHub" on the right, and no page links. The mock-up footers hold only draft text.
-    - Below 641 px the top bar hides the page links and the LinkedIn button, as the mock-up does. The footer keeps "Message me on LinkedIn" at every width.
-    - The dark theme is inside `@media screen` in `tokens.css`, so every page prints light. Without JavaScript the page shows the light theme. The print rule that shows hidden tab panels is in `base.css`; test 30 checks it when T13 and T14 add tab panels.
-    - `public/favicon.png` is rendered from `public/favicon.svg` at 32 × 32 px with Playwright's Chromium (an `<img>` of the SVG, screenshot with no background).
-    - Outside the list: `vite.config.ts` lets Vitest read `tokens.css` (`css.include`), for test 10. `tsconfig.node.json` adds the DOM types, for the e2e tests' browser callbacks. A favicon test is in `e2e/pages.spec.ts`.
-    - The top bar writes only `backdrop-filter`. With the `-webkit-` line as well, the minifier kept only the prefixed one, which Chromium ignores. The build adds the prefix.
-    - The button styles are in `TopBar.module.css` for now. T12's contact action may need them shared.
-    - Open for the owner: below 641 px the top bar has no page links, which conflicts with spec 6.1.7 item 1. In the dark theme only colour marks the current page (2.28:1 against the other links).
-    - Review fixes: `npm update` brought every direct dependency but TypeScript to its latest version (the `npm outdated` rule), `scroll-padding-top` keeps focus clear of the sticky bar, and test 30 checks link addresses and no motion in print.
+    - Evidence: pull request #23. The owner chose the footer on 2026-12-02: the name and job title, "Message me on LinkedIn" and "GitHub", and no page links.
+    - The dark theme is inside `@media screen`, so pages print light. Test 30 checks hidden tab panels in print when T13 and T14 add them. Without JavaScript the page is light.
+    - `public/favicon.png` is rendered from `favicon.svg` at 32 × 32 px with Playwright's Chromium. Vitest reads `tokens.css` through `css.include`. Write only `backdrop-filter`: the build adds the prefix.
+    - The button styles are in `TopBar.module.css`. T12's contact action may need them shared.
+    - Open for the owner: no page links in the top bar below 641 px (spec 6.1.7 item 1), and only colour marks the current page in dark (2.28:1).
 
 - [ ] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2
