@@ -162,6 +162,12 @@ Base branch: release/redesign
     - Test 31 passes. Tests 6, 10 and 30 still pass.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse && npm outdated`
   - Notes:
+    - `TopBar` holds the menu state. `MenuButton` and `PhoneMenu` are their own components. The menu panel is a second navigation, "Menu", so tests find the bar's links in "Main".
+    - The menu is open only on the page where it was opened, so any change of page closes it, the Back button included. This is outside the Done-when list, with a unit test.
+    - The scrim is outside `<header>`: the header's `backdrop-filter` makes a fixed child sit inside the bar.
+    - New token `--menu-shadow`: in dark, `phone-menu.html` adds a drop shadow to the panel that the shared `--shadow` does not have.
+    - Testing Library does not skip an `inert` element, so the unit tests check `inert` themselves.
+    - Test 31 is `e2e/phone-menu.spec.ts`. The menu, the button and the desktop mark were measured against both mock-ups at 375 px and 1280 px, in both themes: no differences.
 
 - [ ] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2

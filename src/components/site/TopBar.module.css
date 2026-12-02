@@ -45,6 +45,8 @@
 }
 
 .links a {
+  position: relative;
+  display: inline-grid;
   color: var(--muted);
   font-size: 0.95rem;
   font-weight: 500;
@@ -54,6 +56,38 @@
 .links a:hover,
 .links a[aria-current="page"] {
   color: var(--ink);
+}
+
+/* The current page: bolder, with a green dot under it, so colour is not the only sign.
+   The owner chose this on 2026-12-02, option C in
+   docs/design/mockups/current-page-options.html. A hidden bold copy of the label sets
+   each link's width, so the links do not move when the current page changes. */
+.links a > span,
+.links a::before {
+  grid-area: 1 / 1;
+  text-align: center;
+}
+
+.links a::before {
+  content: attr(data-label);
+  font-weight: 600;
+  visibility: hidden;
+}
+
+.links a[aria-current="page"] {
+  font-weight: 600;
+}
+
+.links a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+  transform: translateX(-50%);
 }
 
 .contact {
@@ -85,9 +119,38 @@
   }
 }
 
+/* Behind the open phone menu, the page fades back, from just under the bar. */
+.scrim {
+  display: none;
+  position: fixed;
+  inset: 65px 0 0;
+  z-index: 4;
+  background: color-mix(in srgb, var(--bg) 60%, transparent);
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 200ms ease,
+    visibility 0s linear 200ms;
+}
+
+.scrim[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+/* At 640 px and below the page links and the contact action move into the phone menu. */
 @media (max-width: 640px) {
+  .nav {
+    gap: 8px;
+  }
+
   .links,
   .contact {
     display: none;
+  }
+
+  .scrim {
+    display: block;
   }
 }
