@@ -183,7 +183,10 @@ test.describe("phone menu at 375 px (test 31)", () => {
     await openMenu(page);
 
     await page.setViewportSize({ width: 812, height: 375 });
-    await expect(menuButton(page)).toHaveAttribute("aria-expanded", "false");
+    // The button is hidden at this width, so the query must include hidden elements.
+    await expect(
+      page.getByRole("button", { name: "Menu", includeHidden: true }),
+    ).toHaveAttribute("aria-expanded", "false");
     await page.setViewportSize({ width: 375, height: 812 });
 
     await expectClosed(page);
