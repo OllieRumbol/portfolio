@@ -9,6 +9,20 @@ function renderAt(address: string) {
   render(<Stub initialEntries={[address]} />);
 }
 
+// The bar with a link after it, as the page body is on the site.
+function renderWithPageAt(address: string) {
+  function BarAndPage() {
+    return (
+      <>
+        <TopBar />
+        <a href="#page">Page link</a>
+      </>
+    );
+  }
+  const Stub = createRoutesStub([{ path: "*", Component: BarAndPage }]);
+  render(<Stub initialEntries={[address]} />);
+}
+
 // The bar's own links. The phone menu has a second set, in the "Menu" navigation.
 async function mainNav() {
   return screen.findByRole("navigation", { name: "Main" });
@@ -152,6 +166,7 @@ describe("TopBar phone menu", () => {
     await user.click(within(phoneMenu()).getByRole("link", { name: "Claude" }));
 
     expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(button).toHaveFocus();
   });
 
   it("closes with Escape and puts focus back on the button", async () => {
@@ -180,5 +195,50 @@ describe("TopBar phone menu", () => {
 
     expect(button).toHaveAttribute("aria-expanded", "false");
     expect(phoneMenu()).toHaveAttribute("inert");
+  });
+
+  // As after Back then Forward: the menu was open on this page, but the reader left it.
+  it("stays closed on a return to the page where it was opened", async () => {
+    const user = userEvent.setup();
+    renderAt("/");
+
+    const button = await screen.findByRole("button", { name: "Menu" });
+    await user.click(button);
+    const nav = await mainNav();
+    await user.click(within(nav).getByRole("link", { name: "Projects" }));
+    await user.click(within(nav).getByRole("link", { name: "Oliver Bourne" }));
+
+    expect(button).toHaveAttribute("aria-expanded", "false");
+    expect(phoneMenu()).toHaveAttribute("inert");
+  });
+
+  it("closes when Tab moves past the last menu item", async () => {
+    const user = userEvent.setup();
+    renderWithPageAt("/");
+
+    const button = await screen.findByRole("button", { name: "Menu" });
+    await user.click(button);
+    within(phoneMenu())
+      .getByRole("link", { name: "Message me on LinkedIn" })
+      .focus();
+    await user.tab();
+
+    expect(screen.getByRole("link", { name: "Page link" })).toHaveFocus();
+    expect(button).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("stays open while focus moves inside the menu", async () => {
+    const user = userEvent.setup();
+    renderAt("/");
+
+    const button = await screen.findByRole("button", { name: "Menu" });
+    await user.click(button);
+    within(phoneMenu()).getByRole("link", { name: "Projects" }).focus();
+    await user.tab();
+
+    expect(
+      within(phoneMenu()).getByRole("link", { name: "Claude" }),
+    ).toHaveFocus();
+    expect(button).toHaveAttribute("aria-expanded", "true");
   });
 });

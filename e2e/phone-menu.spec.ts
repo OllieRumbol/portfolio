@@ -146,6 +146,36 @@ test.describe("phone menu at 375 px (test 31)", () => {
     await expect(menuButton(page)).toBeFocused();
   });
 
+  test("Tab past the last menu item closes the menu", async ({ page }) => {
+    await page.goto("");
+    await openMenu(page);
+    await phoneMenu(page)
+      .getByRole("link", { name: "Message me on LinkedIn" })
+      .focus();
+
+    await page.keyboard.press("Tab");
+
+    await expectClosed(page);
+    const inBar = await page.evaluate(
+      () => document.activeElement?.closest("header") !== null,
+    );
+    expect(inBar).toBe(false);
+  });
+
+  test("the menu stays closed after Back to the page where it was opened", async ({
+    page,
+  }) => {
+    await page.goto("experience/");
+    await openMenu(page);
+    await page.getByRole("link", { name: "Oliver Bourne" }).click();
+    await expect(page).toHaveURL(/\/portfolio\/$/);
+
+    await page.goBack();
+
+    await expect(page).toHaveURL(/\/portfolio\/experience\/$/);
+    await expectClosed(page);
+  });
+
   test("Tab skips the closed menu", async ({ page }) => {
     await page.goto("");
     await menuButton(page).focus();

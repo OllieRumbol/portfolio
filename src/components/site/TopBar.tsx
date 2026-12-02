@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type FocusEvent } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { MenuButton } from "@/components/site/MenuButton";
 import { PhoneMenu } from "@/components/site/PhoneMenu";
@@ -17,16 +17,36 @@ export function TopBar() {
   const menuButton = useRef<HTMLButtonElement>(null);
 
   // The menu is open only on the page where it was opened, so any change of page closes
-  // it, the Back button included.
+  // it, the Back button included. It is forgotten then, so it does not open again when the
+  // reader comes back to that page.
   const [openOn, setOpenOn] = useState<string | null>(null);
+  if (openOn !== null && openOn !== pathname) {
+    setOpenOn(null);
+  }
   const menuOpen = openOn === pathname;
 
   function closeMenu() {
     setOpenOn(null);
   }
 
+  // The chosen menu item becomes inert as the menu closes, so focus goes back to the button
+  // instead of being lost.
+  function closeMenuToButton() {
+    setOpenOn(null);
+    menuButton.current?.focus();
+  }
+
   function toggleMenu() {
     setOpenOn(menuOpen ? null : pathname);
+  }
+
+  // Tab past the last menu item closes the menu, so focus never sits on a link hidden
+  // under the panel. A tap that leaves focus nowhere does not count: the scrim handles it.
+  function closeWhenFocusLeaves(event: FocusEvent<HTMLElement>) {
+    const next = event.relatedTarget;
+    if (next instanceof Node && !event.currentTarget.contains(next)) {
+      closeMenu();
+    }
   }
 
   // Escape closes the menu and puts focus back on its button.
@@ -45,7 +65,11 @@ export function TopBar() {
 
   return (
     <>
-      <header className={styles.bar} data-print="hide">
+      <header
+        className={styles.bar}
+        data-print="hide"
+        onBlur={closeWhenFocusLeaves}
+      >
         <nav className={`wrap ${styles.nav}`} aria-label="Main">
           <Link className={styles.brand} to="/">
             <span className={styles.mark} aria-hidden="true">
@@ -81,7 +105,7 @@ export function TopBar() {
             {linkedIn.label}
           </a>
         </nav>
-        <PhoneMenu id={menuId} open={menuOpen} onClose={closeMenu} />
+        <PhoneMenu id={menuId} open={menuOpen} onClose={closeMenuToButton} />
       </header>
       {/* Outside the header: its blur would hold a fixed element inside the bar. A tap on the
           faded page closes the menu. Keyboard readers close it with Escape or the button. */}
