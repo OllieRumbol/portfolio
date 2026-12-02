@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone menu, version 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  /* Tokens and top bar copied from d-modern-v3.html. */
+  :root {
+    --bg: #f4f6f3;
+    --surface: #ffffff;
+    --raised: #f4f6f3;
+    --line: #e2e6e1;
+    --ink: #0c1410;
+    --muted: #5a665f;
+    --green: #15803d;
+    --green-soft: #e3f3e8;
+    --on-green: #ffffff;
+    --glow: rgba(21, 128, 61, 0.14);
+    --shadow: 0 1px 2px rgba(12, 20, 16, 0.04), 0 12px 32px -16px rgba(12, 20, 16, 0.12);
+  }
+  :root[data-theme="dark"] {
+    --bg: #090c0a;
+    --surface: #111512;
+    --raised: #171c18;
+    --line: #232a25;
+    --ink: #eef3ef;
+    --muted: #98a59d;
+    --green: #4ade80;
+    --green-soft: #12301f;
+    --on-green: #06240f;
+    --glow: rgba(74, 222, 128, 0.12);
+    --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 16px 32px -16px rgba(0, 0, 0, 0.6);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(900px 480px at 85% -120px, var(--glow), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1136px; margin: 0 auto; padding: 0 20px; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 5;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; margin-right: auto; }
+  .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--green); color: var(--on-green); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+  .links { display: flex; gap: 24px; }
+  .links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .links a:hover, .links a[aria-current="page"] { color: var(--ink); }
+  .icon-button {
+    position: relative; overflow: hidden;
+    width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+    display: grid; place-items: center; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .icon-button svg { width: 18px; height: 18px; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 38px; padding: 0 14px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+    background: var(--green); color: var(--on-green); border: 1px solid var(--green);
+  }
+  .button-long { margin-right: 0.28em; }
+  @media (max-width: 900px) { nav .button-long { display: none; } }
+
+  #theme svg { position: absolute; transition: transform 300ms ease, opacity 200ms ease; }
+  #theme .theme-sun { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+  :root[data-theme="dark"] #theme .theme-moon { opacity: 0; transform: rotate(90deg) scale(0.6); }
+  :root[data-theme="dark"] #theme .theme-sun { opacity: 1; transform: none; }
+
+  /* ---- New: the phone menu. Over 640 px nothing changes. ---- */
+  #menu-button, .menu, .scrim { display: none; }
+
+  @media (max-width: 640px) {
+    nav { gap: 8px; }
+    .links, nav > .button { display: none; }
+    #menu-button { display: grid; }
+    .menu, .scrim { display: block; }
+  }
+
+  /* The three lines fold into a cross: the outer two turn about their centres
+     and meet in the middle, and the middle one shrinks away. */
+  #menu-button line {
+    transform-box: fill-box; transform-origin: center;
+    transition: transform 260ms cubic-bezier(0.3, 0.7, 0.2, 1), opacity 160ms ease;
+  }
+  [data-menu="open"] #menu-button .line-top { transform: translateY(6px) rotate(45deg); }
+  [data-menu="open"] #menu-button .line-middle { transform: scaleX(0); opacity: 0; }
+  [data-menu="open"] #menu-button .line-bottom { transform: translateY(-6px) rotate(-45deg); }
+
+  /* The panel drops from under the bar. It is hidden from screen readers and the
+     Tab key while closed. */
+  .menu {
+    position: absolute; top: 100%; left: 0; right: 0;
+    padding: 6px 20px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    visibility: hidden; opacity: 0; transform: translateY(-8px);
+    transition: opacity 180ms ease, transform 240ms cubic-bezier(0.3, 0.7, 0.2, 1), visibility 0s linear 240ms;
+  }
+  [data-menu="open"] .menu { visibility: visible; opacity: 1; transform: none; transition-delay: 0s; }
+
+  .menu ul { list-style: none; margin: 0; padding: 0; }
+  .menu li + li { border-top: 1px solid var(--line); }
+  .menu li a {
+    display: flex; align-items: center; gap: 12px;
+    height: 54px; text-decoration: none;
+    font-size: 1.05rem; font-weight: 500; color: var(--muted);
+  }
+  .menu li a:hover { color: var(--ink); }
+  .menu .arrow { width: 16px; height: 16px; margin-left: auto; color: var(--muted); transition: transform 200ms ease; }
+  .menu li a:hover .arrow { transform: translateX(3px); }
+
+  /* The current page: ink, bolder, and a green dot. Not colour alone. */
+  .menu .dot { width: 8px; height: 8px; border-radius: 50%; background: transparent; flex: none; }
+  .menu li a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+  .menu li a[aria-current="page"] .dot { background: var(--green); }
+
+  /* The rows slide in one after another, 40 ms apart. */
+  .menu li, .menu .button { opacity: 0; transform: translateY(-4px); transition: opacity 200ms ease, transform 240ms ease; }
+  [data-menu="open"] .menu li, [data-menu="open"] .menu .button { opacity: 1; transform: none; }
+  [data-menu="open"] .menu li:nth-child(1) { transition-delay: 40ms; }
+  [data-menu="open"] .menu li:nth-child(2) { transition-delay: 80ms; }
+  [data-menu="open"] .menu li:nth-child(3) { transition-delay: 120ms; }
+  [data-menu="open"] .menu .button { transition-delay: 160ms; }
+
+  .menu .button { display: flex; width: 100%; height: 46px; margin-top: 12px; border-radius: 12px; font-size: 0.95rem; }
+
+  /* Behind the panel, the page fades back. A tap on it closes the menu. */
+  .scrim {
+    position: fixed; inset: 65px 0 0 0; z-index: 4;
+    background: color-mix(in srgb, var(--bg) 60%, transparent);
+    opacity: 0; visibility: hidden;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+  [data-menu="open"] .scrim { opacity: 1; visibility: visible; transition-delay: 0s; }
+
+  .still *, .still *::before, .still *::after { transition: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; }
+  }
+
+  /* Placeholder page behind the bar. */
+  .page h1 { margin: 40px 0 16px; font-size: clamp(3rem, 9vw, 6.5rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.95; }
+  .skeleton { display: grid; gap: 12px; }
+  .skeleton i { display: block; height: 12px; border-radius: 6px; background: var(--line); }
+  .skeleton i:nth-child(3n) { width: 70%; }
+  .skeleton .card { height: 140px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); margin-top: 12px; }
+
+  /* ---- The review page around the frames. ---- */
+  .review { max-width: 1240px; margin: 0 auto; padding: 40px 20px 60px; }
+  .review h1 { margin: 0 0 8px; font-size: 2rem; letter-spacing: -0.03em; line-height: 1.1; }
+  .review p { margin: 0 0 8px; color: var(--muted); max-width: 70ch; }
+  .review ul { margin: 12px 0 32px; padding-left: 20px; max-width: 70ch; }
+  .review li { margin-bottom: 4px; }
+  /* Light pair on the first row, dark pair on the second. */
+  .frames { display: grid; grid-template-columns: repeat(2, 375px); gap: 28px; }
+  .frames .wide { grid-column: 1 / -1; }
+  @media (max-width: 840px) { .frames { grid-template-columns: 375px; } }
+  figure { margin: 0; }
+  figcaption { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+  figcaption span { color: var(--muted); font-weight: 500; }
+  iframe { display: block; width: 375px; height: 667px; border: 1px solid var(--line); border-radius: 24px; background: var(--bg); box-shadow: var(--shadow); }
+  .wide iframe { width: 1024px; height: 220px; border-radius: 16px; }
+  @media (max-width: 1100px) { .wide { display: none; } }
+</style>
+</head>
+<body>
+<script>
+  // Opened with ?frame=…, this file draws one phone screen. Opened plainly, it shows the
+  // review page with every frame side by side.
+  const params = new URLSearchParams(location.search);
+  document.documentElement.dataset.theme = params.get("theme") === "dark" ? "dark" : "light";
+</script>
+
+<div id="screen" hidden>
+  <div class="bar">
+    <nav class="wrap" aria-label="Main">
+      <a class="brand" href="#"><span class="mark" aria-hidden="true">OB</span>Oliver Bourne</a>
+      <div class="links">
+        <a href="#" aria-current="page">Experience</a>
+        <a href="#">Projects</a>
+        <a href="#">Claude</a>
+      </div>
+      <button id="theme" class="icon-button" type="button" aria-label="Switch to dark theme">
+        <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <button id="menu-button" class="icon-button" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line class="line-top" x1="4" y1="6" x2="20" y2="6"/>
+          <line class="line-middle" x1="4" y1="12" x2="20" y2="12"/>
+          <line class="line-bottom" x1="4" y1="18" x2="20" y2="18"/>
+        </svg>
+      </button>
+      <a class="button" href="#" aria-label="Message me on LinkedIn"><span class="button-long">Message me on</span>LinkedIn</a>
+    </nav>
+    <div class="menu" id="menu">
+      <ul>
+        <li><a href="#" aria-current="page"><span class="dot" aria-hidden="true"></span>Experience<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="#"><span class="dot" aria-hidden="true"></span>Projects<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+        <li><a href="#"><span class="dot" aria-hidden="true"></span>Claude<svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+      </ul>
+      <a class="button" href="#">Message me on LinkedIn</a>
+    </div>
+  </div>
+  <div class="scrim" id="scrim"></div>
+  <main class="wrap page">
+    <h1>Experience</h1>
+    <div class="skeleton" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+      <div class="card"></div>
+      <div class="card"></div>
+    </div>
+  </main>
+</div>
+
+<div id="review" class="review" hidden>
+  <h1>Phone menu, version 1</h1>
+  <p>A draft for review. The grey bars are placeholder content.</p>
+  <ul>
+    <li>Over 640 px nothing changes: the three page links and "Message me on LinkedIn" stay in the bar.</li>
+    <li>At 640 px and below, a menu button sits next to the theme toggle.</li>
+    <li>A tap opens a panel under the bar with Experience, Projects, Claude and "Message me on LinkedIn".</li>
+    <li>The current page has a green dot and bolder text, so colour is not the only sign.</li>
+    <li>The menu closes when you tap the button again, tap a link, tap the faded page, or press Escape.</li>
+    <li>Every frame is live. Tap the menu button or the theme toggle to try it.</li>
+  </ul>
+  <!-- The frames get their src from the script, on the review page only. A hidden iframe
+       still loads, so a src here would make every frame load the frames again. -->
+  <div class="frames">
+    <figure><figcaption>Light <span>closed</span></figcaption><iframe title="Light theme, menu closed" data-src="?frame&amp;theme=light"></iframe></figure>
+    <figure><figcaption>Light <span>open</span></figcaption><iframe title="Light theme, menu open" data-src="?frame&amp;theme=light&amp;open"></iframe></figure>
+    <figure><figcaption>Dark <span>closed</span></figcaption><iframe title="Dark theme, menu closed" data-src="?frame&amp;theme=dark"></iframe></figure>
+    <figure><figcaption>Dark <span>open</span></figcaption><iframe title="Dark theme, menu open" data-src="?frame&amp;theme=dark&amp;open"></iframe></figure>
+    <figure class="wide"><figcaption>Tablet, 1024 px <span>no change</span></figcaption><iframe title="Light theme at 1024 px" data-src="?frame&amp;theme=light"></iframe></figure>
+  </div>
+</div>
+
+<script>
+  const root = document.documentElement;
+
+  if (!params.has("frame")) {
+    document.getElementById("review").hidden = false;
+    document.querySelectorAll("iframe[data-src]").forEach((frame) => { frame.src = frame.dataset.src; });
+  } else {
+    document.getElementById("review").remove();
+    document.getElementById("screen").hidden = false;
+
+    const themeButton = document.getElementById("theme");
+    const menuButton = document.getElementById("menu-button");
+    const scrim = document.getElementById("scrim");
+
+    function setTheme(theme) {
+      root.dataset.theme = theme;
+      themeButton.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
+    }
+    setTheme(root.dataset.theme);
+    themeButton.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+
+    function setMenu(open) {
+      root.dataset.menu = open ? "open" : "closed";
+      menuButton.setAttribute("aria-expanded", String(open));
+    }
+    menuButton.addEventListener("click", () => setMenu(root.dataset.menu !== "open"));
+    scrim.addEventListener("click", () => setMenu(false));
+    document.querySelectorAll(".menu a").forEach((link) => {
+      link.addEventListener("click", (event) => { event.preventDefault(); setMenu(false); });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && root.dataset.menu === "open") {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+
+    // The "open" frames start open, with no animation.
+    if (params.has("open")) {
+      root.classList.add("still");
+      setMenu(true);
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("still")));
+    } else {
+      setMenu(false);
+    }
+  }
+</script>
+</body>
+</html>

@@ -147,7 +147,20 @@ Base branch: release/redesign
     - The dark theme is inside `@media screen`, so pages print light. Test 30 checks hidden tab panels in print when T13 and T14 add them. Without JavaScript the page is light.
     - `public/favicon.png` is rendered from `favicon.svg` at 32 × 32 px with Playwright's Chromium. Vitest reads `tokens.css` through `css.include`. Write only `backdrop-filter`: the build adds the prefix.
     - The button styles are in `TopBar.module.css`. T12's contact action may need them shared.
-    - Open for the owner: no page links in the top bar below 641 px (spec 6.1.7 item 1), and only colour marks the current page in dark (2.28:1).
+    - T7b adds the phone menu, because the top bar has no page links below 641 px (spec 6.1.7 item 1). Open for the owner: only colour marks the current page in dark (2.28:1).
+
+- [ ] **T7b — Add the phone menu**
+  - Refs: spec 6.1.7 item 1, spec 6.5 items 5, 8 and 9, spec 6.6 (accessibility); plan 3.2, plan 3.6, plan 7.2 test 31
+  - Depends on: T7
+  - Done when:
+    - At 640 px and below, the top bar has a menu button next to the theme toggle. Above 640 px, the top bar does not change.
+    - The menu links to Experience, Projects and Claude, and has "Message me on LinkedIn". The current page has a dot and bold text.
+    - The menu closes with its button, with a link, with a tap outside it and with Escape. Escape returns focus to the button. Tab skips a closed menu.
+    - The button has `aria-expanded` and `aria-controls`, and its label says what it does.
+    - The menu matches `phone-menu.html` at 375 px, in both themes, closed and open. With reduced motion, it opens with no animation.
+    - Test 31 passes. Tests 6, 10 and 30 still pass.
+  - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse && npm outdated`
+  - Notes:
 
 - [ ] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2
