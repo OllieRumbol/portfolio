@@ -93,6 +93,7 @@ Each component keeps its styles next to it in a CSS module, for example `RoleSte
 * `docs/design/mockups/d-modern-v3.html`, `experience.html`, `projects-v3.html` and `claude.html`: the approved design. Their CSS and scripts are the reference for each component's look and behaviour. Each component is built against its mock-up and measured against it (section 7.2, test 12).
 * `docs/design/mockups/not-found.html`: the approved not-found page. It is not linked from the other mock-ups, because the site never links to it.
 * `docs/design/mockups/phone-menu.html`: the approved phone navigation for the top bar on every page (spec section 6.5, item 5).
+* `docs/design/mockups/current-page-options.html`: option C is the approved current page mark in the desktop top bar (spec section 6.5, item 5). The other options are not built from.
 * `docs/design/mockups/projects.html` and `projects-v2.html`: superseded by `projects-v3.html`. Not built from.
 * `docs/design/mockups/hero-options.html`: not used. It is a record of the title options.
 * The mock-ups' external links have no `target`. The pages follow spec section 6.1.7, item 3, not the mock-ups (section 6, external links).
@@ -332,7 +333,7 @@ There is nothing to observe at run time: no server and no analytics (spec sectio
 | 28 | On every page, no cookie is set, and no request goes to another origin | 6.6 privacy | A tracker, or a font or script loaded from another site |
 | 29 | Every external link opens in a new tab with `rel="noopener noreferrer"`. No internal link does. | 6.1.7 item 3 | A link copied from the mock-ups without a new tab |
 | 30 | Print: with print media, each page has no top bar, shows every tab panel in light theme colours, and nothing overflows the page width | 6.7 | A page that prints dark, or with hidden panels |
-| 31 | At 375 px, the menu button opens a menu that links to every page and to LinkedIn, and marks the current page. The menu closes with its button, a link, a tap outside it and Escape, and Escape returns focus to the button. Tab skips a closed menu. At 1280 px the button is hidden and the links show. | 6.1.7 item 1, 6.5 item 8, 6.6 accessibility | A page that a phone reader cannot reach, or a menu that traps or loses focus |
+| 31 | At 375 px, the menu button opens a menu that links to every page and to LinkedIn, and marks the current page. The menu closes with its button, a link, a tap outside it and Escape, and Escape returns focus to the button. Tab skips a closed menu. At 1280 px the button is hidden, the links show, and the current link is bolder with a green dot. The links do not move when the current page changes. | 6.1.7 item 1, 6.5 item 8, 6.6 accessibility | A page that a phone reader cannot reach, a menu that traps or loses focus, or a current page that only colour marks |
 
 ---
 

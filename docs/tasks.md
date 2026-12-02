@@ -147,13 +147,14 @@ Base branch: release/redesign
     - The dark theme is inside `@media screen`, so pages print light. Test 30 checks hidden tab panels in print when T13 and T14 add them. Without JavaScript the page is light.
     - `public/favicon.png` is rendered from `favicon.svg` at 32 × 32 px with Playwright's Chromium. Vitest reads `tokens.css` through `css.include`. Write only `backdrop-filter`: the build adds the prefix.
     - The button styles are in `TopBar.module.css`. T12's contact action may need them shared.
-    - T7b adds the phone menu, because the top bar has no page links below 641 px (spec 6.1.7 item 1). Open for the owner: only colour marks the current page in dark (2.28:1).
+    - T7b adds the phone menu, because the top bar has no page links below 641 px (spec 6.1.7 item 1). It also adds a bolder current page link with a green dot, which the owner chose on 2026-12-02, because only colour marked it (2.28:1 in dark).
 
-- [ ] **T7b — Add the phone menu**
+- [ ] **T7b — Add the phone menu and the current page mark**
   - Refs: spec 6.1.7 item 1, spec 6.5 items 5, 8 and 9, spec 6.6 (accessibility); plan 3.2, plan 3.6, plan 7.2 test 31
   - Depends on: T7
   - Done when:
-    - At 640 px and below, the top bar has a menu button next to the theme toggle. Above 640 px, the top bar does not change.
+    - At 640 px and below, the top bar has a menu button next to the theme toggle. Above 640 px, only the current page mark changes.
+    - Above 640 px, the current page link is bolder, with a green dot under it, as in option C of `current-page-options.html`. The links do not move when the current page changes.
     - The menu links to Experience, Projects and Claude, and has "Message me on LinkedIn". The current page has a dot and bold text.
     - The menu closes with its button, with a link, with a tap outside it and with Escape. Escape returns focus to the button. Tab skips a closed menu.
     - The button has `aria-expanded` and `aria-controls`, and its label says what it does.
