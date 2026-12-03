@@ -182,7 +182,7 @@ Base branch: release/redesign
     - Axe cannot judge contrast over the background glow, so test 10 checks contrast (plan 7.2 test 9, approved 2026-12-03). Without JavaScript, test 2 sees the light theme only.
     - Outside the Done-when list: a space in the top bar's LinkedIn link text (axe, WCAG 2.5.3), the WebKit 404 console check, and `@babel/core` 8.1.5.
 
-- [ ] **T9 — Add the layout check and the mock-up comparison**
+- [x] **T9 — Add the layout check and the mock-up comparison**
   - Refs: spec 6.5 items 1, 5 and 8; plan 7.1 (the layout check), plan 7.2 tests 8 and 12
   - Depends on: T8
   - Done when:
@@ -191,12 +191,11 @@ Base branch: release/redesign
     - Test 12 has a helper that compares a page's content width, title sizes, card radii and grid columns with its mock-up, at 1280 px and 375 px.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e`
   - Notes:
-    - Test 8 is `e2e/layout.spec.ts`, with the check in `e2e/layoutFaults.ts` and one fixture page for each fault kind in `e2e/fixtures/layout/`. Test 12's helper is `differencesFromMockup` in `e2e/mockupMeasures.ts`; `e2e/mockup.spec.ts` tests it and compares every page's top bar and content width now.
-    - How the check reads plan 3.6: a card is a box with a background or border and corners of 16 px or more. A short label is up to four words in a link that stands on its own, a button, or a small rounded box (chip, tag, badge). Overlaps count only between blocks in the flow, not positioned or sticky ones. The side margin is 20 px. The inside of an SVG drawing is not checked. Text overflow is checked sideways only: with a tight line height the letters reach past the box's top and bottom (4 px above and 3 px below for a 104 px title at line height 1.05).
-    - Calibrated on the approved mock-ups. Faults it found in them, for the page tasks: the "Tech lead" step button wraps at 360 and 375 px (T14); at 360 px the Draughts story block is 12 px wider than its section (T15); "00:05" runs 3 px out of its box at 1024 px (T16).
-    - For T10 onwards: each page task adds its titles, cards and grids to test 12 in `e2e/mockup.spec.ts`. Test 8 needs no change for a new page; a tab only needs `role="tab"`.
-    - Outside the Done-when list: the placeholder pages' `<main>` gets the `wrap` class. Test 8 found their text against the window edge.
-    - Verify ran locally in Chromium and WebKit; Firefox does not start on this machine, so the CI `e2e` check proves it.
+    - Test 8 is `e2e/layout.spec.ts` (check in `e2e/layoutFaults.ts`, fixtures in `e2e/fixtures/layout/`). Test 12's helper is `differencesFromMockup` in `e2e/mockupMeasures.ts`, used by `e2e/mockup.spec.ts`.
+    - Plan 3.6 as read: a card has a background or border and radius ≥ 16 px; a short label is ≤ 4 words in a stand-alone link, button or small rounded box; overlaps count between blocks in flow only; text overflow is checked sideways only.
+    - Mock-up faults for the page tasks: "Tech lead" wraps at 360 and 375 px (T14); the Draughts story block is 12 px too wide at 360 px (T15); "00:05" overflows 3 px at 1024 px (T16).
+    - For T10 onwards: add each page's titles, cards and grids to test 12. Test 8 needs no change; a tab needs `role="tab"`.
+    - Evidence: pull request #26
 
 ## Phase 3 — Pages
 
