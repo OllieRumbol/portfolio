@@ -219,7 +219,7 @@ Base branch: release/redesign
     - Outside the Done-when list: the Experience page has the four sections the strip links to. The final-year months (October 2019 – May 2020) come from `experience.html`; the owner confirms them.
     - Open from T8: test 9's open-menu axe check can run while the menu links fade in, and fail on contrast (1 in 20 runs).
 
-- [ ] **T11 — Build the home page project cards and their drawings**
+- [x] **T11 — Build the home page project cards and their drawings**
   - Refs: spec 6.1.5, spec 6.5 items 4, 6 and 9; plan 3.1 (`components/drawings`), plan 3.5 (drawings, animations), plan 3.6
   - Depends on: T10
   - Done when:
@@ -229,13 +229,11 @@ Base branch: release/redesign
     - Test 17 passes, and the page checks pass for the cards.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
-    - Owner approved, 2026-12-03: a new hook, `usePlayOnHover`, plays the cards on hover, focus or tap. Plan sections 3.1 and 3.5 now name it next to `usePlayOnView`. New types `ProjectCard`, `Square` and `DraughtsPosition`, now in plan section 3.3.
-    - Differences from `d-modern-v3.html`, listed in the pull request: a new token, because the mock-up's expired on 2026-10-31; the finished drawing at rest with reduced motion, without JavaScript and without IntersectionObserver; the token snaps back when the pointer leaves; the drawings move from finished to waiting when the page hydrates, as the T10 arrow does; card titles are `h2`; Picktime's last booking is at 1.90 s, not 1.95 s.
-    - Outside the Done-when list: `Card` passes article attributes, such as the hover handlers. New piece colour tokens. "Picktime" is in the spell-check words.
-    - The token: HS256, signed with a made-up key that only `projects.test.ts` holds. It expires at 2099-12-31T23:59:59Z.
+    - Evidence: pull request #28. Owner decisions, 2026-12-03: the new hook `usePlayOnHover` (plan 3.1 and 3.5); the types `ProjectCard`, `Square` and `DraughtsPosition` (plan 3.3); fix test 11's theme toggle race in T11.
+    - Differences from `d-modern-v3.html` are in the pull request. The main one: a new token, signed with a made-up key that only `projects.test.ts` holds, which expires at 2099-12-31T23:59:59Z, because the mock-up's expired on 2026-10-31.
     - For T15: the drawings in `components/drawings` take `state` and an optional `hint`, so the Projects page can play them with `usePlayOnView`. The board size is `--cell` in `DraughtsCapture.module.css`. The drawings' content is in `content/projects.ts`.
-    - Fixed in T11, owner's choice on 2026-12-03: test 11's "the keyboard can use the theme toggle and follow a link" failed about 1 run in 10 (6 of 60 on `release/redesign`), because it pressed Enter before the page hydrated. It now presses again until the theme changes.
-    - After the reviews: a tap on a card's text plays the drawing, and a tap outside the card stops it. A mouse that leaves does not stop a drawing that has focus. The JWT checks shrink so the longest name fits between 900 and 960 px. Picktime's labels stay on one line at 360 px. Not done: types for `jwtDrawing` and `picktimeDrawing`; they would be a further plan 3.3 change, and tests check their facts.
+    - Outside the Done-when list: `Card` passes article attributes; new piece colour tokens; "Picktime" is in the spell-check words; test 11 now presses Enter until the theme changes.
+    - Not done: types for `jwtDrawing` and `picktimeDrawing`; they would be a further plan 3.3 change, and tests check their facts.
 
 - [ ] **T12 — Build the testimonials, the Claude teaser and the closing contact**
   - Refs: spec 4.1 defect 10, spec 6.1.1 (Testimonials), spec 6.1.2 rule 5, spec 6.1.9 item 1; plan 3.2 (testimonials), plan 3.4 (`testimonials.ts`)
