@@ -191,6 +191,11 @@ Base branch: release/redesign
     - Test 12 has a helper that compares a page's content width, title sizes, card radii and grid columns with its mock-up, at 1280 px and 375 px.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e`
   - Notes:
+    - Test 8 is `e2e/layout.spec.ts`, with the check in `e2e/layoutFaults.ts` and one fixture page for each fault kind in `e2e/fixtures/layout/`. Test 12's helper is `differencesFromMockup` in `e2e/mockupMeasures.ts`; `e2e/mockup.spec.ts` tests it and compares every page's top bar and content width now.
+    - How the check reads plan 3.6: a card is a box with a background or border and corners of 16 px or more. A short label is up to four words in a link that stands on its own, a button, or a small rounded box (chip, tag, badge). Overlaps count only between blocks in the flow, not positioned ones. The side margin is 20 px. The inside of an SVG drawing is not checked.
+    - Calibrated on the approved mock-ups. Faults it found in them, for the page tasks: the "Tech lead" step button wraps at 360 and 375 px (T14); at 360 px the Draughts story block is 12 px wider than its section (T15); "00:05" runs 3 px out of its box at 1024 px (T16).
+    - For T10 onwards: each page task adds its titles, cards and grids to test 12 in `e2e/mockup.spec.ts`. Test 8 needs no change for a new page; a tab only needs `role="tab"`.
+    - Outside the Done-when list: the placeholder pages' `<main>` gets the `wrap` class. Test 8 found their text against the window edge.
 
 ## Phase 3 — Pages
 

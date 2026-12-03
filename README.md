@@ -56,18 +56,18 @@ npx playwright install chromium firefox webkit
 
 If Playwright's Firefox does not start on your machine, run the other two browsers with `npx playwright test --project=chromium --project=webkit`. The `e2e` job in CI runs all three.
 
-| Command                        | What it does                                                                                                                                                         |
-| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run typecheck`            | Type checks the site, the end-to-end tests and the TypeScript config files                                                                                           |
-| `npm run lint`                 | Runs ESLint. Any warning fails.                                                                                                                                      |
-| `npm run format:check`         | Checks the formatting. `npm run format` fixes it.                                                                                                                    |
-| `npm run spell`                | Checks the spelling of the content and this README in British English                                                                                                |
-| `npm test`                     | Runs the unit and component tests                                                                                                                                    |
-| `npm run build`                | Builds the site into `build/client`                                                                                                                                  |
-| `npm run e2e`                  | Runs the end-to-end tests against the built site. Build first. All of them run in Chromium; the page tests also run in Firefox and WebKit. Axe checks accessibility. |
-| `npm run lighthouse`           | Checks the performance score of every page with Lighthouse: mobile profile, median of 3 runs, at least 90. Build first. It needs Google Chrome or Chromium.          |
-| `npm run release-check`        | Runs the tests for a release: every external link responds. Build first. It needs an internet connection.                                                            |
-| `npm audit --audit-level=high` | Fails on a package with a known high or critical vulnerability                                                                                                       |
+| Command                        | What it does                                                                                                                                                                                                  |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run typecheck`            | Type checks the site, the end-to-end tests and the TypeScript config files                                                                                                                                    |
+| `npm run lint`                 | Runs ESLint. Any warning fails.                                                                                                                                                                               |
+| `npm run format:check`         | Checks the formatting. `npm run format` fixes it.                                                                                                                                                             |
+| `npm run spell`                | Checks the spelling of the content and this README in British English                                                                                                                                         |
+| `npm test`                     | Runs the unit and component tests                                                                                                                                                                             |
+| `npm run build`                | Builds the site into `build/client`                                                                                                                                                                           |
+| `npm run e2e`                  | Runs the end-to-end tests against the built site. Build first. All of them run in Chromium; the page tests also run in Firefox and WebKit. Axe checks accessibility, and the layout check runs at ten widths. |
+| `npm run lighthouse`           | Checks the performance score of every page with Lighthouse: mobile profile, median of 3 runs, at least 90. Build first. It needs Google Chrome or Chromium.                                                   |
+| `npm run release-check`        | Runs the tests for a release: every external link responds. Build first. It needs an internet connection.                                                                                                     |
+| `npm audit --audit-level=high` | Fails on a package with a known high or critical vulnerability                                                                                                                                                |
 
 The end-to-end tests and Lighthouse serve the built site with `scripts/serve-pages.mjs`. It follows GitHub Pages' rules: a folder serves its `index.html`, and an unknown address serves `404.html`.
 

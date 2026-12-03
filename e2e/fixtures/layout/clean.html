@@ -1,0 +1,94 @@
+<!doctype html>
+<!-- Things the layout check must accept. Each is common on the site. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Clean</title>
+    <style>
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .wrap {
+        padding: 0 20px;
+      }
+      .bar {
+        background: #eee;
+        border-bottom: 1px solid #ccc;
+      }
+      .only-for-screen-readers {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        padding: 16px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 999px;
+        background: #dfd;
+      }
+      .strip {
+        overflow-x: auto;
+      }
+      .strip p {
+        width: 900px;
+        margin: 0;
+      }
+      .holder {
+        position: relative;
+      }
+      .badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- A full-width band, with its content inside the side padding. -->
+    <div class="bar"><nav class="wrap">Brand</nav></div>
+    <main class="wrap">
+      <!-- A page title may wrap. -->
+      <h1>A page title that is long enough to wrap</h1>
+      <span class="only-for-screen-readers"
+        >Text only a screen reader reads</span
+      >
+      <!-- Cards of one height side by side. -->
+      <div class="row">
+        <article class="card">One short card</article>
+        <article class="card">
+          Another card, with more text in it than the first one has
+        </article>
+      </div>
+      <p><span class="pill">A pill</span></p>
+      <!-- A link inside a sentence may wrap. -->
+      <p>
+        A sentence with a link,
+        <a href="#here">which is long enough to wrap onto the next line</a>, and
+        more.
+      </p>
+      <!-- A strip that scrolls sideways on its own. -->
+      <div class="strip">
+        <p>A wide line that the strip scrolls, not the page.</p>
+      </div>
+      <!-- A badge placed over its card on purpose. -->
+      <div class="holder">
+        <p>Placed under a badge</p>
+        <span class="badge">New</span>
+      </div>
+    </main>
+  </body>
+</html>
