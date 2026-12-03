@@ -86,12 +86,21 @@ test.describe("the mock-up comparison (test 12)", () => {
 
 // The parts every page shares already: the top bar and the main content width. Each page
 // task adds its titles, cards and grids.
-const mockups: Record<string, string> = {
+const mockups: Partial<Record<string, string>> = {
   "": "d-modern-v3.html",
   "experience/": "experience.html",
   "projects/": "projects-v3.html",
   "claude/": "claude.html",
 };
+
+// A new page fails at once with a clear message until it has a mock-up here.
+function mockupFor(address: string) {
+  const mockup = mockups[address];
+  if (mockup === undefined) {
+    throw new Error(`No mock-up for /portfolio/${address}. Add it to mockups.`);
+  }
+  return mockup;
+}
 
 test.describe("each page's shared parts match its mock-up (test 12)", () => {
   const sharedParts: Part[] = [
@@ -109,7 +118,10 @@ test.describe("each page's shared parts match its mock-up (test 12)", () => {
     },
   ];
   const pages = [
-    ...sitePages.map(({ address }) => ({ address, mockup: mockups[address] })),
+    ...sitePages.map(({ address }) => ({
+      address,
+      mockup: mockupFor(address),
+    })),
     { address: "no-such-page", mockup: "not-found.html" },
   ];
 

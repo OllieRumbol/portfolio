@@ -30,8 +30,11 @@ function measureIn(element: Element, measure: Measure): number[] {
   const style = getComputedStyle(element);
   switch (measure) {
     case "content width":
+      // The box's exact width: clientWidth is rounded to a whole pixel.
       return [
-        element.clientWidth -
+        element.getBoundingClientRect().width -
+          parseFloat(style.borderLeftWidth) -
+          parseFloat(style.borderRightWidth) -
           parseFloat(style.paddingLeft) -
           parseFloat(style.paddingRight),
       ];
@@ -40,9 +43,14 @@ function measureIn(element: Element, measure: Measure): number[] {
     case "card radius":
       return [parseFloat(style.borderTopLeftRadius)];
     case "grid columns":
+      // Without the line names, such as [content-start], which are not columns.
       return style.gridTemplateColumns === "none"
         ? []
-        : style.gridTemplateColumns.split(" ").map(parseFloat);
+        : style.gridTemplateColumns
+            .replace(/\[[^\]]*\]/g, "")
+            .trim()
+            .split(/\s+/)
+            .map(parseFloat);
   }
 }
 
@@ -66,8 +74,10 @@ function isSame(page: number[], mockup: number[]) {
 
 // Every difference between the page and its mock-up, as lines such as
 // "1280 px, title size "Section title": page 32 px, mock-up 46.4 px".
-// The mock-up opens offline: its web fonts do not load, and the four measures do not
-// depend on the font.
+// The mock-up opens offline, so its web fonts do not load. The content width, title
+// sizes, card radii and grid columns sized in pixels or fr do not depend on the font. A
+// column sized by its content, such as `auto`, does: compare such a grid with care.
+// The page is left at the last width, 375 px, and at the address given.
 export async function differencesFromMockup(
   page: Page,
   address: string,

@@ -58,7 +58,13 @@ test.describe("the layout check finds each kind of fault (test 8)", () => {
 for (const theme of themes) {
   for (const width of widths) {
     test.describe(`the layout at ${width} px, in ${theme} (test 8)`, () => {
-      test.use({ colorScheme: theme, viewport: { width, height: 900 } });
+      // Reduced motion, so drawings show their finished state and nothing moves while
+      // the check measures it (src/hooks/usePlayOnView.ts).
+      test.use({
+        colorScheme: theme,
+        reducedMotion: "reduce",
+        viewport: { width, height: 900 },
+      });
 
       for (const address of everyAddress) {
         test(`/portfolio/${address} has no layout fault`, async ({ page }) => {

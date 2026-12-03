@@ -48,6 +48,19 @@
         white-space: nowrap;
         margin: 0;
       }
+      .stats {
+        display: grid;
+        grid-template-columns: 110px 110px;
+        gap: 16px;
+      }
+      .stat b,
+      .stat span {
+        display: block;
+      }
+      .more {
+        display: block;
+        width: 160px;
+      }
       .holder {
         position: relative;
       }
@@ -88,6 +101,17 @@
           edge of the window, where the strip cuts it off.
         </p>
       </div>
+      <!-- A caption in a card may wrap: a card is not a label. -->
+      <div class="stats">
+        <div class="card stat">
+          <b>25</b><span>planned tasks completed</span>
+        </div>
+        <div class="card stat"><b>4</b><span>versions published</span></div>
+      </div>
+      <!-- A link of more than four words, on a line of its own, may wrap. -->
+      <a class="more" href="#case-study"
+        >Read how the timer function books a slot</a
+      >
       <!-- A badge placed over its card on purpose. -->
       <div class="holder">
         <p>Placed under a badge</p>

@@ -101,14 +101,28 @@ export function findLayoutFaults(margin: number): LayoutFault[] {
     return getComputedStyle(element).display === "inline";
   }
 
+  // An element with no box of its own: its children are laid out as its parent's.
+  function hasNoBox(element: Element) {
+    return getComputedStyle(element).display === "contents";
+  }
+
+  // The children that the browser lays out in this element, through any wrapper that has
+  // no box of its own.
+  function laidOutChildren(parent: Element): Element[] {
+    return [...parent.children].flatMap((child) =>
+      hasNoBox(child) ? laidOutChildren(child) : [child],
+    );
+  }
+
   // A block in the flow of the page. A box placed on top of another on purpose is
-  // positioned, and words inside a line are inline.
+  // positioned, words inside a line are inline, and a sticky top bar covers the page on
+  // purpose as it scrolls.
   function isBlockInFlow(element: Element) {
     const style = getComputedStyle(element);
     return (
       style.position !== "absolute" &&
       style.position !== "fixed" &&
-      style.display !== "contents" &&
+      style.position !== "sticky" &&
       style.display !== "inline"
     );
   }
@@ -142,10 +156,11 @@ export function findLayoutFaults(margin: number): LayoutFault[] {
     return isPictureOrControl || isRoundedBox(element);
   }
 
-  // The nearest element around the text that is not inline: the box the text must fit.
+  // The nearest element around the text that has a box and is not inline: the box the
+  // text must fit.
   function textBox(text: Text) {
     let element = text.parentElement;
-    while (element && isInline(element)) {
+    while (element && (isInline(element) || hasNoBox(element))) {
       element = element.parentElement;
     }
     return element;
@@ -175,7 +190,7 @@ export function findLayoutFaults(margin: number): LayoutFault[] {
   );
 
   // 2. Every piece of text the reader can see, with the boxes of its lines.
-  type ShownText = { owner: Element; lines: Box[] };
+  type ShownText = { owner: Element; words: number; lines: Box[] };
   const texts: ShownText[] = [];
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let node = walker.nextNode(); node; node = walker.nextNode()) {
@@ -189,7 +204,8 @@ export function findLayoutFaults(margin: number): LayoutFault[] {
     const lines = [...range.getClientRects()].filter(
       (line) => line.width > 0 && line.height > 0,
     );
-    if (lines.length > 0) texts.push({ owner, lines });
+    const words = text.data.trim().split(/\s+/).length;
+    if (lines.length > 0) texts.push({ owner, words, lines });
   }
 
   // 3. Sideways scroll.
@@ -247,9 +263,10 @@ export function findLayoutFaults(margin: number): LayoutFault[] {
     });
   }
 
-  // 6. Neighbouring blocks that cover each other.
-  for (const parent of elements) {
-    const children = [...parent.children].filter(
+  // 6. Neighbouring blocks that cover each other. The body counts too, for the top bar,
+  // the page and the footer.
+  for (const parent of [document.body, ...elements]) {
+    const children = laidOutChildren(parent).filter(
       (child) => elements.includes(child) && isBlockInFlow(child),
     );
     for (let first = 0; first < children.length; first += 1) {
@@ -275,17 +292,18 @@ export function findLayoutFaults(margin: number): LayoutFault[] {
     const display = getComputedStyle(parent).display;
     if (!display.includes("grid") && !display.includes("flex")) continue;
 
-    const cards = [...parent.children].filter(
+    const cards = laidOutChildren(parent).filter(
       (child) =>
         elements.includes(child) && isBlockInFlow(child) && isCard(child),
     );
     const rows = new Map<number, Element[]>();
     for (const card of cards) {
       const top = Math.round(card.getBoundingClientRect().top);
-      const row = [...rows.keys()].find(
-        (rowTop) => Math.abs(rowTop - top) <= 1,
-      );
-      rows.set(row ?? top, [...(rows.get(row ?? top) ?? []), card]);
+      const rowTop =
+        [...rows.keys()].find((seen) => Math.abs(seen - top) <= 1) ?? top;
+      const row = rows.get(rowTop) ?? [];
+      row.push(card);
+      rows.set(rowTop, row);
     }
     for (const row of rows.values()) {
       if (row.length < 2) continue;
@@ -323,8 +341,12 @@ export function findLayoutFaults(margin: number): LayoutFault[] {
     return null;
   }
 
+  // Only the words the reader sees: hidden text, such as a label for screen readers, does
+  // not make a label longer.
   function wordsIn(element: Element) {
-    return (element.textContent ?? "").trim().split(/\s+/).length;
+    return texts
+      .filter(({ owner }) => element === owner || element.contains(owner))
+      .reduce((total, { words }) => total + words, 0);
   }
 
   const blocks = new Map<Element, Box[]>();
@@ -362,6 +384,8 @@ export function faultLines(faults: LayoutFault[]) {
 
 // Every fault on the page, in every tab state: once as the page loads, then once with each
 // tab chosen (plan section 7.1). A tab that the reader cannot see at this width is skipped.
+// Run it with reduced motion, so every drawing shows its finished state and nothing is
+// measured while it moves.
 export async function layoutFaultsInEveryTabState(page: Page) {
   const found = faultLines(await page.evaluate(findLayoutFaults, sideMargin));
   const tabs = page.getByRole("tab");
