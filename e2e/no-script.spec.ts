@@ -17,8 +17,15 @@ type PageContent = { headings: string[]; links: string[] };
 function pageContent(): PageContent {
   const inPhoneMenu = (element: Element) =>
     element.closest("#site-menu") !== null;
-  const text = (element: Element) =>
-    (element.textContent ?? "").replace(/\s+/g, " ").trim();
+  // Text hidden from screen readers is not part of a heading's name. The home page
+  // title draws its name for the eye and gives screen readers a hidden copy.
+  const text = (element: Element) => {
+    const copy = element.cloneNode(true) as Element;
+    copy.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => {
+      hidden.remove();
+    });
+    return (copy.textContent ?? "").replace(/\s+/g, " ").trim();
+  };
 
   const headings = [
     ...document.querySelectorAll("h1, h2, h3, h4, h5, h6"),
@@ -58,8 +65,10 @@ for (const theme of themes) {
         const stillPage = await noScript.newPage();
         await stillPage.goto(address);
 
-        // The whole heading, so "Projects" is not found inside "Earlier projects".
+        // The whole heading, so "Projects" is not found inside "Earlier projects". An
+        // empty name would match any heading.
         for (const heading of expected.headings) {
+          expect(heading, "a heading with no name").not.toBe("");
           await expect(
             stillPage
               .getByRole("heading", { name: heading, exact: true })

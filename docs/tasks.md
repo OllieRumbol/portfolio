@@ -202,7 +202,7 @@ Base branch: release/redesign
 Goal: Each page is built from its approved mock-up, with its content, its unique details and the page checks. Each page's pull request has a wording table for the owner (plan section 3.7).
 Base branch: release/redesign
 
-- [ ] **T10 — Build the home page title and career strip**
+- [x] **T10 — Build the home page title and career strip**
   - Refs: spec 6.1.1 (Introduction), spec 6.1.2, spec 6.1.9 item 1, spec 6.2, spec 6.5 items 5 and 6; plan 3.1 (home), plan 3.6, plan 3.7
   - Depends on: T6, T7, T8, T9
   - Done when:
@@ -213,6 +213,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Evidence: pull request #27. Owner decisions, 2026-12-03: option B in `title-summary-options.html`; each career block is one link; PageSuite role notes on mouse hover only (keyboard and touch readers get them on the Experience page); full month names; the final year's narrow text, whose words may break; the "now" text at full strength (axe contrast); newest first on a phone.
+    - The title's drawn letters are `aria-hidden`, with a hidden copy of the name. Test 2 leaves out `aria-hidden` text; test 31 finds the top bar by its menu button, because the hero is a `header` too.
+    - For T13: `useToday` gives the build month in the HTML and the reader's month after hydration; `lib/months.ts` counts and writes months. For T14: the four role texts in `content/experience.ts` are placeholders. For T11: the invite line under the hero.
+    - Outside the Done-when list: the Experience page has the four sections the strip links to. The final-year months (October 2019 – May 2020) come from `experience.html`; the owner confirms them.
+    - Open from T8: test 9's open-menu axe check can run while the menu links fade in, and fail on contrast (1 in 20 runs).
 
 - [ ] **T11 — Build the home page project cards and their drawings**
   - Refs: spec 6.1.5, spec 6.5 items 4, 6 and 9; plan 3.1 (`components/drawings`), plan 3.5 (drawings, animations), plan 3.6
