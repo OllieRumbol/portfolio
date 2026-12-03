@@ -24,6 +24,12 @@
   /* The draughts board squares. */
   --sq-dark: #15803d;
   --sq-light: #e3f3e8;
+  /* The draughts pieces, the same in both themes, from d-modern-v3.html. A dark piece has
+     a faint light edge, so it shows on a dark square. */
+  --piece-light: #ffffff;
+  --piece-dark: #0c1410;
+  --piece-dark-edge: rgba(255, 255, 255, 0.35);
+  --piece-lift-shadow: 0 5px 6px rgba(0, 0, 0, 0.3);
 
   /* The build hook terminal on the Claude page, drawn as a terminal in both themes.
      The red marks the failed build line in that drawing only. */

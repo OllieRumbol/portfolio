@@ -1,0 +1,207 @@
+/* From .slots, .clock, .faces and .cell in docs/design/mockups/d-modern-v3.html.
+
+   The plain style is the finished drawing: 00:05, and the three hours booked. "waiting"
+   shows the grid at 00:04, on screen only, so a printed page shows the drawing finished.
+   "playing" runs the booking, each cell at its own time, --at (plan section 3.5). */
+.slots {
+  width: 100%;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+/* The two times share one spot. The new one rises into place. */
+.clock {
+  position: relative;
+  display: inline-block;
+  width: 3.3em;
+  height: 1.5em;
+  margin-right: 6px;
+  font-size: 1.2rem;
+  vertical-align: middle;
+}
+
+.clock b {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.before {
+  opacity: 0;
+  transform: translateY(-7px);
+}
+
+.clock .after {
+  color: var(--green);
+}
+
+.faces {
+  display: grid;
+  grid-template-columns: 3.1em repeat(var(--targets), minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.face {
+  text-align: center;
+}
+
+.mine {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cell {
+  display: grid;
+  place-items: center;
+  height: 27px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.taken {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--line) 0 3px,
+    transparent 3px 6px
+  );
+}
+
+.booked {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.booked svg {
+  width: 13px;
+  height: 13px;
+  color: var(--on-green);
+}
+
+.foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 26px;
+  margin-top: 12px;
+}
+
+.hint {
+  display: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* The pale green badge, on the right. Green text on it uses --green-on-soft. */
+.result {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: var(--green-soft);
+  color: var(--green-on-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.result svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media screen {
+  .slots[data-play="waiting"] .before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .slots[data-play="waiting"] .after {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+
+  .slots[data-play="waiting"] .booked {
+    border-color: var(--line);
+    background: var(--surface);
+  }
+
+  .slots[data-play="waiting"] .booked svg,
+  .slots[data-play="waiting"] .result {
+    opacity: 0;
+  }
+
+  .slots[data-play="waiting"] .result {
+    transform: translateY(4px);
+  }
+
+  .slots[data-play="waiting"] .hint {
+    display: inline;
+  }
+}
+
+/* The clock turns to 00:05, the run books each hour in turn, and the result shows. */
+.slots[data-play="playing"] .clock b {
+  transition:
+    opacity 250ms ease,
+    transform 250ms ease;
+}
+
+.slots[data-play="playing"] .after {
+  transition-delay: 150ms;
+}
+
+.slots[data-play="playing"] .booked {
+  transition:
+    background 220ms ease var(--at),
+    border-color 220ms ease var(--at);
+  animation: bump 320ms var(--at) ease-out;
+}
+
+.slots[data-play="playing"] .booked svg {
+  transition: opacity 220ms ease var(--at);
+}
+
+.slots[data-play="playing"] .refused {
+  animation: refused 260ms var(--at) ease-in-out;
+}
+
+.slots[data-play="playing"] .result {
+  transition:
+    opacity 250ms ease var(--done),
+    transform 250ms ease var(--done);
+}
+
+@keyframes bump {
+  50% {
+    transform: scale(1.28);
+  }
+}
+
+@keyframes refused {
+  25% {
+    transform: translateX(-2px);
+  }
+
+  75% {
+    transform: translateX(2px);
+  }
+}

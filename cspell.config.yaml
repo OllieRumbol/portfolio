@@ -29,3 +29,5 @@ words:
   - nvmrc
   # The Experience page's section id, as in docs/design/mockups/experience.html.
   - pagesuite
+  # A project name, from github.com/OllieRumbol/PicktimeAutomation.
+  - Picktime

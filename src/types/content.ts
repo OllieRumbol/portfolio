@@ -83,6 +83,30 @@ export type CaseStudy = {
   drawing: "jwt" | "draughts" | "picktime" | "portfolio";
 };
 
+// A featured project's card on the home page. Its tags are shorter than the case study's
+// technology list, as in d-modern-v3.html.
+export type ProjectCard = {
+  // The project, and so its drawing.
+  id: "jwt" | "draughts" | "picktime";
+  name: string;
+  text: string;
+  tags: string[];
+  // What to do to play the drawing, shown until it plays.
+  hint: string;
+  // What the drawing shows, for a reader who cannot see it.
+  drawingLabel: string;
+};
+
+// A square of the draughts board: x from 0 (left) to 7, y from 0 (top) to 7.
+export type Square = { x: number; y: number };
+
+// A position and one capture in it. Light plays up the board (spec section 6.1.5).
+export type DraughtsPosition = {
+  light: Square[];
+  dark: Square[];
+  move: { from: Square; over: Square; to: Square };
+};
+
 export type Part = {
   title: string;
   text: string;
