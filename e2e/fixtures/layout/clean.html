@@ -45,6 +45,7 @@
       }
       .strip p {
         width: 900px;
+        white-space: nowrap;
         margin: 0;
       }
       .holder {
@@ -82,7 +83,10 @@
       </p>
       <!-- A strip that scrolls sideways on its own. -->
       <div class="strip">
-        <p>A wide line that the strip scrolls, not the page.</p>
+        <p>
+          A wide line that the strip scrolls, not the page. It runs past the
+          edge of the window, where the strip cuts it off.
+        </p>
       </div>
       <!-- A badge placed over its card on purpose. -->
       <div class="holder">
