@@ -453,8 +453,8 @@ test.describe("the project cards on a phone at 375 px", () => {
             (node) => node.nodeType === Node.TEXT_NODE,
           );
           const range = document.createRange();
-          range.setStartBefore(text[0]!);
-          range.setEndAfter(text[text.length - 1]!);
+          range.setStartBefore(text[0]);
+          range.setEndAfter(text[text.length - 1]);
           const lines = range.getClientRects().length;
           const clock = span.querySelector("span")?.getBoundingClientRect();
           const box = range.getBoundingClientRect();
