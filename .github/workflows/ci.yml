@@ -96,8 +96,9 @@ jobs:
           name: site
           path: build/client
 
-      - name: Install Chromium for Playwright
-        run: npx playwright install --with-deps chromium
+      # Test 27: Firefox and WebKit, which stands for Safari, run tests 1 to 6 (plan section 7.1).
+      - name: Install the browsers for Playwright
+        run: npx playwright install --with-deps chromium firefox webkit
 
       # playwright.config.ts serves build/client with scripts/serve-pages.mjs.
       - name: End-to-end tests

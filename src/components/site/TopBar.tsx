@@ -119,8 +119,10 @@ export function TopBar() {
             rel="noopener noreferrer"
             aria-label={contactLabel}
           >
-            {/* Below 900 px only "LinkedIn" shows. The label keeps the whole action. */}
-            <span className={styles.long}>Message me on</span>
+            {/* Below 900 px only "LinkedIn" shows. The label keeps the whole action. The
+                space keeps the text the same as the label, for speech input (WCAG 2.5.3);
+                the flex layout drops it, so the margin makes the gap. */}
+            <span className={styles.long}>Message me on </span>
             {linkedIn.label}
           </a>
         </nav>

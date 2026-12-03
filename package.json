@@ -12,7 +12,7 @@
     "format:check": "prettier --check .",
     "spell": "cspell --no-progress",
     "test": "vitest run",
-    "e2e": "playwright test --project=chromium",
+    "e2e": "playwright test --project=chromium --project=firefox --project=webkit",
     "lighthouse": "lhci collect && lhci assert",
     "release-check": "playwright test --project=release"
   },
@@ -29,7 +29,8 @@
     "react-router": "^8.5.3"
   },
   "devDependencies": {
-    "@babel/core": "^8.1.4",
+    "@axe-core/playwright": "^4.14.1",
+    "@babel/core": "^8.1.5",
     "@cspell/dict-en-gb": "^5.0.38",
     "@eslint/js": "^10.0.1",
     "@lhci/cli": "^0.16.1",
