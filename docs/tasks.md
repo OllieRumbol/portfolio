@@ -178,7 +178,7 @@ Base branch: release/redesign
   - Notes:
     - A drawing puts the state from `usePlayOnView` in `data-play`: "finished" (plain style), "waiting" (start pose, off screen) or "playing" (animates once). The pre-rendered HTML, reduced motion and a browser without `IntersectionObserver` give "finished".
     - No page has a drawing yet, so the drawing checks in `e2e/motion.spec.ts` find nothing to check. They start to work with the first drawing (T10).
-    - Without JavaScript the theme script does not run, so test 2 sees the light theme with either device setting. Axe uses its default rules; test 9 fails on serious and critical issues only.
+    - Without JavaScript the theme script does not run, so test 2 sees the light theme with either device setting. Axe uses its default rules; test 9 fails on serious and critical issues only. Axe cannot judge colour contrast over the page's background glow and marks it for review, so test 10 is the contrast check.
     - Outside the Done-when list: the top bar's LinkedIn link had no space in its text, so axe found its text did not match its label (WCAG 2.5.3). The space fixes it with no change to the layout. In WebKit, the console test now compares the 404 message with the address asked for.
     - Playwright's Firefox does not start on the owner's Windows machine (side-by-side error for `mozglue`, after a fresh install). Locally, Firefox was not run. The CI `e2e` job on Linux runs it. Carried items done: axe (T2), Firefox and WebKit in the `e2e` job (T3), and in the README (T4).
 

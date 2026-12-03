@@ -15,8 +15,9 @@ async function runningAnimations(page: Page) {
       .filter((animation) => animation.playState === "running")
       .map((animation) => {
         const target = (animation.effect as KeyframeEffect | null)?.target;
+        // getAttribute, because an SVG element's className is not a string.
         return `${animation.constructor.name} on ${target?.nodeName ?? "?"}.${
-          target instanceof Element ? target.className : ""
+          target?.getAttribute("class") ?? ""
         }`;
       }),
   );
