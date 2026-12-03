@@ -446,7 +446,7 @@ test.describe("the project cards on a phone at 375 px", () => {
         .locator("[data-play] > div:first-child > span");
 
       // The text of each label, without the clock, and the lines it takes. "London time"
-      // must also sit beside the clock, not under it.
+      // must also sit beside the clock, not under it, and each label inside the drawing.
       const labelLines = await labels.evaluateAll((spans) =>
         spans.map((span) => {
           const text = [...span.childNodes].filter(
@@ -457,15 +457,18 @@ test.describe("the project cards on a phone at 375 px", () => {
           range.setEndAfter(text[text.length - 1]!);
           const lines = range.getClientRects().length;
           const clock = span.querySelector("span")?.getBoundingClientRect();
-          const besideClock =
-            !clock || range.getBoundingClientRect().top < clock.bottom;
-          return { text: range.toString(), lines, besideClock };
+          const box = range.getBoundingClientRect();
+          const besideClock = !clock || box.top < clock.bottom;
+          // Inside the drawing, which clips what runs past it.
+          const drawing = span.closest("[data-play]")!.getBoundingClientRect();
+          const inside = box.right <= drawing.right + 0.5;
+          return { text: range.toString(), lines, besideClock, inside };
         }),
       );
 
       expect(labelLines).toEqual([
-        { text: "London time", lines: 1, besideClock: true },
-        { text: "Seven days ahead", lines: 1, besideClock: true },
+        { text: "London time", lines: 1, besideClock: true, inside: true },
+        { text: "Seven days ahead", lines: 1, besideClock: true, inside: true },
       ]);
     });
   }
