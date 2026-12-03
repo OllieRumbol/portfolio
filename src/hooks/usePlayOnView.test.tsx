@@ -6,7 +6,7 @@ import {
   fakeIntersectionObserver,
   fakeMatchMedia,
   removeBrowserFakes,
-  scrollOnScreen,
+  scrollTo,
   setReducedMotion,
 } from "@/test/browserFakes";
 
@@ -31,7 +31,7 @@ describe("usePlayOnView", () => {
 
   it("plays at once when the drawing is on screen", () => {
     fakeMatchMedia(false);
-    fakeIntersectionObserver(true);
+    fakeIntersectionObserver(1);
 
     render(<Drawing />);
 
@@ -40,23 +40,35 @@ describe("usePlayOnView", () => {
 
   it("waits off screen, plays when it comes on screen, and plays only once", () => {
     fakeMatchMedia(false);
-    fakeIntersectionObserver(false);
+    fakeIntersectionObserver(0);
     render(<Drawing />);
     expect(playState()).toBe("waiting");
 
-    scrollOnScreen(true);
+    scrollTo(1);
     expect(playState()).toBe("playing");
 
-    scrollOnScreen(false);
+    scrollTo(0);
+    expect(playState()).toBe("playing");
+  });
+
+  // The browser reports at the start even when less than the threshold is on screen.
+  it("waits when only a little of it is on screen, and plays when enough is", () => {
+    fakeMatchMedia(false);
+    fakeIntersectionObserver(0.1);
+    render(<Drawing />);
+    expect(playState()).toBe("waiting");
+
+    scrollTo(0.3);
+
     expect(playState()).toBe("playing");
   });
 
   it("stays finished with reduced motion", () => {
     fakeMatchMedia(true);
-    fakeIntersectionObserver(false);
+    fakeIntersectionObserver(0);
     render(<Drawing />);
 
-    scrollOnScreen(true);
+    scrollTo(1);
 
     expect(playState()).toBe("finished");
   });
@@ -71,7 +83,7 @@ describe("usePlayOnView", () => {
 
   it("shows the finished drawing when the reader turns on reduced motion", () => {
     fakeMatchMedia(false);
-    fakeIntersectionObserver(false);
+    fakeIntersectionObserver(0);
     render(<Drawing />);
     expect(playState()).toBe("waiting");
 
@@ -80,14 +92,14 @@ describe("usePlayOnView", () => {
     expect(playState()).toBe("finished");
   });
 
-  it("does not play again after the reader turns reduced motion on and off", () => {
+  it("does not go back to waiting after the reader turns reduced motion on and off", () => {
     fakeMatchMedia(false);
-    fakeIntersectionObserver(true);
+    fakeIntersectionObserver(1);
     render(<Drawing />);
     expect(playState()).toBe("playing");
 
     // Off screen now, so a new observer reports that it is not on screen.
-    fakeIntersectionObserver(false);
+    fakeIntersectionObserver(0);
     setReducedMotion(true);
     setReducedMotion(false);
 

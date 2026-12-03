@@ -58,20 +58,22 @@ for (const theme of themes) {
         const stillPage = await noScript.newPage();
         await stillPage.goto(address);
 
+        // The whole heading, so "Projects" is not found inside "Earlier projects".
         for (const heading of expected.headings) {
           await expect(
             stillPage
-              .locator("h1, h2, h3, h4, h5, h6")
-              .filter({ hasText: heading })
+              .getByRole("heading", { name: heading, exact: true })
               .first(),
             heading,
           ).toBeVisible();
         }
         for (const href of expected.links) {
+          // A quote or backslash in the address would break the selector.
+          const quoted = href.replace(/["\\]/g, "\\$&");
           await expect(
             stillPage
               .locator("a[href]:not(#site-menu a)")
-              .and(stillPage.locator(`[href="${href}"]`))
+              .and(stillPage.locator(`[href="${quoted}"]`))
               .first(),
             href,
           ).toBeVisible();

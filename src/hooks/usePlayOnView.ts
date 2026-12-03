@@ -16,6 +16,10 @@ const onScreen = 0.3;
 // The drawing stays finished in the pre-rendered HTML, so a reader without JavaScript sees
 // it whole. It also stays finished with reduced motion, and in a browser without
 // IntersectionObserver (spec sections 6.5 items 9 and 10, and 6.7; plan section 4).
+//
+// A drawing that was never on screen is still "waiting" when the reader prints. So its CSS
+// gives the waiting pose on screen only, in `@media screen`, and a printed page shows every
+// drawing finished (spec section 6.7, printing).
 export function usePlayOnView<T extends Element>() {
   const ref = useRef<T>(null);
   const reducedMotion = useReducedMotion();
@@ -30,7 +34,8 @@ export function usePlayOnView<T extends Element>() {
     // at once, and one that is off screen waits.
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
+        // isIntersecting is true for any part on screen, so compare the share.
+        if (entry && entry.intersectionRatio >= onScreen) {
           setViewState("playing");
           observer.disconnect();
         } else {

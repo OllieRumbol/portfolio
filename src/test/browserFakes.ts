@@ -28,12 +28,19 @@ export function setReducedMotion(reduced: boolean) {
   });
 }
 
-type Report = (entries: { isIntersecting: boolean }[]) => void;
+type Entry = { isIntersecting: boolean; intersectionRatio: number };
+type Report = (entries: Entry[]) => void;
+
+// An entry for a drawing with this share of it on screen, from 0 to 1.
+function entryFor(share: number): Entry {
+  return { isIntersecting: share > 0, intersectionRatio: share };
+}
 
 const observers = new Set<{ report: Report; observing: boolean }>();
 
-// Each observer reports at the start, as a browser's does, with `onScreenAtStart`.
-export function fakeIntersectionObserver(onScreenAtStart: boolean) {
+// Each observer reports at the start, as a browser's does, with `shareAtStart` of the
+// drawing on screen.
+export function fakeIntersectionObserver(shareAtStart: number) {
   vi.stubGlobal(
     "IntersectionObserver",
     class {
@@ -46,7 +53,7 @@ export function fakeIntersectionObserver(onScreenAtStart: boolean) {
 
       observe() {
         this.entry.observing = true;
-        this.entry.report([{ isIntersecting: onScreenAtStart }]);
+        this.entry.report([entryFor(shareAtStart)]);
       }
 
       disconnect() {
@@ -57,10 +64,10 @@ export function fakeIntersectionObserver(onScreenAtStart: boolean) {
   );
 }
 
-export function scrollOnScreen(onScreen: boolean) {
+export function scrollTo(share: number) {
   act(() => {
     for (const observer of observers) {
-      if (observer.observing) observer.report([{ isIntersecting: onScreen }]);
+      if (observer.observing) observer.report([entryFor(share)]);
     }
   });
 }

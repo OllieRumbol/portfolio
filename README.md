@@ -54,6 +54,8 @@ Before the first end-to-end test, install the browsers for Playwright:
 npx playwright install chromium firefox webkit
 ```
 
+If Playwright's Firefox does not start on your machine, run the other two browsers with `npx playwright test --project=chromium --project=webkit`. The `e2e` job in CI runs all three.
+
 | Command                        | What it does                                                                                                                                                         |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run typecheck`            | Type checks the site, the end-to-end tests and the TypeScript config files                                                                                           |

@@ -30,7 +30,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@babel/core": "^8.1.4",
+    "@babel/core": "^8.1.5",
     "@cspell/dict-en-gb": "^5.0.38",
     "@eslint/js": "^10.0.1",
     "@lhci/cli": "^0.16.1",
