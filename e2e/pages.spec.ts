@@ -122,11 +122,14 @@ test.describe("files and console", () => {
       baseURL,
     }) => {
       const errors: string[] = [];
+      // WebKit reports the page's status before page.url() changes, so compare with the
+      // address asked for.
+      const pageURL = new URL(address, String(baseURL)).href;
       page.on("console", (message) => {
         if (message.type() !== "error") return;
         // An unknown address returns status 404 on purpose (test 5). The browser reports
         // that status for the page itself. A file that fails is still an error.
-        const aboutThePage = message.location().url === page.url();
+        const aboutThePage = message.location().url === pageURL;
         if (aboutThePage && message.text().includes("status of 404")) return;
         errors.push(message.text());
       });

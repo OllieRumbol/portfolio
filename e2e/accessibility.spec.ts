@@ -1,0 +1,142 @@
+// Test 9: axe finds no serious or critical issue. Test 11: with the keyboard alone, every
+// link and control can be reached and used, and focus is visible. Both run on every page,
+// in both themes, at desktop and phone width (spec section 6.6, accessibility).
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { everyAddress, themes } from "./everyPage.ts";
+
+const widths = [
+  { name: "desktop", viewport: { width: 1280, height: 800 } },
+  { name: "phone", viewport: { width: 375, height: 812 } },
+] as const;
+
+// The serious and critical issues, as "rule: element" lines that say what to fix.
+async function seriousIssues(page: Page, include?: string) {
+  let axe = new AxeBuilder({ page });
+  if (include) axe = axe.include(include);
+  const results = await axe.analyze();
+
+  return results.violations
+    .filter(
+      (violation) =>
+        violation.impact === "serious" || violation.impact === "critical",
+    )
+    .flatMap((violation) =>
+      violation.nodes.map(
+        (node) => `${violation.id}: ${node.target.join(" ")}`,
+      ),
+    );
+}
+
+// Marks every element the keyboard should reach: each visible link, button and form
+// field that is not disabled or inside an inert part of the page. Returns how many.
+async function markKeyboardTargets(page: Page) {
+  return page.evaluate(() => {
+    const selector =
+      "a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])";
+    const targets = [
+      ...document.querySelectorAll<HTMLElement>(selector),
+    ].filter(
+      (element) =>
+        !element.matches(":disabled") &&
+        element.closest("[inert]") === null &&
+        element.checkVisibility({ visibilityProperty: true }),
+    );
+    targets.forEach((element, index) => {
+      element.dataset.keyboardTarget = String(index);
+    });
+    return targets.length;
+  });
+}
+
+// Presses Tab until focus comes round again, and returns each target reached, with
+// whether its focus ring could be seen.
+async function tabThroughPage(page: Page, targets: number) {
+  const reached = new Map<string, boolean>();
+
+  for (let press = 0; press < targets + 5; press += 1) {
+    await page.keyboard.press("Tab");
+    const focused = await page.evaluate(() => {
+      const element = document.activeElement as HTMLElement | null;
+      const target = element?.dataset.keyboardTarget;
+      if (!element || target === undefined) return null;
+      const style = getComputedStyle(element);
+      const ringShows =
+        style.outlineStyle !== "none" &&
+        parseFloat(style.outlineWidth) >= 2 &&
+        style.outlineColor !== "rgba(0, 0, 0, 0)";
+      return { target, ringShows };
+    });
+    if (!focused) continue;
+    if (reached.has(focused.target)) break;
+    reached.set(focused.target, focused.ringShows);
+  }
+
+  return reached;
+}
+
+for (const theme of themes) {
+  for (const { name, viewport } of widths) {
+    test.describe(`accessibility, in ${theme}, at ${name} width`, () => {
+      test.use({ colorScheme: theme, viewport });
+
+      for (const address of everyAddress) {
+        test(`/portfolio/${address}: axe finds no serious or critical issue (test 9)`, async ({
+          page,
+        }) => {
+          await page.goto(address);
+          await page.waitForLoadState("networkidle");
+
+          expect(await seriousIssues(page)).toEqual([]);
+
+          // The open phone menu is a state of its own.
+          if (name === "phone") {
+            await page.getByRole("button", { name: "Menu" }).click();
+            await expect(
+              page.getByRole("navigation", { name: "Menu" }),
+            ).toBeVisible();
+            expect(await seriousIssues(page, "#site-menu")).toEqual([]);
+          }
+        });
+
+        test(`/portfolio/${address}: the keyboard reaches every link and control, with focus shown (test 11)`, async ({
+          page,
+        }) => {
+          await page.goto(address);
+          await page.waitForLoadState("networkidle");
+          const targets = await markKeyboardTargets(page);
+          expect(targets).toBeGreaterThan(0);
+
+          const reached = await tabThroughPage(page, targets);
+
+          expect(reached.size).toBe(targets);
+          for (const [target, ringShows] of reached) {
+            expect(ringShows, `focus ring on keyboard target ${target}`).toBe(
+              true,
+            );
+          }
+        });
+      }
+
+      test("the keyboard can use the theme toggle and follow a link", async ({
+        page,
+      }) => {
+        await page.goto("");
+        const html = page.locator("html");
+        await expect(html).toHaveAttribute("data-theme", theme);
+
+        await page.getByRole("button", { name: /^Switch to/ }).focus();
+        await page.keyboard.press("Enter");
+        await expect(html).toHaveAttribute(
+          "data-theme",
+          theme === "light" ? "dark" : "light",
+        );
+
+        await page.goto("experience/");
+        await page.getByRole("link", { name: "Oliver Bourne" }).focus();
+        await page.keyboard.press("Enter");
+        await expect(page).toHaveURL(/\/portfolio\/$/);
+      });
+    });
+  }
+}

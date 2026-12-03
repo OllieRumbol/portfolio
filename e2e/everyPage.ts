@@ -14,3 +14,7 @@ export const everyAddress = [
   ...sitePages.map((page) => page.address),
   "no-such-page",
 ];
+
+// The page checks run in both themes (spec section 6.5, item 3). On a first visit the
+// site follows the device, so a test sets the theme with the colorScheme option.
+export const themes = ["light", "dark"] as const;

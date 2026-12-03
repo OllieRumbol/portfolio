@@ -176,6 +176,11 @@ Base branch: release/redesign
     - Tests 2, 3, 7, 9, 11, 27, 28 and 29 run on every page, in both themes. Test 27 runs in Chromium, Firefox and WebKit.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm outdated`
   - Notes:
+    - A drawing puts the state from `usePlayOnView` in `data-play`: "finished" (plain style), "waiting" (start pose, off screen) or "playing" (animates once). The pre-rendered HTML, reduced motion and a browser without `IntersectionObserver` give "finished".
+    - No page has a drawing yet, so the drawing checks in `e2e/motion.spec.ts` find nothing to check. They start to work with the first drawing (T10).
+    - Without JavaScript the theme script does not run, so test 2 sees the light theme with either device setting. Axe uses its default rules; test 9 fails on serious and critical issues only.
+    - Outside the Done-when list: the top bar's LinkedIn link had no space in its text, so axe found its text did not match its label (WCAG 2.5.3). The space fixes it with no change to the layout. In WebKit, the console test now compares the 404 message with the address asked for.
+    - Playwright's Firefox does not start on the owner's Windows machine (side-by-side error for `mozglue`, after a fresh install). Locally, Firefox was not run. The CI `e2e` job on Linux runs it. Carried items done: axe (T2), Firefox and WebKit in the `e2e` job (T3), and in the README (T4).
 
 - [ ] **T9 — Add the layout check and the mock-up comparison**
   - Refs: spec 6.5 items 1, 5 and 8; plan 7.1 (the layout check), plan 7.2 tests 8 and 12
