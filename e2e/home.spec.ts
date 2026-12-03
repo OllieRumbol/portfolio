@@ -117,12 +117,19 @@ test.describe("the arrow", () => {
     await expect.poll(() => flights(page)).toContain("running");
     await expect.poll(() => flights(page)).not.toContain("running");
 
-    // The h1 is as wide as the page; its left end is empty.
-    await page
-      .getByRole("heading", { level: 1 })
-      .hover({ position: { x: 4, y: 20 } });
+    // Each new shot draws the arrow again, so a marked arrow shows there was none.
+    const arrow = page.locator("h1 svg > g");
+    await arrow.evaluate((shot) => shot.setAttribute("data-first-shot", ""));
+    const firstShot = page.locator("h1 svg > g[data-first-shot]");
 
-    await expect.poll(() => flights(page)).not.toContain("running");
+    // The h1 is as wide as the page; its left end is empty.
+    const title = page.getByRole("heading", { level: 1 });
+    await title.hover({ position: { x: 4, y: 20 } });
+    await expect(firstShot).toHaveCount(1);
+
+    // The name itself does shoot again, so the check above can see a new shot.
+    await title.hover();
+    await expect(firstShot).toHaveCount(0);
   });
 });
 
