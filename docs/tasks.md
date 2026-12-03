@@ -229,6 +229,12 @@ Base branch: release/redesign
     - Test 17 passes, and the page checks pass for the cards.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Owner approved, 2026-12-03: a new hook, `usePlayOnHover`, plays the cards on hover, focus or tap. Plan sections 3.1 and 3.5 now name it next to `usePlayOnView`. New types `ProjectCard`, `Square` and `DraughtsPosition`, now in plan section 3.3.
+    - Differences from `d-modern-v3.html`, listed in the pull request: a new token, because the mock-up's expired on 2026-10-31; the finished drawing at rest with reduced motion, without JavaScript and without IntersectionObserver; the token snaps back when the pointer leaves; the drawings move from finished to waiting when the page hydrates, as the T10 arrow does; card titles are `h2`; Picktime's last booking is at 1.90 s, not 1.95 s.
+    - Outside the Done-when list: `Card` passes article attributes, such as the hover handlers. New piece colour tokens. "Picktime" is in the spell-check words.
+    - The token: HS256, signed with a made-up key that only `projects.test.ts` holds. It expires at 2099-12-31T23:59:59Z.
+    - For T15: the drawings in `components/drawings` take `state` and an optional `hint`, so the Projects page can play them with `usePlayOnView`. The board size is `--cell` in `DraughtsCapture.module.css`. The drawings' content is in `content/projects.ts`.
+    - Open, from before T11: test 11's "the keyboard can use the theme toggle and follow a link" fails about 1 run in 10 on this machine (6 of 60 on `release/redesign`). It presses Enter before the page hydrates.
 
 - [ ] **T12 — Build the testimonials, the Claude teaser and the closing contact**
   - Refs: spec 4.1 defect 10, spec 6.1.1 (Testimonials), spec 6.1.2 rule 5, spec 6.1.9 item 1; plan 3.2 (testimonials), plan 3.4 (`testimonials.ts`)
