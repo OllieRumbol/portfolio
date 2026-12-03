@@ -1,0 +1,185 @@
+// The home page title and career strip (T10; spec sections 6.1.1, 6.2 and 6.5, item 5).
+import { expect, test, type Page } from "@playwright/test";
+import { careerBlocks } from "../src/content/experience.ts";
+import { contactLabel } from "../src/content/site.ts";
+import { blockMonths, monthOf } from "../src/lib/months.ts";
+
+// The centre of the "o" as the font draws it, and the centre of the target's dot, in page
+// pixels. The letter is measured as the mock-up measured it, with the font that loaded.
+async function centres(page: Page) {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    const letter = document.querySelector(
+      "h1 span[aria-hidden] span",
+    ) as HTMLElement;
+    const style = getComputedStyle(letter);
+    const size = parseFloat(style.fontSize);
+    const pen = document.createElement("canvas").getContext("2d")!;
+    pen.font = `${style.fontWeight} ${size}px ${style.fontFamily}`;
+    const ink = pen.measureText("o");
+
+    const probe = document.createElement("span");
+    probe.style.cssText =
+      "display:inline-block;width:0;height:0;vertical-align:baseline";
+    letter.appendChild(probe);
+    const baseline = probe.getBoundingClientRect().top;
+    probe.remove();
+
+    const box = letter.getBoundingClientRect();
+    const letterCentre = {
+      x:
+        box.left + (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2,
+      y:
+        baseline -
+        (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2,
+    };
+
+    const dot = letter
+      .querySelector("svg circle:last-of-type")!
+      .getBoundingClientRect();
+    const dotCentre = {
+      x: dot.left + dot.width / 2,
+      y: dot.top + dot.height / 2,
+    };
+
+    // The arrow's tip is at 0,0 in the arrow's own drawing.
+    const point = letter.querySelector("svg path") as SVGGraphicsElement;
+    const tip = new DOMPoint(0, 0).matrixTransform(point.getScreenCTM()!);
+
+    return { letterCentre, dotCentre, tip: { x: tip.x, y: tip.y } };
+  });
+}
+
+function distance(a: { x: number; y: number }, b: { x: number; y: number }) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+test.describe("the title", () => {
+  test.use({ reducedMotion: "reduce" });
+
+  for (const width of [360, 375, 900, 1280, 1600]) {
+    test(`at ${width} px, the target sits on the centre of the "o", and the arrow lands in it`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+
+      const { letterCentre, dotCentre, tip } = await centres(page);
+
+      expect(distance(dotCentre, letterCentre)).toBeLessThan(1);
+      expect(distance(tip, dotCentre)).toBeLessThan(1);
+    });
+  }
+
+  test("reads as the name", async ({ page }) => {
+    await page.goto("");
+
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Oliver Bourne" }),
+    ).toBeVisible();
+  });
+});
+
+test.describe("the arrow", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  // The arrow's flight, while it runs.
+  async function flights(page: Page) {
+    return page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation instanceof CSSAnimation &&
+            animation.animationName.includes("flight"),
+        )
+        .map((animation) => animation.playState),
+    );
+  }
+
+  test("flies when the page loads, and again when the reader hovers over the name", async ({
+    page,
+  }) => {
+    await page.goto("");
+
+    await expect.poll(() => flights(page)).toContain("running");
+    await expect.poll(() => flights(page)).not.toContain("running");
+
+    await page.getByRole("heading", { level: 1 }).hover();
+
+    await expect.poll(() => flights(page)).toContain("running");
+  });
+});
+
+test.describe("on a phone at 375 px (spec section 6.2)", () => {
+  test.use({ viewport: { width: 375, height: 812 } });
+
+  test("the job title, the summary, GitHub and LinkedIn are visible with no sideways scroll", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const introduction = page.locator("main header");
+
+    await expect(
+      introduction.getByText("Full Stack Developer at Logistics UK"),
+    ).toBeVisible();
+    await expect(
+      introduction.getByText(/^I build business systems/),
+    ).toBeVisible();
+    await expect(
+      introduction.getByText(/^I work across the full stack/),
+    ).toBeVisible();
+    await expect(
+      introduction.getByRole("link", { name: contactLabel }),
+    ).toBeVisible();
+    await expect(
+      introduction.getByRole("link", { name: "GitHub" }),
+    ).toBeVisible();
+
+    const scrollsSideways = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
+    );
+    expect(scrollsSideways).toBe(false);
+  });
+});
+
+test.describe("the career strip", () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+
+  test("links each block to its part of the Experience page", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const blocks = page.locator("section ol li a");
+
+    await expect(blocks).toHaveCount(careerBlocks.length);
+    for (const [index, block] of careerBlocks.entries()) {
+      await expect(blocks.nth(index)).toHaveAttribute(
+        "href",
+        `/portfolio/experience/#${block.anchor}`,
+      );
+    }
+  });
+
+  test("draws each block as wide as the time it lasted", async ({ page }) => {
+    await page.goto("");
+    const widths = await page
+      .locator("section ol li")
+      .evaluateAll((items) =>
+        items.map((item) => item.getBoundingClientRect().width),
+      );
+
+    // The reader's month, as the page uses it after hydration.
+    const today = monthOf(new Date());
+    const months = careerBlocks.map((block) => blockMonths(block, today));
+    const totalWidth = widths.reduce((sum, width) => sum + width, 0);
+    const totalMonths = months.reduce((sum, count) => sum + count, 0);
+
+    const expected = months.map((count) => (count / totalMonths) * totalWidth);
+    for (const [index, width] of widths.entries()) {
+      expect(Math.abs(width - (expected[index] ?? 0))).toBeLessThan(1);
+    }
+  });
+});

@@ -213,6 +213,12 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Owner decision, 2026-12-03: option B in `docs/design/mockups/title-summary-options.html`. The mock-up's sentence stays large under the name. The other summary sentences follow in body text, the last one links to Experience, Projects and Claude, and then "Message me on LinkedIn" and GitHub buttons.
+    - Differences from `d-modern-v3.html`: the career blocks are links; the PageSuite steps are drawn only, with no role note on hover (a control cannot sit inside a link; T14 has the interactive steps); AXA's dates use full month names; the final year always uses the narrow text, because it is about 85 px wide at 1280 px; the "now" block's text is at full strength (axe contrast).
+    - The title's drawn letters are `aria-hidden`, with a hidden copy of the name, because Chromium reads the positioned letter as "Oliver Bo urne". Test 2 now leaves out `aria-hidden` text; test 31 finds the top bar by its menu button, because the hero is a `header` too.
+    - For T13: `useToday` gives the build month in the HTML and the reader's month after hydration (`__BUILD_MONTH__` in `vite.config.ts`); `lib/months.ts` counts and writes the months. For T14: the four role texts are placeholders in `content/experience.ts`. For T11: the invite line under the hero.
+    - Outside the Done-when list: the Experience page placeholder has the four sections the strip links to. The final-year months (October 2019 – May 2020) come from `experience.html`; the owner confirms them.
+    - Seen once: test 9's open-menu axe check can run while the menu links fade in, and fail on contrast (1 in 20 runs, from T8).
 
 - [ ] **T11 — Build the home page project cards and their drawings**
   - Refs: spec 6.1.5, spec 6.5 items 4, 6 and 9; plan 3.1 (`components/drawings`), plan 3.5 (drawings, animations), plan 3.6

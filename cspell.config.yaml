@@ -27,3 +27,5 @@ words:
   # File and folder names in the README.
   - mockups
   - nvmrc
+  # The Experience page's section id, as in docs/design/mockups/experience.html.
+  - pagesuite

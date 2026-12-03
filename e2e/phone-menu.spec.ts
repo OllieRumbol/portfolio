@@ -156,9 +156,13 @@ test.describe("phone menu at 375 px (test 31)", () => {
     await page.keyboard.press("Tab");
 
     await expectClosed(page);
-    const inBar = await page.evaluate(
-      () => document.activeElement?.closest("header") !== null,
-    );
+    // The top bar is the header that holds the menu button. The home page has a header
+    // of its own inside main.
+    const inBar = await menuButton(page).evaluate((button) => {
+      const bar = button.closest("header");
+      if (bar === null) throw new Error("The menu button is not in a header.");
+      return bar.contains(document.activeElement);
+    });
     expect(inBar).toBe(false);
   });
 

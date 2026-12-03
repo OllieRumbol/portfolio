@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Title summary options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens, top bar, chip, buttons and title copied from d-modern-v3.html. */
+  :root {
+    --bg: #f4f6f3; --surface: #ffffff; --line: #e2e6e1; --ink: #0c1410; --muted: #5a665f;
+    --green: #15803d; --green-soft: #e3f3e8; --on-green: #ffffff; --glow: rgba(21, 128, 61, 0.14);
+  }
+  :root[data-theme="dark"] {
+    --bg: #090c0a; --surface: #111512; --line: #232a25; --ink: #eef3ef; --muted: #98a59d;
+    --green: #4ade80; --green-soft: #12301f; --on-green: #06240f; --glow: rgba(74, 222, 128, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(900px 480px at 85% -120px, var(--glow), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1136px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- The review page around the frames ---- */
+  .review header { padding: 48px 0 8px; }
+  .review h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 12px; }
+  .review header p { color: var(--muted); max-width: 70ch; margin: 0 0 8px; }
+  .option { padding: 48px 20px 8px; border-top: 1px solid var(--line); margin-top: 40px; }
+  .option h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .option > p { color: var(--muted); max-width: 72ch; margin: 0 0 20px; }
+  .label { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .desktop { width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 24px; }
+  .desktop iframe { width: 1280px; border: 0; overflow: hidden; display: block; transform-origin: 0 0; }
+  .phones { display: flex; flex-wrap: wrap; gap: 24px; }
+  .phones iframe { box-sizing: content-box; width: 375px; border: 1px solid var(--line); border-radius: 14px; display: block; }
+
+  /* ---- One title, as it would be built ---- */
+  .bar { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); }
+  nav { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-right: auto; }
+  .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--green); color: var(--on-green); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+  .links { display: flex; gap: 24px; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .burger { display: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+  .button {
+    display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+    height: 46px; padding: 0 20px; border-radius: 12px;
+    font-weight: 600; font-size: 0.97rem; text-decoration: none;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .button.primary { background: var(--green); border-color: var(--green); color: var(--on-green); }
+  nav .button { height: 38px; padding: 0 14px; font-size: 0.9rem; border-radius: 10px; }
+  @media (max-width: 640px) { .links, nav .button { display: none; } .burger { display: block; } }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px 6px 10px; border-radius: 999px;
+    font-size: 0.875rem; font-weight: 500; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+  .hero3 { text-align: center; padding: clamp(48px, 8vw, 104px) 20px 0; overflow-x: clip; }
+  .hero3 .name { font-size: clamp(3.3rem, 13vw, 10.5rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.06em; margin: 28px auto 28px; }
+  .hero3 .lede { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.4; color: var(--muted); max-width: 40ch; margin: 0 auto; }
+  .hero3 .invite { margin: clamp(72px, 10vw, 136px) 0 0; padding-bottom: 24px; font-weight: 600; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+  /* Option A: the whole summary is the sentence under the name. */
+  .opt-a .lede { max-width: 52ch; font-size: clamp(1.05rem, 1.7vw, 1.3rem); line-height: 1.5; }
+
+  /* Option B: one large sentence, then the rest of the summary in body text. */
+  .opt-b .more { max-width: 56ch; margin: 18px auto 0; color: var(--muted); }
+  .opt-b .more a, .opt-c .more a { color: var(--ink); text-underline-offset: 3px; }
+
+  /* Option C: as B, with the links as quiet text links, not buttons. */
+  .opt-c .more { max-width: 56ch; margin: 18px auto 0; color: var(--muted); }
+  .opt-c .quiet { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin-top: 24px; font-weight: 600; }
+  .opt-c .quiet a { text-decoration: none; white-space: nowrap; }
+  .opt-c .quiet a::after { content: " \2192"; color: var(--green); }
+
+  /* The target and arrow, from d-modern-v3.html. */
+  .bull { position: relative; display: inline-block; }
+  .bull svg { position: absolute; left: 50%; top: 59%; width: 3em; height: 3em; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+  .bull .ring { fill: none; stroke: var(--green); stroke-width: 2; }
+  .bull .dot2 { fill: var(--green); }
+  .bull .shaft { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+  .bull .point { fill: var(--ink); }
+  .bull .vane { fill: var(--green); stroke: var(--bg); stroke-width: 0.6; }
+</style>
+</head>
+<body>
+<script>
+  // One file draws both the review page and each framed title: a frame has ?option=&theme= in its address.
+  const query = new URLSearchParams(location.search);
+  // Only a known option is used, because it is written into the page's HTML.
+  const option = ["a", "b", "c"].includes(query.get("option")) ? query.get("option") : null;
+  if (query.get("theme") === "dark") document.documentElement.dataset.theme = "dark";
+
+  const sentences = [
+    "I build business systems with .NET, React and Azure, in small teams, from the database to the pipeline.",
+    "I work across the full stack, from the first requirement to the release.",
+    "I plan and build with Claude, and each step is agreed in writing before any code.",
+  ];
+  const readOn = 'Read about my <a href="#">experience</a>, my <a href="#">projects</a> and how I work with <a href="#">Claude</a>.';
+  const readOnPlain = "Read about my experience, my projects and how I work with Claude.";
+  const buttons = '<div class="actions"><a class="button primary" href="#">Message me on LinkedIn</a><a class="button" href="#">GitHub</a></div>';
+  const quiet = '<div class="quiet"><a href="#">Message me on LinkedIn</a><a href="#">GitHub</a></div>';
+
+  const target = '<span class="bull">o<svg viewBox="0 0 300 300" aria-hidden="true"><g><circle class="ring" cx="150" cy="150" r="118" opacity="0.1"/><circle class="ring" cx="150" cy="150" r="88" opacity="0.17"/><circle class="ring" cx="150" cy="150" r="58" opacity="0.28"/><circle class="dot2" cx="150" cy="150" r="7"/></g><g transform="translate(150 150) rotate(-38) scale(1.9)"><line class="shaft" x1="8" y1="0" x2="66" y2="0"/><path class="point" d="M0 0 L11 -4.2 L9 0 L11 4.2 Z"/><path class="vane" d="M48 -1 L54 -7 L66 -7 L60 -1 Z"/><path class="vane" d="M48 1 L54 7 L66 7 L60 1 Z"/><line class="shaft" x1="66" y1="-2.4" x2="66" y2="2.4"/></g></svg></span>';
+
+  const bodies = {
+    a: '<p class="lede">' + sentences.join(" ") + " " + readOnPlain + "</p>" + buttons,
+    b: '<p class="lede">' + sentences[0] + '</p><p class="more">' + sentences.slice(1).join(" ") + " " + readOn + "</p>" + buttons,
+    c: '<p class="lede">' + sentences[0] + '</p><p class="more">' + sentences.slice(1).join(" ") + " " + readOn + "</p>" + quiet,
+  };
+
+  if (option) {
+    document.body.innerHTML =
+      '<div class="bar"><nav class="wrap"><span class="brand"><span class="mark">OB</span>Oliver Bourne</span>' +
+      '<span class="links"><span>Experience</span><span>Projects</span><span>Claude</span></span>' +
+      '<a class="button primary" href="#">Message me on LinkedIn</a><span class="burger"></span></nav></div>' +
+      '<header class="wrap hero3 opt-' + option + '">' +
+      '<span class="chip"><span class="dot"></span>Full Stack Developer at Logistics UK</span>' +
+      '<h1 class="name">Oliver B' + target + "urne</h1>" + bodies[option] +
+      '<p class="invite">Three things I built. Hover over one, or tap it.</p></header>';
+    // Put the centre of the target on the centre of the letter o, as d-modern-v3.html does.
+    const bull = document.querySelector(".bull");
+    function centreBull() {
+      const style = getComputedStyle(bull);
+      const size = parseFloat(style.fontSize);
+      const pen = document.createElement("canvas").getContext("2d");
+      pen.font = style.fontWeight + " " + size + "px " + style.fontFamily;
+      const ink = pen.measureText("o");
+      const centreX = (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2;
+      const centreAboveBaseline = (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
+      const probe = document.createElement("span");
+      probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      bull.appendChild(probe);
+      const baseline = probe.getBoundingClientRect().top - bull.getBoundingClientRect().top;
+      probe.remove();
+      const svg = bull.querySelector("svg");
+      svg.style.left = centreX / size + "em";
+      svg.style.top = (baseline - centreAboveBaseline) / size + "em";
+    }
+    const report = () => parent.postMessage({ height: document.documentElement.scrollHeight }, "*");
+    centreBull();
+    addEventListener("load", report);
+    document.fonts.ready.then(() => { centreBull(); report(); });
+  } else {
+    const options = [
+      ["a", "A. The whole summary under the name, then two buttons",
+        "The four sentences replace the one-sentence lede. The two buttons sit under it. Simplest, but the name now has a block of text under it, not one sentence."],
+      ["b", "B. One sentence, then the rest of the summary, then two buttons",
+        "The approved lede stays as it is. The other three sentences follow in body text, with the last one linking to the three pages. The two buttons sit under it."],
+      ["c", "C. As B, with the two links as quiet text links",
+        "Like B, but LinkedIn and GitHub are text links with a green arrow, not buttons. Lighter, and further from the JWT Validator site's pill and two buttons."],
+    ];
+    document.body.innerHTML =
+      '<div class="review"><header class="wrap"><h1>Where the summary and links go in the title</h1>' +
+      "<p>T10 needs the job title, the whole summary, the GitHub link and “Message me on LinkedIn” in the title area, visible at 375 px. The approved design shows one sentence and no links there. Each option below is the title area only, at 1280 px in light theme, and at 375 px in both themes. The summary is the draft in <code>profile.ts</code>.</p>" +
+      "<p>The arrow is drawn in place here and does not fly. Each option keeps the chip, the name and the line about the three projects.</p></header>" +
+      options.map(([key, title, text]) =>
+        '<section class="option wrap"><h2>' + title + "</h2><p>" + text + "</p>" +
+        '<p class="label">1280 px, light</p><div class="desktop" data-frame="' + key + '-light-1280"><iframe title="Option ' + key.toUpperCase() + ' at 1280 px" src="?option=' + key + '&theme=light"></iframe></div>' +
+        '<div class="phones"><div><p class="label">375 px, light</p><iframe title="Option ' + key.toUpperCase() + ' at 375 px, light" src="?option=' + key + '&theme=light"></iframe></div>' +
+        '<div><p class="label">375 px, dark</p><iframe title="Option ' + key.toUpperCase() + ' at 375 px, dark" src="?option=' + key + '&theme=dark"></iframe></div></div></section>'
+      ).join("") + "</div>";
+
+    // Scale the 1280 px frames to fit the page, and size every frame to its content.
+    function fit() {
+      document.querySelectorAll(".desktop").forEach((box) => {
+        const frame = box.querySelector("iframe");
+        const scale = box.clientWidth / 1280;
+        frame.style.transform = "scale(" + scale + ")";
+        box.style.height = (parseFloat(frame.style.height || "800") * scale) + "px";
+      });
+    }
+    addEventListener("message", ({ data, source }) => {
+      document.querySelectorAll("iframe").forEach((frame) => {
+        if (frame.contentWindow === source) frame.style.height = data.height + "px";
+      });
+      fit();
+    });
+    addEventListener("resize", fit);
+    fit();
+  }
+</script>
+</body>
+</html>

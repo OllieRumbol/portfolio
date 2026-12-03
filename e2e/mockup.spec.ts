@@ -138,3 +138,44 @@ test.describe("each page's shared parts match its mock-up (test 12)", () => {
     });
   }
 });
+
+// T10: the home page title and the career strip.
+test("the home page's title and career strip match d-modern-v3.html (test 12)", async ({
+  page,
+}) => {
+  const homeParts: Part[] = [
+    {
+      measure: "title size",
+      name: "Name",
+      mockup: ".hero3 .name",
+      page: "h1",
+    },
+    {
+      measure: "title size",
+      name: "Experience, drawn to scale",
+      mockup: ".band:has(.career) h2",
+      page: "section:has(ol) h2",
+    },
+    {
+      measure: "card radius",
+      name: "Career block",
+      mockup: ".career li",
+      page: "section ol li a",
+    },
+    {
+      measure: "content width",
+      name: "Career strip",
+      mockup: ".career",
+      page: "section ol",
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "",
+    mockupAddress("d-modern-v3.html"),
+    homeParts,
+  );
+
+  expect(differences).toEqual([]);
+});

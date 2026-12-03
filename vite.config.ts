@@ -5,7 +5,16 @@ import { reactRouter } from "@react-router/dev/vite";
 import { reactCompilerPreset } from "@vitejs/plugin-react";
 import babel from "@rolldown/plugin-babel";
 
+// The month of the build, such as "2026-12". The pre-rendered pages end the career
+// "now" in this month, and the browser's first render must use the same month, or the
+// page would not match the HTML it hydrates (plan section 3.5, "Now" on the timelines).
+const now = new Date();
+const buildMonth = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
+
 export default defineConfig({
+  define: {
+    __BUILD_MONTH__: JSON.stringify(buildMonth),
+  },
   // The address of the built scripts, styles and fonts, as on the JWT Validator site
   // (plan section 2). React Router's basename does not set it.
   base: "/portfolio/",
