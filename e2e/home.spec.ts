@@ -324,6 +324,58 @@ test.describe("the project cards", () => {
     expect(new Set(tags).size).toBe(1);
   });
 
+  test("the Picktime clock shows 00:05 just after 00:04 leaves, as in the mock-up", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const card = cards(page).nth(2);
+    await expect(drawingIn(page, 2)).toHaveAttribute("data-play", "waiting");
+    await card.getByRole("heading").hover();
+    await expect(drawingIn(page, 2)).toHaveAttribute("data-play", "playing");
+
+    const delays = await card
+      .locator("[data-play] b")
+      .evaluateAll((times) =>
+        times.map((time) => [
+          time.textContent,
+          getComputedStyle(time).transitionDelay,
+        ]),
+      );
+
+    expect(delays).toEqual([
+      ["00:04", "0s, 0s"],
+      ["00:05", "0.15s"],
+    ]);
+  });
+
+  // The cards are narrowest just above 900 px, where three sit in a row.
+  for (const width of [900, 930, 960]) {
+    test(`at ${width} px, each JWT check name shows in full`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+      const visual = cards(page).nth(0).getByRole("img");
+
+      const overflows = await visual.evaluate((box) => {
+        const style = getComputedStyle(box);
+        const inner =
+          box.getBoundingClientRect().right -
+          parseFloat(style.borderRightWidth) -
+          parseFloat(style.paddingRight);
+        return [...box.querySelectorAll("li")]
+          .map((check) => {
+            const range = document.createRange();
+            range.selectNodeContents(check);
+            return range.getBoundingClientRect().right - inner;
+          })
+          .filter((over) => over > 0.5);
+      });
+
+      expect(overflows).toEqual([]);
+    });
+  }
+
   test.describe("with reduced motion", () => {
     test.use({ reducedMotion: "reduce" });
 
@@ -366,6 +418,57 @@ test.describe("the project cards on a phone at 375 px", () => {
 
     await expect(drawing).toHaveAttribute("data-play", "playing");
   });
+
+  test("a tap on a card's text plays its drawing, and a tap outside the card stops it", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const card = page.locator("main article").nth(1);
+    const drawing = card.locator("[data-play]");
+    await expect(drawing).toHaveAttribute("data-play", "waiting");
+
+    await card.getByRole("heading").tap();
+    await expect(drawing).toHaveAttribute("data-play", "playing");
+
+    await page.getByText("Three things I built").tap();
+    await expect(drawing).toHaveAttribute("data-play", "waiting");
+  });
+
+  for (const width of [360, 375]) {
+    test(`at ${width} px, each Picktime label stays on one line`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto("");
+      const labels = page
+        .locator("main article")
+        .nth(2)
+        .locator("[data-play] > div:first-child > span");
+
+      // The text of each label, without the clock, and the lines it takes. "London time"
+      // must also sit beside the clock, not under it.
+      const labelLines = await labels.evaluateAll((spans) =>
+        spans.map((span) => {
+          const text = [...span.childNodes].filter(
+            (node) => node.nodeType === Node.TEXT_NODE,
+          );
+          const range = document.createRange();
+          range.setStartBefore(text[0]!);
+          range.setEndAfter(text[text.length - 1]!);
+          const lines = range.getClientRects().length;
+          const clock = span.querySelector("span")?.getBoundingClientRect();
+          const besideClock =
+            !clock || range.getBoundingClientRect().top < clock.bottom;
+          return { text: range.toString(), lines, besideClock };
+        }),
+      );
+
+      expect(labelLines).toEqual([
+        { text: "London time", lines: 1, besideClock: true },
+        { text: "Seven days ahead", lines: 1, besideClock: true },
+      ]);
+    });
+  }
 
   test("the cards sit one under another, with no sideways scroll", async ({
     page,

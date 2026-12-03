@@ -10,9 +10,9 @@ import {
 } from "@/test/browserFakes";
 
 function Card() {
-  const { state, handlers } = usePlayOnHover();
+  const { state, cardProps } = usePlayOnHover();
   return (
-    <article {...handlers}>
+    <article {...cardProps}>
       <div data-play={state} data-testid="drawing" tabIndex={0} />
       <a href="#elsewhere">Elsewhere</a>
     </article>
@@ -70,6 +70,31 @@ describe("usePlayOnHover", () => {
 
     fireEvent.pointerEnter(card(), { pointerType: "touch" });
     fireEvent.pointerLeave(card(), { pointerType: "touch" });
+
+    expect(playState()).toBe("playing");
+  });
+
+  it("stops after a tap on the card's text when the reader taps outside the card", () => {
+    fakeMatchMedia(false);
+    fakeIntersectionObserver(0);
+    render(<Card />);
+
+    fireEvent.pointerEnter(card(), { pointerType: "touch" });
+    fireEvent.pointerDown(card(), { pointerType: "touch" });
+    expect(playState()).toBe("playing");
+
+    fireEvent.pointerDown(document.body, { pointerType: "touch" });
+    expect(playState()).toBe("waiting");
+  });
+
+  it("keeps playing when the mouse leaves while the drawing has focus", () => {
+    fakeMatchMedia(false);
+    fakeIntersectionObserver(0);
+    render(<Card />);
+
+    act(() => screen.getByTestId("drawing").focus());
+    fireEvent.pointerEnter(card(), { pointerType: "mouse" });
+    fireEvent.pointerLeave(card(), { pointerType: "mouse" });
 
     expect(playState()).toBe("playing");
   });

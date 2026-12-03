@@ -9,7 +9,9 @@ describe("JwtChecks", () => {
 
     expect(container.textContent).toContain(jwtDrawing.token.signature);
     expect(
-      screen.getAllByRole("listitem").map((check) => check.textContent),
+      screen
+        .getAllByRole("listitem", { hidden: true })
+        .map((check) => check.textContent),
     ).toEqual([...jwtDrawing.checks]);
     expect(screen.getByText(jwtDrawing.result)).toBeInTheDocument();
   });

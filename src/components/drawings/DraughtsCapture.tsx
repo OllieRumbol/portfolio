@@ -17,7 +17,8 @@ const sameSquare = (a: Square, b: Square) => a.x === b.x && a.y === b.y;
 const at = ({ x, y }: Square) => ({ "--x": x, "--y": y }) as CSSProperties;
 
 // The Draughts Game drawing, from d-modern-v3.html: a light man jumps a dark man and takes
-// it, a legal capture under the house rules (spec section 6.1.5, test 17).
+// it, a legal capture under the house rules (spec section 6.1.5, test 17). It is hidden from
+// screen readers: the page around it gives it a label, as ProjectCards does.
 export function DraughtsCapture({ state, hint }: DraughtsCaptureProps) {
   const { light, dark, move } = draughtsCapture;
   const others = light.filter((square) => !sameSquare(square, move.from));
@@ -30,8 +31,8 @@ export function DraughtsCapture({ state, hint }: DraughtsCaptureProps) {
   } as CSSProperties;
 
   return (
-    <div className={styles.drawing} data-play={state}>
-      <div className={styles.board} aria-hidden="true">
+    <div className={styles.drawing} data-play={state} aria-hidden="true">
+      <div className={styles.board}>
         {others.map((square) => (
           <i
             key={`light ${square.x},${square.y}`}

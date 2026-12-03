@@ -7,13 +7,18 @@
   width: 100%;
 }
 
+/* Each label stays on one line. On a narrow card, "Seven days ahead" moves under the
+   clock rather than splitting "London time". */
 .head {
   display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
   align-items: center;
   justify-content: space-between;
   margin-bottom: 12px;
   color: var(--muted);
   font-size: 0.82rem;
+  white-space: nowrap;
 }
 
 /* The two times share one spot. The new one rises into place. */
@@ -165,7 +170,8 @@
     transform 250ms ease;
 }
 
-.slots[data-play="playing"] .after {
+/* .clock b's transition sets the delay to 0, so this needs the higher specificity. */
+.slots[data-play="playing"] .clock .after {
   transition-delay: 150ms;
 }
 

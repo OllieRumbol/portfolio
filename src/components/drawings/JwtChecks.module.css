@@ -3,8 +3,10 @@
    The plain style is the finished drawing: the token folded away and the four checks
    ticked. "waiting" shows the token, on screen only, so a printed page shows the drawing
    finished. "playing" moves from one to the other (plan section 3.5). */
+/* The drawing is a container, so the checks can shrink in a narrow card (below). */
 .jwt {
   width: 100%;
+  container-type: inline-size;
 }
 
 .token {
@@ -37,7 +39,10 @@
   margin: 8px 0 0;
   padding: 0;
   overflow: hidden;
-  font-size: 0.78rem;
+  /* The longest name, WithSigningKeyFromSecret, is 14.4em wide, after a 15 px tick and an
+     8 px gap. In a narrow card the text shrinks so the whole name shows (spec section 6.5,
+     item 6: a method name is the real one). */
+  font-size: min(0.78rem, calc((100cqi - 23px) / 14.6));
   list-style: none;
 }
 

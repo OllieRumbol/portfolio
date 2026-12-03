@@ -234,7 +234,8 @@ Base branch: release/redesign
     - Outside the Done-when list: `Card` passes article attributes, such as the hover handlers. New piece colour tokens. "Picktime" is in the spell-check words.
     - The token: HS256, signed with a made-up key that only `projects.test.ts` holds. It expires at 2099-12-31T23:59:59Z.
     - For T15: the drawings in `components/drawings` take `state` and an optional `hint`, so the Projects page can play them with `usePlayOnView`. The board size is `--cell` in `DraughtsCapture.module.css`. The drawings' content is in `content/projects.ts`.
-    - Open, from before T11: test 11's "the keyboard can use the theme toggle and follow a link" fails about 1 run in 10 on this machine (6 of 60 on `release/redesign`). It presses Enter before the page hydrates.
+    - Fixed in T11, owner's choice on 2026-12-03: test 11's "the keyboard can use the theme toggle and follow a link" failed about 1 run in 10 (6 of 60 on `release/redesign`), because it pressed Enter before the page hydrated. It now presses again until the theme changes.
+    - After the reviews: a tap on a card's text plays the drawing, and a tap outside the card stops it. A mouse that leaves does not stop a drawing that has focus. The JWT checks shrink so the longest name fits between 900 and 960 px. Picktime's labels stay on one line at 360 px. Not done: types for `jwtDrawing` and `picktimeDrawing`; they would be a further plan 3.3 change, and tests check their facts.
 
 - [ ] **T12 — Build the testimonials, the Claude teaser and the closing contact**
   - Refs: spec 4.1 defect 10, spec 6.1.1 (Testimonials), spec 6.1.2 rule 5, spec 6.1.9 item 1; plan 3.2 (testimonials), plan 3.4 (`testimonials.ts`)

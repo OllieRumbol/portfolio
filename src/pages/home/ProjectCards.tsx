@@ -22,11 +22,11 @@ const drawings = {
 // or taps it. The drawing can take focus, so a keyboard reader can play it too, and it
 // has a label, so a reader who cannot see it gets the same facts (spec section 6.5, item 6).
 function ProjectCard({ card }: { card: ProjectCardContent }) {
-  const { state, handlers } = usePlayOnHover();
+  const { state, cardProps } = usePlayOnHover();
   const Drawing = drawings[card.id];
 
   return (
-    <Card {...handlers}>
+    <Card {...cardProps}>
       <div
         className={styles.visual}
         role="img"
