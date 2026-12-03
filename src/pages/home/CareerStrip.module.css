@@ -110,6 +110,14 @@
   border-radius: 4px 4px 2px 2px;
   background: var(--green);
   opacity: var(--tone);
+  transition: opacity 120ms ease;
+}
+
+/* The step under the pointer, as in the mock-up. Its role shows in the line below. */
+.steps i:hover {
+  opacity: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 .steps + small {

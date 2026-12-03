@@ -185,6 +185,20 @@ test.describe("the career strip", () => {
     }
   });
 
+  test("shows a PageSuite role and its dates while the pointer is over its step", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const pageSuite = page.locator('section ol a[href$="#pagesuite"]');
+    const note = pageSuite.locator("small");
+
+    await pageSuite.locator("i").nth(3).hover();
+    await expect(note).toHaveText("Backend Team Lead, May 2022 – March 2023");
+
+    await page.mouse.move(0, 0);
+    await expect(note).toHaveText("Four roles, June 2020 – March 2023");
+  });
+
   // The final year is narrowest at 901 px, just above the phone layout, and gets narrower
   // as the "now" block grows. January 2030 is about three years after the build.
   test("keeps the final year's text inside its block at 901 px in 2030", async ({

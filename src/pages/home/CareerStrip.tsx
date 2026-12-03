@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useState, type CSSProperties } from "react";
 import { Link as RouterLink } from "react-router";
 import { Section } from "@/components/ui/Section";
 import { useToday } from "@/hooks/useToday";
@@ -38,13 +38,39 @@ function stepStyle(role: Role, index: number, count: number) {
   } as CSSProperties;
 }
 
-function Steps({ roles }: { roles: Role[] }) {
+type RoleStepsProps = {
+  roles: Role[];
+  // The line under the steps when no step is under the pointer.
+  summary: string;
+};
+
+// The PageSuite steps and the line under them. Hovering over a step shows its role and
+// dates in the line, as in the mock-up; the owner chose hover only on 2026-12-03. The
+// steps sit inside the block's link, so they are not controls. Keyboard and touch
+// readers find each role on the Experience page.
+function RoleSteps({ roles, summary }: RoleStepsProps) {
+  const [shown, setShown] = useState<Role | null>(null);
+  const note = shown
+    ? `${shown.title}, ${monthName(shown.start)} – ${monthName(shown.end)}`
+    : summary;
+
   return (
-    <span className={styles.steps} aria-hidden="true">
-      {roles.map((role, index) => (
-        <i key={role.title} style={stepStyle(role, index, roles.length)} />
-      ))}
-    </span>
+    <>
+      <span
+        className={styles.steps}
+        aria-hidden="true"
+        onMouseLeave={() => setShown(null)}
+      >
+        {roles.map((role, index) => (
+          <i
+            key={role.title}
+            style={stepStyle(role, index, roles.length)}
+            onMouseEnter={() => setShown(role)}
+          />
+        ))}
+      </span>
+      <small>{note}</small>
+    </>
   );
 }
 
@@ -62,9 +88,6 @@ export function CareerStrip({ blocks, pageSuiteRoles }: CareerStripProps) {
       <ol className={styles.career}>
         {blocks.map((block) => {
           const hasSteps = block.place === "PageSuite";
-          const dates = hasSteps
-            ? `${countWord(pageSuiteRoles.length)} roles, ${blockDates(block)}`
-            : blockDates(block);
 
           return (
             <li key={block.anchor} style={sized(blockMonths(block, today))}>
@@ -74,8 +97,14 @@ export function CareerStrip({ blocks, pageSuiteRoles }: CareerStripProps) {
               >
                 <strong>{block.title}</strong>
                 <span>{block.place}</span>
-                {hasSteps && <Steps roles={pageSuiteRoles} />}
-                <small>{dates}</small>
+                {hasSteps ? (
+                  <RoleSteps
+                    roles={pageSuiteRoles}
+                    summary={`${countWord(pageSuiteRoles.length)} roles, ${blockDates(block)}`}
+                  />
+                ) : (
+                  <small>{blockDates(block)}</small>
+                )}
               </RouterLink>
             </li>
           );
