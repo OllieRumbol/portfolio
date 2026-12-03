@@ -109,6 +109,21 @@ test.describe("the arrow", () => {
 
     await expect.poll(() => flights(page)).toContain("running");
   });
+
+  test("does not fly again when the pointer passes beside the name", async ({
+    page,
+  }) => {
+    await page.goto("");
+    await expect.poll(() => flights(page)).toContain("running");
+    await expect.poll(() => flights(page)).not.toContain("running");
+
+    // The h1 is as wide as the page; its left end is empty.
+    await page
+      .getByRole("heading", { level: 1 })
+      .hover({ position: { x: 4, y: 20 } });
+
+    await expect.poll(() => flights(page)).not.toContain("running");
+  });
 });
 
 test.describe("on a phone at 375 px (spec section 6.2)", () => {
@@ -161,6 +176,35 @@ test.describe("the career strip", () => {
         `/portfolio/experience/#${block.anchor}`,
       );
     }
+  });
+
+  // The final year is narrowest at 901 px, just above the phone layout, and gets narrower
+  // as the "now" block grows. January 2030 is about three years after the build.
+  test("keeps the final year's text inside its block at 901 px in 2030", async ({
+    page,
+  }) => {
+    await page.clock.setFixedTime(new Date(2030, 0, 15));
+    await page.setViewportSize({ width: 901, height: 900 });
+    await page.goto("");
+    await expect(page.locator("section ol li").last()).toBeVisible();
+
+    const overflows = await page
+      .locator('section ol a[href$="#education"]')
+      .evaluate((block) => {
+        const style = getComputedStyle(block);
+        const box = block.getBoundingClientRect();
+        const inner =
+          box.right -
+          parseFloat(style.borderRightWidth) -
+          parseFloat(style.paddingRight);
+        const range = document.createRange();
+        range.selectNodeContents(block);
+        return [...range.getClientRects()]
+          .map((line) => line.right - inner)
+          .filter((over) => over > 0.5);
+      });
+
+    expect(overflows).toEqual([]);
   });
 
   test("draws each block as wide as the time it lasted", async ({ page }) => {

@@ -65,8 +65,10 @@ for (const theme of themes) {
         const stillPage = await noScript.newPage();
         await stillPage.goto(address);
 
-        // The whole heading, so "Projects" is not found inside "Earlier projects".
+        // The whole heading, so "Projects" is not found inside "Earlier projects". An
+        // empty name would match any heading.
         for (const heading of expected.headings) {
+          expect(heading, "a heading with no name").not.toBe("");
           await expect(
             stillPage
               .getByRole("heading", { name: heading, exact: true })

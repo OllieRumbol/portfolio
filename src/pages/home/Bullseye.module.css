@@ -26,8 +26,10 @@
   pointer-events: none;
 }
 
-/* Read by screen readers, not shown. */
+/* Read by screen readers, not shown. It is left out of a selection, so copying the title
+   gives the name once. */
 .spoken {
+  user-select: none;
   position: absolute;
   width: 1px;
   height: 1px;

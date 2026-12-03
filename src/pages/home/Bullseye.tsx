@@ -5,10 +5,13 @@ import styles from "@/pages/home/Bullseye.module.css";
 
 type BullseyeProps = { name: string };
 
-// The name in three parts around the first "o" of the surname, which is the target.
+// The name in three parts around the first "o" of the surname, which is the target. A
+// surname with no "o" gets no target.
 function splitAtTarget(name: string) {
   const surnameStart = name.lastIndexOf(" ") + 1;
   const target = name.indexOf("o", surnameStart);
+  if (target === -1) return { before: name, letter: "", after: "" };
+
   return {
     before: name.slice(0, target),
     letter: name.slice(target, target + 1),
@@ -29,18 +32,24 @@ export function Bullseye({ name }: BullseyeProps) {
   const { before, letter, after } = splitAtTarget(name);
 
   return (
-    <h1
-      ref={ref}
-      className={styles.name}
-      onMouseEnter={() => setShot((count) => count + 1)}
-    >
+    <h1 ref={ref} className={styles.name}>
       <span className={styles.spoken}>{name}</span>
-      <span aria-hidden="true">
+      {/* The h1 is as wide as the page, so only the letters shoot again. */}
+      <span
+        aria-hidden="true"
+        onMouseEnter={() => setShot((count) => count + 1)}
+      >
         {before}
-        <span className={styles.letter}>
-          {letter}
-          <BullseyeTarget className={styles.target} state={state} shot={shot} />
-        </span>
+        {letter && (
+          <span className={styles.letter}>
+            {letter}
+            <BullseyeTarget
+              className={styles.target}
+              state={state}
+              shot={shot}
+            />
+          </span>
+        )}
         {after}
       </span>
     </h1>

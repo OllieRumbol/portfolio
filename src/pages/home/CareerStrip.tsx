@@ -19,6 +19,10 @@ type CareerStripProps = {
 
 const countWords = ["No", "One", "Two", "Three", "Four", "Five", "Six"];
 
+function countWord(count: number) {
+  return countWords[count] ?? String(count);
+}
+
 // A custom property for a block's size, which CSSProperties does not list.
 function sized(months: number) {
   return { "--months": months } as CSSProperties;
@@ -59,7 +63,7 @@ export function CareerStrip({ blocks, pageSuiteRoles }: CareerStripProps) {
         {blocks.map((block) => {
           const hasSteps = block.place === "PageSuite";
           const dates = hasSteps
-            ? `${countWords[pageSuiteRoles.length]} roles, ${blockDates(block)}`
+            ? `${countWord(pageSuiteRoles.length)} roles, ${blockDates(block)}`
             : blockDates(block);
 
           return (

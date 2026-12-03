@@ -56,11 +56,14 @@
   background: transparent;
 }
 
-/* In a row, the final year is the narrowest block: at 1280 px it is about 85 px wide.
-   It has tighter padding and smaller text, so "University" fits. */
+/* In a row, the final year is the narrowest block: about 65 px wide at 901 px. It has
+   tighter padding and smaller text. The block gets narrower each month, as the "now"
+   block grows, so a long word may also break inside it. */
 @media (min-width: 901px) {
   .study {
     padding-inline: 10px;
+    overflow-wrap: break-word;
+    hyphens: auto;
   }
 
   .study strong {
