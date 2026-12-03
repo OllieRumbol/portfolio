@@ -9,7 +9,7 @@ export const meta = () => pageMeta(pages.notFound);
 // It must not render the address, or the page would not match its HTML when it hydrates.
 export default function NotFoundPage() {
   return (
-    <main>
+    <main className="wrap">
       <h1>Page not found</h1>
       <p>[PLACEHOLDER: not-found page content]</p>
       <Link to="/">Go to the home page</Link>

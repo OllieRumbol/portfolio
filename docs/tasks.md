@@ -182,7 +182,7 @@ Base branch: release/redesign
     - Axe cannot judge contrast over the background glow, so test 10 checks contrast (plan 7.2 test 9, approved 2026-12-03). Without JavaScript, test 2 sees the light theme only.
     - Outside the Done-when list: a space in the top bar's LinkedIn link text (axe, WCAG 2.5.3), the WebKit 404 console check, and `@babel/core` 8.1.5.
 
-- [ ] **T9 — Add the layout check and the mock-up comparison**
+- [x] **T9 — Add the layout check and the mock-up comparison**
   - Refs: spec 6.5 items 1, 5 and 8; plan 7.1 (the layout check), plan 7.2 tests 8 and 12
   - Depends on: T8
   - Done when:
@@ -191,6 +191,11 @@ Base branch: release/redesign
     - Test 12 has a helper that compares a page's content width, title sizes, card radii and grid columns with its mock-up, at 1280 px and 375 px.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e`
   - Notes:
+    - Test 8 is `e2e/layout.spec.ts` (check in `e2e/layoutFaults.ts`, fixtures in `e2e/fixtures/layout/`). Test 12's helper is `differencesFromMockup` in `e2e/mockupMeasures.ts`, used by `e2e/mockup.spec.ts`.
+    - Plan 3.6 as read: a card has a background or border and radius ≥ 16 px; a short label is ≤ 4 words in a stand-alone link, button or small rounded box; overlaps count between blocks in flow only; text overflow is checked sideways only.
+    - Mock-up faults for the page tasks: "Tech lead" wraps at 360 and 375 px (T14); the Draughts story block is 12 px too wide at 360 px (T15); "00:05" overflows 3 px at 1024 px (T16).
+    - For T10 onwards: add each page's titles, cards and grids to test 12. Test 8 needs no change; a tab needs `role="tab"`.
+    - Evidence: pull request #26
 
 ## Phase 3 — Pages
 

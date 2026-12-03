@@ -5,7 +5,7 @@ export const meta = () => pageMeta(pages.projects);
 
 export default function ProjectsPage() {
   return (
-    <main>
+    <main className="wrap">
       <h1>Projects</h1>
       <p>[PLACEHOLDER: Projects page content]</p>
     </main>

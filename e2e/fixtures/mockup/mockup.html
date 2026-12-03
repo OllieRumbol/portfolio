@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- A small mock-up, in the style of the approved ones, for the test 12 helper's own test. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Mock-up</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .wrap {
+        max-width: 1136px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+      h1 {
+        font-size: clamp(3rem, 9vw, 6.5rem);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+      }
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 24px;
+        padding: 16px;
+      }
+      @media (min-width: 900px) {
+        .grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>Title</h1>
+      <div class="grid">
+        <article class="card">One</article>
+        <article class="card">Two</article>
+        <article class="card">Three</article>
+      </div>
+    </main>
+  </body>
+</html>

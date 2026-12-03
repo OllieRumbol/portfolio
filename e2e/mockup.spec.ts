@@ -1,0 +1,140 @@
+// Test 12: the helper that compares a page's main measurements with its mock-up (spec
+// section 6.5, item 5; plan section 7.2). Each page task adds its own parts: T10 onwards.
+import { expect, test } from "@playwright/test";
+import { sitePages } from "./everyPage.ts";
+import {
+  differencesFromMockup,
+  mockupAddress,
+  mockupWidths,
+  type Part,
+} from "./mockupMeasures.ts";
+
+const fixture = (file: string) =>
+  new URL(`fixtures/mockup/${file}`, import.meta.url).href;
+
+test.describe("the mock-up comparison (test 12)", () => {
+  const fixtureParts: Part[] = [
+    { measure: "content width", name: "Main", mockup: "main", page: "main" },
+    { measure: "title size", name: "Page title", mockup: "h1", page: "h1" },
+    {
+      measure: "card radius",
+      name: "Card",
+      mockup: ".card",
+      page: ".cards > div",
+    },
+    { measure: "grid columns", name: "Cards", mockup: ".grid", page: ".cards" },
+  ];
+
+  test("finds no difference between a mock-up and itself", async ({ page }) => {
+    const parts = fixtureParts.map((part) => ({ ...part, page: part.mockup }));
+
+    const differences = await differencesFromMockup(
+      page,
+      fixture("mockup.html"),
+      fixture("mockup.html"),
+      parts,
+    );
+
+    expect(differences).toEqual([]);
+  });
+
+  test("finds each of the four measures when they drift", async ({ page }) => {
+    const differences = await differencesFromMockup(
+      page,
+      fixture("drifted.html"),
+      fixture("mockup.html"),
+      fixtureParts,
+    );
+
+    expect(differences).toEqual([
+      '1280 px, content width "Main": page 1168 px, mock-up 1096 px',
+      '1280 px, title size "Page title": page 40 px, mock-up 104 px',
+      '1280 px, card radius "Card": page 12 px, mock-up 24 px',
+      '1280 px, grid columns "Cards": page 576 px 576 px, mock-up 354.7 px 354.7 px 354.7 px',
+      '375 px, content width "Main": page 343 px, mock-up 335 px',
+      '375 px, title size "Page title": page 40 px, mock-up 48 px',
+      '375 px, card radius "Card": page 12 px, mock-up 24 px',
+      '375 px, grid columns "Cards": page 163.5 px 163.5 px, mock-up 335 px',
+    ]);
+  });
+
+  test("reports a part it cannot find", async ({ page }) => {
+    const parts: Part[] = [
+      {
+        measure: "card radius",
+        name: "Card",
+        mockup: ".card",
+        page: ".no-such-card",
+      },
+    ];
+
+    const differences = await differencesFromMockup(
+      page,
+      fixture("mockup.html"),
+      fixture("mockup.html"),
+      parts,
+    );
+
+    expect(differences).toEqual(
+      mockupWidths.map(
+        (width) =>
+          `${width} px, card radius "Card": page not found, mock-up 24 px`,
+      ),
+    );
+  });
+});
+
+// The parts every page shares already: the top bar and the main content width. Each page
+// task adds its titles, cards and grids.
+const mockups: Partial<Record<string, string>> = {
+  "": "d-modern-v3.html",
+  "experience/": "experience.html",
+  "projects/": "projects-v3.html",
+  "claude/": "claude.html",
+};
+
+// A new page fails at once with a clear message until it has a mock-up here.
+function mockupFor(address: string) {
+  const mockup = mockups[address];
+  if (mockup === undefined) {
+    throw new Error(`No mock-up for /portfolio/${address}. Add it to mockups.`);
+  }
+  return mockup;
+}
+
+test.describe("each page's shared parts match its mock-up (test 12)", () => {
+  const sharedParts: Part[] = [
+    {
+      measure: "content width",
+      name: "Top bar",
+      mockup: '.bar nav[aria-label="Main"]',
+      page: 'header nav[aria-label="Main"]',
+    },
+    {
+      measure: "content width",
+      name: "Page content",
+      mockup: "main.wrap, main > .wrap",
+      page: "main",
+    },
+  ];
+  const pages = [
+    ...sitePages.map(({ address }) => ({
+      address,
+      mockup: mockupFor(address),
+    })),
+    { address: "no-such-page", mockup: "not-found.html" },
+  ];
+
+  for (const { address, mockup } of pages) {
+    test(`/portfolio/${address} matches ${mockup}`, async ({ page }) => {
+      const differences = await differencesFromMockup(
+        page,
+        address,
+        mockupAddress(mockup),
+        sharedParts,
+      );
+
+      expect(differences).toEqual([]);
+    });
+  }
+});
