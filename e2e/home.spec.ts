@@ -358,6 +358,12 @@ test.describe("the project cards", () => {
       const visual = cards(page).nth(0).getByRole("img");
 
       const overflows = await visual.evaluate((box) => {
+        // In CI, Chromium on Linux drew the 24 letters of WithSigningKeyFromSecret 7 px
+        // apart, where the font gives 6.6 px: each letter can round up by up to 0.5 px.
+        // Half a pixel of letter spacing checks that worst case on every browser.
+        for (const check of box.querySelectorAll("li")) {
+          check.style.letterSpacing = "0.5px";
+        }
         const style = getComputedStyle(box);
         const inner =
           box.getBoundingClientRect().right -
