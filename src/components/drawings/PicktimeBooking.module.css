@@ -7,8 +7,7 @@
   width: 100%;
 }
 
-/* Each label stays on one line. On a narrow card, "Seven days ahead" moves under the
-   clock rather than splitting "London time". */
+/* On a narrow card, "Seven days ahead" moves under the clock, so neither label splits. */
 .head {
   display: flex;
   flex-wrap: wrap;
@@ -18,7 +17,6 @@
   margin-bottom: 12px;
   color: var(--muted);
   font-size: 0.82rem;
-  white-space: nowrap;
 }
 
 /* The two times share one spot. The new one rises into place. */
