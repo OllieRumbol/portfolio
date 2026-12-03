@@ -459,9 +459,13 @@ test.describe("the project cards on a phone at 375 px", () => {
           const clock = span.querySelector("span")?.getBoundingClientRect();
           const box = range.getBoundingClientRect();
           const besideClock = !clock || box.top < clock.bottom;
-          // Inside the drawing, which clips what runs past it.
-          const drawing = span.closest("[data-play]")!.getBoundingClientRect();
-          const inside = box.right <= drawing.right + 0.5;
+          // Inside the drawing's box, which clips what runs past its padding.
+          const visual = span.closest("[role=img]")!;
+          const inner =
+            visual.getBoundingClientRect().right -
+            parseFloat(getComputedStyle(visual).borderRightWidth) -
+            parseFloat(getComputedStyle(visual).paddingRight);
+          const inside = box.right <= inner + 0.5;
           return { text: range.toString(), lines, besideClock, inside };
         }),
       );
