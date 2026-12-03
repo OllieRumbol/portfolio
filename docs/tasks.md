@@ -168,7 +168,7 @@ Base branch: release/redesign
     - The scrim is outside `<header>`, because the header's `backdrop-filter` holds a fixed child inside the bar. New token `--menu-shadow`: the dark panel's drop shadow from `phone-menu.html`.
     - The owner accepted on 2026-12-02 that the phone menu needs JavaScript (spec 6.7, plan 4). Test 2 (T8) checks the top bar's page links at desktop width.
 
-- [ ] **T8 — Add the page checks for content, motion, accessibility and links**
+- [x] **T8 — Add the page checks for content, motion, accessibility and links**
   - Refs: spec 6.1.7 item 3, spec 6.5 items 9 and 10, spec 6.6 (accessibility, privacy, browsers), spec 6.7; plan 3.5 (animations, interactive details without JavaScript), plan 4, plan 7.1, plan 7.2
   - Depends on: T7
   - Done when:
@@ -176,12 +176,11 @@ Base branch: release/redesign
     - Tests 2, 3, 7, 9, 11, 27, 28 and 29 run on every page, in both themes. Test 27 runs in Chromium, Firefox and WebKit.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm outdated`
   - Notes:
-    - A drawing puts the state from `usePlayOnView` in `data-play`: "finished" (plain style), "waiting" (start pose, off screen) or "playing" (animates once). The pre-rendered HTML, reduced motion and a browser without `IntersectionObserver` give "finished".
-    - No page has a drawing yet, so the drawing checks in `e2e/motion.spec.ts` find nothing to check. They start to work with the first drawing (T10). For T10 onwards: a drawing's CSS gives the waiting pose in `@media screen` only, so it prints finished (test 30). Test 2 compares headings and links only, so a page task either keeps its projects, years and PageSuite roles as headings or links, or extends test 2 to check their text.
-    - Without JavaScript the theme script does not run, so test 2 sees the light theme with either device setting. Axe uses its default rules; test 9 fails on serious and critical issues only. Axe cannot judge colour contrast over the page's background glow and marks it for review, so test 10 is the contrast check.
-    - Outside the Done-when list: the top bar's LinkedIn link had no space in its text, so axe found its text did not match its label (WCAG 2.5.3). The space fixes it with no change to the layout. In WebKit, the console test now compares the 404 message with the address asked for. Tests 1, 4, 5 and 25 now also run in both themes, so test 27 does. `@babel/core` went to 8.1.5, so `npm outdated` lists TypeScript only.
-    - Playwright's Firefox does not start on the owner's Windows machine (side-by-side error for `mozglue`, after a fresh install). Locally, Firefox was not run. The CI `e2e` job on Linux runs it. Carried items done: axe (T2), Firefox and WebKit in the `e2e` job (T3), and in the README (T4).
-    - The owner approved on 2026-12-03 two plan changes: plan 3.5 now names `data-play` and its three states, and plan 7.2 test 9 says test 10 checks contrast.
+    - Evidence: pull request #25. Verify passed on `7e33778` in Chromium and WebKit; CI runs Firefox, which does not start on the owner's machine. Every probe failed as expected, except axe on contrast (below).
+    - A drawing puts `usePlayOnView`'s state in `data-play`: "finished" (pre-rendered, reduced motion, no IO), "waiting" or "playing" (once, at 30 % on screen). Plan 3.5 changed to say so, approved 2026-12-03.
+    - For T10 onwards: the drawing checks in `motion.spec.ts` find nothing until the first drawing. A drawing's waiting pose goes in `@media screen` only, so it prints finished. Test 2 compares headings and links only, so keep projects, years and PageSuite roles as headings or links, or extend test 2.
+    - Axe cannot judge contrast over the background glow, so test 10 checks contrast (plan 7.2 test 9, approved 2026-12-03). Without JavaScript, test 2 sees the light theme only.
+    - Outside the Done-when list: a space in the top bar's LinkedIn link text (axe, WCAG 2.5.3), the WebKit 404 console check, and `@babel/core` 8.1.5.
 
 - [ ] **T9 — Add the layout check and the mock-up comparison**
   - Refs: spec 6.5 items 1, 5 and 8; plan 7.1 (the layout check), plan 7.2 tests 8 and 12
