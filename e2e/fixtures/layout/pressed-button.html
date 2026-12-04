@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Fault behind a pressed button: the check finds it only after it presses the button. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Pressed button</title>
+    <style>
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .wrap {
+        padding: 0 20px;
+      }
+      .edge {
+        margin-left: -20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p id="one">Fine.</p>
+      <p id="two" class="edge" hidden>Against the window edge.</p>
+      <div role="group" aria-label="Choose">
+        <button type="button" aria-pressed="true" data-shows="one">One</button>
+        <button type="button" aria-pressed="false" data-shows="two">Two</button>
+      </div>
+    </main>
+    <script>
+      for (const button of document.querySelectorAll("[aria-pressed]")) {
+        button.addEventListener("click", () => {
+          for (const other of document.querySelectorAll("[aria-pressed]")) {
+            const chosen = other === button;
+            other.setAttribute("aria-pressed", String(chosen));
+            document.getElementById(other.dataset.shows).hidden = !chosen;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

@@ -235,7 +235,7 @@ Base branch: release/redesign
     - Outside the Done-when list: `Card` passes article attributes; new piece colour tokens; "Picktime" is in the spell-check words; test 11 now presses Enter until the theme changes; `root.tsx` preloads the six Geist files, because the font swap moved the cards and failed Lighthouse in CI.
     - Not done: types for `jwtDrawing` and `picktimeDrawing`; they would be a further plan 3.3 change, and tests check their facts.
 
-- [ ] **T12 — Build the testimonials, the Claude teaser and the closing contact**
+- [x] **T12 — Build the testimonials, the Claude teaser and the closing contact**
   - Refs: spec 4.1 defect 10, spec 6.1.1 (Testimonials), spec 6.1.2 rule 5, spec 6.1.9 item 1; plan 3.2 (testimonials), plan 3.4 (`testimonials.ts`)
   - Depends on: T10
   - Done when:
@@ -247,6 +247,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Testimonials option C (owner, 2026-12-04): pull quote, name and role, and "Read {first name}’s full testimonial". `testimonials.original.ts` is generated from `f8a8089`, lines joined.
+    - `useHydrated` (plan 3.1, approved 2026-12-04): everything shows before the script runs, then one at a time. Every note and full text prints.
+    - New types `WorkStep`, `PullRequestCommit`, `PullRequestCard`, `ClaudeTeaserContent` (plan 3.3, approved 2026-12-04). T17 adds the Claude page's content to `claude.ts`.
+    - Test 8 now opens every `details` and presses each `aria-pressed` button, for T13 and T14 too.
+    - Evidence: pull request #29.
 
 - [ ] **T13 — Build the Experience career timeline and Logistics UK years**
   - Refs: spec 4.1 defects 1 and 2, spec 6.1.3, spec 6.1.3a, spec 6.5 item 6; plan 3.1 (experience), plan 3.3 (`CareerBlock`, `Year`, `YearProject`), plan 3.4 (`experience.ts`), plan 3.5 ("Now" on the timelines)

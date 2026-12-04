@@ -382,27 +382,38 @@ export function faultLines(faults: LayoutFault[]) {
   );
 }
 
-// Every fault on the page, in every tab state: once as the page loads, then once with each
-// tab chosen (plan section 7.1). A tab that the reader cannot see at this width is skipped.
+// Every fault on the page, in every state a reader can choose (plan section 7.1): once as
+// the page loads, once with every details element open, then once with each tab chosen
+// and each pressed-state button pressed. The details stay open while the tabs and buttons
+// are chosen, so the text each one shows is measured open. A tab or button that the
+// reader cannot see at this width is skipped.
 // Run it with reduced motion, so every drawing shows its finished state and nothing is
 // measured while it moves.
-export async function layoutFaultsInEveryTabState(page: Page) {
+export async function layoutFaultsInEveryState(page: Page) {
   const found = faultLines(await page.evaluate(findLayoutFaults, sideMargin));
-  const tabs = page.getByRole("tab");
 
-  for (const tab of await tabs.all()) {
-    if (!(await tab.isVisible())) continue;
-    await tab.click();
-    const name = await tabName(tab);
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll("details")) {
+      details.open = true;
+    }
+  });
+  const withDetailsOpen = await page.evaluate(findLayoutFaults, sideMargin);
+  found.push(
+    ...faultLines(withDetailsOpen).map((line) => `with details open: ${line}`),
+  );
+
+  const choices = page.locator('[role="tab"], button[aria-pressed]');
+  for (const choice of await choices.all()) {
+    if (!(await choice.isVisible())) continue;
+    await choice.click();
+    const name = await choiceName(choice);
     const faults = await page.evaluate(findLayoutFaults, sideMargin);
-    found.push(
-      ...faultLines(faults).map((line) => `with tab "${name}": ${line}`),
-    );
+    found.push(...faultLines(faults).map((line) => `with "${name}": ${line}`));
   }
 
   return [...new Set(found)];
 }
 
-async function tabName(tab: Locator) {
-  return (await tab.textContent())?.replace(/\s+/g, " ").trim() ?? "";
+async function choiceName(choice: Locator) {
+  return (await choice.textContent())?.replace(/\s+/g, " ").trim() ?? "";
 }

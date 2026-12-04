@@ -1,10 +1,11 @@
 // Test 8: the layout check, at the ten widths in plan section 7.2, on every page, in both
-// themes and in every tab state (spec section 6.5, items 1 and 8; plan section 7.1).
+// themes and in every state a reader can choose (spec section 6.5, items 1 and 8; plan
+// section 7.1).
 import { expect, test } from "@playwright/test";
 import { everyAddress, themes } from "./everyPage.ts";
 import {
   findLayoutFaults,
-  layoutFaultsInEveryTabState,
+  layoutFaultsInEveryState,
   sideMargin,
   type FaultKind,
 } from "./layoutFaults.ts";
@@ -21,7 +22,7 @@ test.describe("the layout check finds each kind of fault (test 8)", () => {
   test("clean.html has no fault", async ({ page }) => {
     await page.goto(fixture("clean.html"));
 
-    expect(await layoutFaultsInEveryTabState(page)).toEqual([]);
+    expect(await layoutFaultsInEveryState(page)).toEqual([]);
   });
 
   const faultPages: { file: string; kind: FaultKind }[] = [
@@ -48,10 +49,32 @@ test.describe("the layout check finds each kind of fault (test 8)", () => {
   }) => {
     await page.goto(fixture("tab-panel.html"));
 
-    const faults = await layoutFaultsInEveryTabState(page);
+    const faults = await layoutFaultsInEveryState(page);
 
     expect(faults).toHaveLength(1);
-    expect(faults[0]).toMatch(/^with tab "2026": side margin: p\.edge/);
+    expect(faults[0]).toMatch(/^with "2026": side margin: p\.edge/);
+  });
+
+  test("pressed-button.html has a fault only with its second button pressed", async ({
+    page,
+  }) => {
+    await page.goto(fixture("pressed-button.html"));
+
+    const faults = await layoutFaultsInEveryState(page);
+
+    expect(faults).toHaveLength(1);
+    expect(faults[0]).toMatch(/^with "Two": side margin: p#two\.edge/);
+  });
+
+  test("details.html has a fault only with its details open", async ({
+    page,
+  }) => {
+    await page.goto(fixture("details.html"));
+
+    const faults = await layoutFaultsInEveryState(page);
+
+    expect(faults).toHaveLength(1);
+    expect(faults[0]).toMatch(/^with details open: side margin: p\.edge/);
   });
 });
 
@@ -72,7 +95,7 @@ for (const theme of themes) {
           await page.waitForLoadState("networkidle");
           await page.evaluate(() => document.fonts.ready);
 
-          expect(await layoutFaultsInEveryTabState(page)).toEqual([]);
+          expect(await layoutFaultsInEveryState(page)).toEqual([]);
         });
       }
     });

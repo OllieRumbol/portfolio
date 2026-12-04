@@ -154,19 +154,19 @@ test("the home page's title and career strip match d-modern-v3.html (test 12)", 
       measure: "title size",
       name: "Experience, drawn to scale",
       mockup: ".band:has(.career) h2",
-      page: "section:has(ol) h2",
+      page: "section:has(ol > li > a) h2",
     },
     {
       measure: "card radius",
       name: "Career block",
       mockup: ".career li",
-      page: "section ol li a",
+      page: "section ol:has(> li > a) > li > a",
     },
     {
       measure: "content width",
       name: "Career strip",
       mockup: ".career",
-      page: "section ol",
+      page: "section ol:has(> li > a)",
     },
   ];
 
@@ -223,6 +223,66 @@ test("the home page's project cards match d-modern-v3.html (test 12)", async ({
     "",
     mockupAddress("d-modern-v3.html"),
     cardParts,
+  );
+
+  expect(differences).toEqual([]);
+});
+
+// T12: the Claude teaser, the testimonials and the closing contact.
+test("the home page's Claude teaser, testimonials and closing contact match d-modern-v3.html (test 12)", async ({
+  page,
+}) => {
+  const teaser = "main section:has(aside)";
+  const closingParts: Part[] = [
+    {
+      measure: "grid columns",
+      name: "Claude teaser",
+      mockup: ".split",
+      page: teaser,
+    },
+    {
+      measure: "title size",
+      name: "Agreed in writing before any code",
+      mockup: ".split h2",
+      page: `${teaser} h2`,
+    },
+    {
+      measure: "grid columns",
+      name: "Five steps",
+      mockup: ".steps",
+      page: `${teaser} ol:has(button)`,
+    },
+    {
+      measure: "card radius",
+      name: "Pull request",
+      mockup: ".pr",
+      page: "main aside",
+    },
+    {
+      measure: "content width",
+      name: "Pull request",
+      mockup: ".pr",
+      page: "main aside",
+    },
+    {
+      measure: "title size",
+      name: "Pull quote",
+      mockup: ".voices blockquote",
+      page: "main blockquote",
+    },
+    {
+      measure: "title size",
+      name: "Want to talk?",
+      mockup: ".cta h2",
+      page: "main > section:last-child h2",
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "",
+    mockupAddress("d-modern-v3.html"),
+    closingParts,
   );
 
   expect(differences).toEqual([]);
