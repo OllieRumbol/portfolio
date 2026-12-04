@@ -77,7 +77,7 @@ src/
     ui/                       Card, Tag, Stat, Chip, Section
   content/                    Typed content: site, profile, experience, projects, skills, education, testimonials, claude
   lib/                        Plain functions: dates and months, timeline layout, skill places, draughts rules check, theme
-  hooks/                      usePlayOnView, usePlayOnHover, useReducedMotion, useTheme
+  hooks/                      usePlayOnView, usePlayOnHover, useReducedMotion, useTheme, useHydrated
   styles/                     tokens.css, base.css
   types/                      Shared content types
 scripts/

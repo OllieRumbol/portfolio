@@ -154,7 +154,10 @@
 
 .more {
   display: inline-block;
-  margin-top: 24px;
+  /* About 44 px to tap on a phone; the padding takes the place of the mock-up's 24 px
+     margin, so the link does not move. */
+  margin-top: 14px;
+  padding-block: 10px;
   font-weight: 600;
   text-decoration: none;
 }
@@ -349,5 +352,16 @@
   100% {
     transform: scale(1);
     opacity: 1;
+  }
+}
+
+/* Paper cannot point at a step, so every note prints in place of the chosen one. */
+@media print {
+  .chosenNote {
+    display: none;
+  }
+
+  .notes[hidden] {
+    display: block !important;
   }
 }

@@ -536,14 +536,18 @@ test.describe("the testimonials", () => {
     const requests: string[] = [];
     page.on("request", (request) => requests.push(request.url()));
 
-    await page.goto("");
+    const response = await page.goto("");
     await page.waitForLoadState("networkidle");
 
     expect(requests.filter((url) => /testimonial/i.test(url))).toEqual([]);
+    // The HTML as the server sends it, before any script runs. React writes & and ' as
+    // character references.
+    const html = (await response!.text())
+      .replaceAll("&amp;", "&")
+      .replaceAll("&#x27;", "'");
     for (const testimonial of testimonials) {
-      await expect(
-        page.getByRole("button", { name: testimonial.name }),
-      ).toBeVisible();
+      expect(html).toContain(testimonial.name);
+      expect(html).toContain(testimonial.pullQuote);
     }
   });
 

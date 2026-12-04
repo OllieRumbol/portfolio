@@ -18,13 +18,26 @@ type StepNoteProps = {
 
 // The box under the steps. Before the script runs, it lists every step's note, so a reader
 // without JavaScript gets them all (plan section 3.5). Then it shows the step the reader
-// chose, and says so to a screen reader.
+// chose, and says so to a screen reader. The list stays in the page, hidden, because paper
+// cannot point at a step: the print styles show it in place of the box.
 function StepNote({ steps, chosen, prompt }: StepNoteProps) {
   const hydrated = useHydrated();
 
-  if (!hydrated) {
-    return (
-      <ul className={`${styles.note} ${styles.notes}`}>
+  return (
+    <>
+      {hydrated && (
+        <p className={`${styles.note} ${styles.chosenNote}`} aria-live="polite">
+          {chosen ? (
+            <>
+              <strong>{`${chosen.name}. `}</strong>
+              {chosen.note}
+            </>
+          ) : (
+            prompt
+          )}
+        </p>
+      )}
+      <ul className={`${styles.note} ${styles.notes}`} hidden={hydrated}>
         {steps.map((step) => (
           <li key={step.name}>
             <strong>{`${step.name}. `}</strong>
@@ -32,20 +45,7 @@ function StepNote({ steps, chosen, prompt }: StepNoteProps) {
           </li>
         ))}
       </ul>
-    );
-  }
-
-  return (
-    <p className={styles.note} aria-live="polite">
-      {chosen ? (
-        <>
-          <strong>{`${chosen.name}. `}</strong>
-          {chosen.note}
-        </>
-      ) : (
-        prompt
-      )}
-    </p>
+    </>
   );
 }
 

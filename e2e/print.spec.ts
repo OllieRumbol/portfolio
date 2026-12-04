@@ -2,6 +2,8 @@
 // width (spec section 6.7, plan section 3.5 "Printing"). The tab panels arrive with T13 and
 // T14; base.css already shows every hidden tab panel in print.
 import { expect, test } from "@playwright/test";
+import { claudeTeaser } from "../src/content/claude.ts";
+import { testimonials } from "../src/content/testimonials.ts";
 import { sitePages } from "./everyPage.ts";
 
 const lightBackground = "rgb(244, 246, 243)";
@@ -68,5 +70,32 @@ test.describe("print (test 30)", () => {
       "0s",
     );
     await expect(page.locator("#moving")).toHaveCSS("animation-name", "none");
+  });
+
+  // Paper cannot point, press or open, so what the reader chooses on screen all prints.
+  test("the home page prints every step note and every full testimonial, without the buttons", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const voices = page.getByRole("region", { name: "Testimonials" });
+    const names = voices.getByRole("group", { name: "Choose a colleague" });
+    // Wait for the script, which hides all but one of each.
+    await expect(names).toBeVisible();
+
+    await page.emulateMedia({ media: "print" });
+
+    await expect(names).toBeHidden();
+    const teaser = page.locator("main section:has(aside)");
+    for (const step of claudeTeaser.steps) {
+      await expect(teaser.getByText(step.note)).toBeVisible();
+    }
+    for (const testimonial of testimonials) {
+      await expect(
+        voices.locator("blockquote").getByText(testimonial.pullQuote),
+      ).toBeVisible();
+      await expect(
+        voices.getByText(testimonial.paragraphs.at(-1)!, { exact: true }),
+      ).toBeVisible();
+    }
   });
 });

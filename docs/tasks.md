@@ -248,11 +248,11 @@ Base branch: release/redesign
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
     - The owner chose testimonials option C on 2026-12-04, from `docs/design/mockups/testimonials-options.html`: the pull quote, the name and role, and "Read {first name}’s full testimonial", which opens the whole text in place. `d-modern-v3.html` shows the pull quote only.
-    - Before the script runs, every testimonial and every step note shows (plan 3.5). Then one at a time, through the new `useHydrated` hook. Every testimonial prints, without the name buttons.
+    - Before the script runs, every testimonial and every step note shows (plan 3.5). Then one at a time, through the new `useHydrated` hook. The owner approved adding it to plan 3.1 on 2026-12-04. On paper, every step note and every full testimonial print, without the buttons.
     - `testimonials.original.ts` is generated from `f8a8089`: each paragraph's lines are joined with a space, and nothing else changes. `testimonials.ts` is in the mock-up's order. It keeps the straight apostrophes of "Ollie's" and of the spec's "team's".
     - The pull request card has the real title, "T16: Add ComputerPlayer and the search settings". The mock-up leaves out "T16: ".
     - `claude.ts` holds the teaser. T17 adds the Claude page's content to it. New content types: `WorkStep`, `PullRequestCommit`, `PullRequestCard` and `ClaudeTeaserContent`. The owner approved adding them to plan 3.3 on 2026-12-04.
-    - Rules and tests: spec 6.1.2 rule 5 is test 18 (`src/content/testimonials.test.ts`). Spec 4.1 defect 10 and 6.7 are "the testimonials" in `e2e/home.spec.ts` and `Testimonials.test.tsx`. Spec 6.5 item 5 and 6.1.9 item 1 are the order test in `HomePage.test.tsx`. Test 12 has the new parts in `e2e/mockup.spec.ts`.
+    - Rules and tests: spec 6.1.2 rule 5 is test 18 (`src/content/testimonials.test.ts`). Spec 4.1 defect 10 and 6.7 are "the testimonials" in `e2e/home.spec.ts` and `Testimonials.test.tsx`. Spec 6.5 item 5 and 6.1.9 item 1 are the order test in `HomePage.test.tsx`. Test 12 has the new parts in `e2e/mockup.spec.ts`. Test 30 prints the home page. Test 8 now also opens every `details` and presses each `aria-pressed` button, for T13 and T14 too.
 
 - [ ] **T13 — Build the Experience career timeline and Logistics UK years**
   - Refs: spec 4.1 defects 1 and 2, spec 6.1.3, spec 6.1.3a, spec 6.5 item 6; plan 3.1 (experience), plan 3.3 (`CareerBlock`, `Year`, `YearProject`), plan 3.4 (`experience.ts`), plan 3.5 ("Now" on the timelines)
