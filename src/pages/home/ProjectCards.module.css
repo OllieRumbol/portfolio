@@ -1,0 +1,57 @@
+/* From .hero3 .invite, .dock, .visual and .tags in docs/design/mockups/d-modern-v3.html. */
+.invite {
+  margin: clamp(72px, 10vw, 136px) 0 24px;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: center;
+}
+
+/* One card under another on a phone, three in a row from 900 px. Each card in a row is as
+   tall as the tallest, and its tags sit at its foot, so the tags line up (spec section
+   6.5, item 5). */
+.dock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .dock {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.dock > article {
+  grid-column: auto;
+}
+
+/* Every drawing has the same height, so the titles line up. */
+.visual {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 248px;
+  margin-bottom: 24px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+.name {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.6;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+}

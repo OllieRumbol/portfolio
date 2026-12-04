@@ -77,7 +77,7 @@ src/
     ui/                       Card, Tag, Stat, Chip, Section
   content/                    Typed content: site, profile, experience, projects, skills, education, testimonials, claude
   lib/                        Plain functions: dates and months, timeline layout, skill places, draughts rules check, theme
-  hooks/                      usePlayOnView, useReducedMotion, useTheme
+  hooks/                      usePlayOnView, usePlayOnHover, useReducedMotion, useTheme
   styles/                     tokens.css, base.css
   types/                      Shared content types
 scripts/
@@ -150,6 +150,20 @@ export type CaseStudy = {
   drawing: "jwt" | "draughts" | "picktime" | "portfolio";
 };
 
+export type ProjectCard = {
+  id: "jwt" | "draughts" | "picktime";   // the project, and so its drawing
+  name: string; text: string; tags: string[];
+  hint: string;                          // what to do to play the drawing, shown until it plays
+  drawingLabel: string;                  // what the drawing shows, for a reader who cannot see it
+};
+
+export type Square = { x: number; y: number };   // x from 0 (left) to 7, y from 0 (top) to 7
+
+export type DraughtsPosition = {                 // a position and one capture in it; light plays up the board
+  light: Square[]; dark: Square[];
+  move: { from: Square; over: Square; to: Square };
+};
+
 export type Part = { title: string; text: string; tags: string[]; where?: string; inner?: { title: string; text?: string; steps?: string[] } };
 
 export type Stat = { value: string; label: string };
@@ -205,7 +219,7 @@ There is no database. All content is in `src/content/`, as typed constants, chec
 | Styling | CSS modules next to each component, with design tokens as CSS variables in `tokens.css` | Scoped styles. The mock-ups showed what happens without them: a shared `nav` style and three shared class names broke layouts in places nobody was looking. | One global stylesheet, as in the mock-ups. A UI library: none matches the approved design. |
 | Fonts | Geist and Geist Mono, self-hosted with `@fontsource` packages, only the weights the mock-ups use: Geist 400, 500, 600 and 700, Geist Mono 400 and 500 | Same fonts as the approved design. Self-hosting avoids a request to Google, which helps privacy (spec section 6.6) and speed. | Google Fonts, as in the mock-ups. |
 | Theme | An inline script in `<head>` sets `data-theme` before the page paints, from the stored choice or the device setting. The toggle stores the choice. | No flash of the wrong theme. The choice is remembered (spec section 6.5, item 3). If storage is blocked, it falls back to the device setting. | Setting the theme after React loads, which flashes. |
-| Animations | CSS animations, started by the play state that `usePlayOnView` puts in `data-play`: "finished" (the plain style, in the pre-rendered HTML and with reduced motion), "waiting" (the start pose, off screen) or "playing" (animates once, on screen) | Without JavaScript, or with reduced motion, every drawing shows its finished state, so no content is hidden (spec sections 6.5 items 9 and 10, and 6.7). | Animation libraries: not needed for this. |
+| Animations | CSS animations, started by the play state that `usePlayOnView` or `usePlayOnHover` puts in `data-play`: "finished" (the plain style, in the pre-rendered HTML and with reduced motion), "waiting" (the start pose, off screen or before a hover) or "playing" (animates once, on screen, or while the reader hovers over, focuses or taps the card) | Without JavaScript, or with reduced motion, every drawing shows its finished state, so no content is hidden (spec sections 6.5 items 9 and 10, and 6.7). | Animation libraries: not needed for this. |
 | Interactive details without JavaScript | The pre-rendered HTML shows every year, every PageSuite role and every panel. Only when the script runs does it switch to one-at-a-time tabs. | Spec section 6.7: the text and links must be there without JavaScript. | Hiding panels in the HTML. |
 | Drawings | Inline SVG and HTML in components, no images | They animate, follow the theme and stay sharp. They are the "unique details" (spec section 6.5, item 6). | Screenshots or image files. |
 | Link previews | Each page sets its own `title`, `description`, `og:title`, `og:description`, `og:image` and `og:url` through its route's `meta` export. One preview image per page, 1200 by 630 PNG, made by `scripts/og-images.mjs` with Playwright from a simple template, and committed. | Spec section 6.6, "search and sharing". The images change only when a page's purpose changes, so they are made by hand with a script, not in every build. | One image for every page. |

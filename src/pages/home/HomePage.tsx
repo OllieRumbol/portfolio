@@ -3,10 +3,12 @@ import { ContactCta } from "@/components/site/ContactCta";
 import { Chip } from "@/components/ui/Chip";
 import { careerBlocks, pageSuiteRoles } from "@/content/experience";
 import { profile } from "@/content/profile";
+import { projectCards, projectsInvite } from "@/content/projects";
 import { pages } from "@/content/site";
 import { pageMeta } from "@/lib/pageMeta";
 import { Bullseye } from "@/pages/home/Bullseye";
 import { CareerStrip } from "@/pages/home/CareerStrip";
+import { ProjectCards } from "@/pages/home/ProjectCards";
 import styles from "@/pages/home/HomePage.module.css";
 
 export const meta = () => pageMeta(pages.home);
@@ -42,6 +44,8 @@ export default function HomePage() {
         </p>
         <ContactCta className={styles.actions} />
       </header>
+
+      <ProjectCards invite={projectsInvite} cards={projectCards} />
 
       <CareerStrip blocks={careerBlocks} pageSuiteRoles={pageSuiteRoles} />
     </main>

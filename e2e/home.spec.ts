@@ -248,3 +248,254 @@ test.describe("the career strip", () => {
     }
   });
 });
+
+// T11: the three project cards (spec sections 6.1.5 and 6.5, items 5 and 6).
+test.describe("the project cards", () => {
+  test.use({
+    viewport: { width: 1280, height: 900 },
+    reducedMotion: "no-preference",
+  });
+
+  const cards = (page: Page) => page.locator("main article");
+  const drawingIn = (page: Page, index: number) =>
+    cards(page).nth(index).locator("[data-play]");
+
+  test("each drawing plays while the pointer is over its card, and waits again after", async ({
+    page,
+  }) => {
+    await page.goto("");
+
+    for (const index of [0, 1, 2]) {
+      await expect(drawingIn(page, index)).toHaveAttribute(
+        "data-play",
+        "waiting",
+      );
+      await cards(page).nth(index).getByRole("heading").hover();
+      await expect(drawingIn(page, index)).toHaveAttribute(
+        "data-play",
+        "playing",
+      );
+      await page.mouse.move(0, 0);
+      await expect(drawingIn(page, index)).toHaveAttribute(
+        "data-play",
+        "waiting",
+      );
+    }
+  });
+
+  test("a keyboard reader can reach each drawing and play it", async ({
+    page,
+  }) => {
+    await page.goto("");
+    await expect(drawingIn(page, 0)).toHaveAttribute("data-play", "waiting");
+
+    const visual = cards(page).nth(1).getByRole("img");
+    await visual.focus();
+    await expect(visual).toBeFocused();
+    await expect(drawingIn(page, 1)).toHaveAttribute("data-play", "playing");
+
+    await page.keyboard.press("Tab");
+    await expect(drawingIn(page, 1)).toHaveAttribute("data-play", "waiting");
+    await expect(drawingIn(page, 2)).toHaveAttribute("data-play", "playing");
+  });
+
+  test("the cards in the row share one height, and their titles and tags line up", async ({
+    page,
+  }) => {
+    await page.goto("");
+    await expect(cards(page)).toHaveCount(3);
+
+    const tops = (selector: string) =>
+      cards(page).evaluateAll(
+        (articles, selector) =>
+          articles.map((article) => {
+            const part = selector ? article.querySelector(selector)! : article;
+            const box = part.getBoundingClientRect();
+            return selector ? Math.round(box.top) : Math.round(box.height);
+          }),
+        selector,
+      );
+
+    const heights = await tops("");
+    const titles = await tops("h2");
+    const tags = await tops("h2 ~ div");
+    expect(new Set(heights).size).toBe(1);
+    expect(new Set(titles).size).toBe(1);
+    expect(new Set(tags).size).toBe(1);
+  });
+
+  test("the Picktime clock shows 00:05 just after 00:04 leaves, as in the mock-up", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const card = cards(page).nth(2);
+    await expect(drawingIn(page, 2)).toHaveAttribute("data-play", "waiting");
+    await card.getByRole("heading").hover();
+    await expect(drawingIn(page, 2)).toHaveAttribute("data-play", "playing");
+
+    const delays = await card
+      .locator("[data-play] b")
+      .evaluateAll((times) =>
+        times.map((time) => [
+          time.textContent,
+          getComputedStyle(time).transitionDelay,
+        ]),
+      );
+
+    expect(delays).toEqual([
+      ["00:04", "0s, 0s"],
+      ["00:05", "0.15s"],
+    ]);
+  });
+
+  // The cards are narrowest just above 900 px, where three sit in a row.
+  for (const width of [900, 930, 960]) {
+    test(`at ${width} px, each JWT check name shows in full`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+      const visual = cards(page).nth(0).getByRole("img");
+
+      const overflows = await visual.evaluate((box) => {
+        // Chromium on Linux, as in CI, rounds each letter to a whole pixel, so the name can
+        // be up to 12 px wider there than on Windows or macOS. CI's run is the one that
+        // catches a font size with no room for it.
+        const style = getComputedStyle(box);
+        const inner =
+          box.getBoundingClientRect().right -
+          parseFloat(style.borderRightWidth) -
+          parseFloat(style.paddingRight);
+        return [...box.querySelectorAll("li")]
+          .map((check) => {
+            const range = document.createRange();
+            range.selectNodeContents(check);
+            return range.getBoundingClientRect().right - inner;
+          })
+          .filter((over) => over > 0.5);
+      });
+
+      expect(overflows).toEqual([]);
+    });
+  }
+
+  test.describe("with reduced motion", () => {
+    test.use({ reducedMotion: "reduce" });
+
+    test("each drawing shows its finished state, and a hover does not play it", async ({
+      page,
+    }) => {
+      await page.goto("");
+      await cards(page).nth(0).getByRole("heading").hover();
+
+      for (const index of [0, 1, 2]) {
+        await expect(drawingIn(page, index)).toHaveAttribute(
+          "data-play",
+          "finished",
+        );
+      }
+      await expect(
+        cards(page).nth(0).getByText("Valid", { exact: true }),
+      ).toBeVisible();
+      await expect(cards(page).nth(2).getByText("Three booked")).toBeVisible();
+    });
+  });
+});
+
+test.describe("the project cards on a phone at 375 px", () => {
+  test.use({
+    viewport: { width: 375, height: 812 },
+    hasTouch: true,
+    reducedMotion: "no-preference",
+  });
+
+  test("a tap plays a drawing, and it keeps playing after the finger lifts", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const card = page.locator("main article").nth(1);
+    const drawing = card.locator("[data-play]");
+    await expect(drawing).toHaveAttribute("data-play", "waiting");
+
+    await card.getByRole("img").tap();
+
+    await expect(drawing).toHaveAttribute("data-play", "playing");
+  });
+
+  test("a tap on a card's text plays its drawing, and a tap outside the card stops it", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const card = page.locator("main article").nth(1);
+    const drawing = card.locator("[data-play]");
+    await expect(drawing).toHaveAttribute("data-play", "waiting");
+
+    await card.getByRole("heading").tap();
+    await expect(drawing).toHaveAttribute("data-play", "playing");
+
+    await page.getByText("Three things I built").tap();
+    await expect(drawing).toHaveAttribute("data-play", "waiting");
+  });
+
+  for (const width of [360, 375]) {
+    test(`at ${width} px, each Picktime label stays on one line`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 812 });
+      await page.goto("");
+      const labels = page
+        .locator("main article")
+        .nth(2)
+        .locator("[data-play] > div:first-child > span");
+
+      // The text of each label, without the clock, and the lines it takes. "London time"
+      // must also sit beside the clock, not under it, and each label inside the drawing.
+      const labelLines = await labels.evaluateAll((spans) =>
+        spans.map((span) => {
+          const text = [...span.childNodes].filter(
+            (node) => node.nodeType === Node.TEXT_NODE,
+          );
+          const range = document.createRange();
+          range.setStartBefore(text[0]);
+          range.setEndAfter(text[text.length - 1]);
+          const lines = range.getClientRects().length;
+          const clock = span.querySelector("span")?.getBoundingClientRect();
+          const box = range.getBoundingClientRect();
+          const besideClock = !clock || box.top < clock.bottom;
+          // Inside the drawing's box, which clips what runs past its padding.
+          const visual = span.closest("[role=img]")!;
+          const inner =
+            visual.getBoundingClientRect().right -
+            parseFloat(getComputedStyle(visual).borderRightWidth) -
+            parseFloat(getComputedStyle(visual).paddingRight);
+          const inside = box.right <= inner + 0.5;
+          return { text: range.toString(), lines, besideClock, inside };
+        }),
+      );
+
+      expect(labelLines).toEqual([
+        { text: "London time", lines: 1, besideClock: true, inside: true },
+        { text: "Seven days ahead", lines: 1, besideClock: true, inside: true },
+      ]);
+    });
+  }
+
+  test("the cards sit one under another, with no sideways scroll", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const lefts = await page
+      .locator("main article")
+      .evaluateAll((articles) =>
+        articles.map((article) => article.getBoundingClientRect().left),
+      );
+
+    expect(new Set(lefts).size).toBe(1);
+    const scrollsSideways = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
+    );
+    expect(scrollsSideways).toBe(false);
+  });
+});

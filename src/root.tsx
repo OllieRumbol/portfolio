@@ -6,6 +6,12 @@ import "@fontsource/geist/600.css";
 import "@fontsource/geist/700.css";
 import "@fontsource/geist-mono/400.css";
 import "@fontsource/geist-mono/500.css";
+import geist400 from "@fontsource/geist/files/geist-latin-400-normal.woff2?url";
+import geist500 from "@fontsource/geist/files/geist-latin-500-normal.woff2?url";
+import geist600 from "@fontsource/geist/files/geist-latin-600-normal.woff2?url";
+import geist700 from "@fontsource/geist/files/geist-latin-700-normal.woff2?url";
+import geistMono400 from "@fontsource/geist-mono/files/geist-mono-latin-400-normal.woff2?url";
+import geistMono500 from "@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2?url";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 import { Footer } from "@/components/site/Footer";
@@ -24,6 +30,19 @@ export const links = () => [
     sizes: "32x32",
   },
   { rel: "icon", href: `${base}favicon.svg`, type: "image/svg+xml" },
+  // The browser finds a font only after it reads the styles, so the page could paint in
+  // the fallback font first. When Geist then arrives, the text changes size and the page
+  // below it moves (Lighthouse layout shift, test 13). A preload starts the Latin files
+  // at once. A font preload needs crossOrigin, even from the same site.
+  ...[geist400, geist500, geist600, geist700, geistMono400, geistMono500].map(
+    (href) => ({
+      rel: "preload",
+      href,
+      as: "font",
+      type: "font/woff2",
+      crossOrigin: "anonymous" as const,
+    }),
+  ),
 ];
 
 // The HTML shell that every page shares.

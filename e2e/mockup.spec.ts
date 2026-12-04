@@ -179,3 +179,51 @@ test("the home page's title and career strip match d-modern-v3.html (test 12)", 
 
   expect(differences).toEqual([]);
 });
+
+// T11: the project cards. The mock-up lays them on a 12-column grid and the page on a
+// 3-column one, so the card widths are compared, not the columns.
+test("the home page's project cards match d-modern-v3.html (test 12)", async ({
+  page,
+}) => {
+  const cardParts: Part[] = [
+    {
+      measure: "card radius",
+      name: "Project card",
+      mockup: ".dock .card",
+      page: "main article",
+    },
+    {
+      measure: "content width",
+      name: "Project card",
+      mockup: ".dock .card",
+      page: "main article",
+    },
+    {
+      measure: "card radius",
+      name: "Drawing",
+      mockup: ".dock .visual",
+      page: "main article [role=img]",
+    },
+    {
+      measure: "content width",
+      name: "Drawing",
+      mockup: ".dock .visual",
+      page: "main article [role=img]",
+    },
+    {
+      measure: "title size",
+      name: "Card title",
+      mockup: ".dock h3",
+      page: "main article h2",
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "",
+    mockupAddress("d-modern-v3.html"),
+    cardParts,
+  );
+
+  expect(differences).toEqual([]);
+});

@@ -1,0 +1,178 @@
+/* From .token, .valid and .jwt in docs/design/mockups/d-modern-v3.html.
+
+   The plain style is the finished drawing: the token folded away and the four checks
+   ticked. "waiting" shows the token, on screen only, so a printed page shows the drawing
+   finished. "playing" moves from one to the other (plan section 3.5). */
+/* The drawing is a container, so the checks can shrink in a narrow card (below). */
+.jwt {
+  width: 100%;
+  container-type: inline-size;
+}
+
+.token {
+  max-height: 1.7em;
+  overflow: hidden;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  word-break: break-all;
+  opacity: 0.5;
+}
+
+.token b {
+  font-weight: 500;
+}
+
+.header {
+  color: var(--green);
+}
+
+.payload {
+  color: var(--ink);
+}
+
+.signature {
+  color: var(--muted);
+}
+
+.checks {
+  max-height: 96px;
+  margin: 8px 0 0;
+  padding: 0;
+  overflow: hidden;
+  /* The longest name, WithSigningKeyFromSecret, is 14.4em wide, after a 15 px tick and an
+     8 px gap. In a narrow card the text shrinks so the whole name shows (spec section 6.5,
+     item 6: a method name is the real one). The 12 px is for Chromium on Linux, which can
+     round each of the 24 letters up by half a pixel. */
+  font-size: min(0.78rem, calc((100cqi - 35px) / 14.6));
+  list-style: none;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  line-height: 23px;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.tick svg {
+  width: 9px;
+  height: 9px;
+}
+
+/* The pale green badge. Green text on it uses --green-on-soft (plan section 3.5). */
+.result {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  background: var(--green-soft);
+  color: var(--green-on-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.result svg {
+  width: 14px;
+  height: 14px;
+}
+
+.hint {
+  display: none;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+@media screen {
+  .jwt[data-play="waiting"] .token {
+    max-height: 8.7em;
+    opacity: 1;
+  }
+
+  .jwt[data-play="waiting"] .checks {
+    max-height: 0;
+    margin-top: 0;
+  }
+
+  .jwt[data-play="waiting"] .tick,
+  .jwt[data-play="waiting"] .result {
+    opacity: 0;
+  }
+
+  .jwt[data-play="waiting"] .hint {
+    display: block;
+  }
+}
+
+/* Only while playing, so the drawing does not move when the page hydrates from finished to
+   waiting. */
+.jwt[data-play="playing"] .token {
+  transition:
+    max-height 320ms ease,
+    opacity 320ms ease;
+}
+
+.jwt[data-play="playing"] .checks {
+  transition:
+    max-height 320ms ease,
+    margin 320ms ease;
+}
+
+/* The checks pass one by one, then the token is valid. */
+.jwt[data-play="playing"] .tick {
+  animation: pop 0.4s both;
+}
+
+.jwt[data-play="playing"] li:nth-child(1) .tick {
+  animation-delay: 0.35s;
+}
+
+.jwt[data-play="playing"] li:nth-child(2) .tick {
+  animation-delay: 0.6s;
+}
+
+.jwt[data-play="playing"] li:nth-child(3) .tick {
+  animation-delay: 0.85s;
+}
+
+.jwt[data-play="playing"] li:nth-child(4) .tick {
+  animation-delay: 1.1s;
+}
+
+.jwt[data-play="playing"] .result {
+  animation: pop 0.45s 1.45s both;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

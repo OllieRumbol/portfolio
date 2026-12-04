@@ -125,12 +125,18 @@ for (const theme of themes) {
         const html = page.locator("html");
         await expect(html).toHaveAttribute("data-theme", theme);
 
-        await page.getByRole("button", { name: /^Switch to/ }).focus();
-        await page.keyboard.press("Enter");
-        await expect(html).toHaveAttribute(
-          "data-theme",
-          theme === "light" ? "dark" : "light",
-        );
+        // The pre-rendered button works only once the page has hydrated. A press before
+        // that does nothing, so the test presses again until the theme changes.
+        const toggle = page.getByRole("button", { name: /^Switch to/ });
+        await expect(async () => {
+          await toggle.focus();
+          await page.keyboard.press("Enter");
+          await expect(html).toHaveAttribute(
+            "data-theme",
+            theme === "light" ? "dark" : "light",
+            { timeout: 500 },
+          );
+        }).toPass();
 
         await page.goto("experience/");
         await page.getByRole("link", { name: "Oliver Bourne" }).focus();

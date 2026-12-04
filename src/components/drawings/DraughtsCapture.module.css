@@ -1,0 +1,130 @@
+/* From .board in docs/design/mockups/d-modern-v3.html, with the home cards' larger squares.
+
+   The plain style is the finished drawing: the light man has landed and the dark man is
+   gone. "waiting" shows the position before the capture, on screen only, so a printed page
+   shows the drawing finished. "playing" makes the capture (plan section 3.5). */
+.drawing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Eight squares by eight. The dark squares are at the top right and bottom left of each
+   two by two tile, so the bottom left square is dark. */
+.board {
+  --cell: 23px;
+
+  position: relative;
+  flex: none;
+  width: calc(var(--cell) * 8);
+  height: calc(var(--cell) * 8);
+  overflow: hidden;
+  border-radius: 8px;
+  background: conic-gradient(
+      var(--sq-dark) 25%,
+      var(--sq-light) 0 50%,
+      var(--sq-dark) 0 75%,
+      var(--sq-light) 0
+    )
+    0 0 / calc(var(--cell) * 2) calc(var(--cell) * 2);
+}
+
+.board i {
+  position: absolute;
+  top: calc(var(--y) * var(--cell) + 3px);
+  left: calc(var(--x) * var(--cell) + 3px);
+  width: calc(var(--cell) - 6px);
+  height: calc(var(--cell) - 6px);
+  border-radius: 50%;
+}
+
+.light {
+  background: var(--piece-light);
+}
+
+.dark {
+  outline: 1px solid var(--piece-dark-edge);
+  outline-offset: -1px;
+  background: var(--piece-dark);
+}
+
+.mover {
+  z-index: 2;
+}
+
+.taken {
+  opacity: 0;
+}
+
+.hint {
+  display: none;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media screen {
+  .drawing[data-play="waiting"] .mover {
+    top: calc(var(--from-y) * var(--cell) + 3px);
+    left: calc(var(--from-x) * var(--cell) + 3px);
+  }
+
+  .drawing[data-play="waiting"] .taken {
+    opacity: 1;
+  }
+
+  .drawing[data-play="waiting"] .hint {
+    display: block;
+  }
+}
+
+/* The light man rises as it crosses, and lands. Then the dark man is lifted off. */
+.drawing[data-play="playing"] .mover {
+  animation: jump 560ms ease-in-out both;
+}
+
+.drawing[data-play="playing"] .taken {
+  animation: lifted 1000ms ease-out both;
+}
+
+@keyframes jump {
+  0% {
+    top: calc(var(--from-y) * var(--cell) + 3px);
+    left: calc(var(--from-x) * var(--cell) + 3px);
+    transform: scale(1);
+    box-shadow: none;
+  }
+
+  50% {
+    transform: scale(1.45);
+    box-shadow: var(--piece-lift-shadow);
+  }
+
+  100% {
+    top: calc(var(--y) * var(--cell) + 3px);
+    left: calc(var(--x) * var(--cell) + 3px);
+    transform: scale(1);
+    box-shadow: none;
+  }
+}
+
+@keyframes lifted {
+  0%,
+  55% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  75% {
+    opacity: 1;
+    transform: scale(1.4) translateY(-3px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.4) translateY(-12px);
+  }
+}

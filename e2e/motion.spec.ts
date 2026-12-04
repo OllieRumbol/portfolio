@@ -2,8 +2,8 @@
 // (spec section 6.5, item 9). Drawings also show their finished state without JavaScript
 // and without IntersectionObserver (spec sections 6.5 item 10 and 6.7, plan section 4).
 //
-// A drawing marks its state in data-play (src/hooks/usePlayOnView.ts). The pages have no
-// drawings yet, so these checks start to bite when the first drawing arrives.
+// A drawing marks its state in data-play (src/hooks/usePlayOnView.ts and, for the home
+// page's project cards, src/hooks/usePlayOnHover.ts).
 import { expect, test, type Page } from "@playwright/test";
 import { everyAddress, themes } from "./everyPage.ts";
 
