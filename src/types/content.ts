@@ -137,6 +137,35 @@ export type SetupPart = {
   extract?: { text: string; source: string; approved: boolean };
 };
 
+// A step of the way of working, in the home page's Claude teaser.
+export type WorkStep = { name: string; note: string };
+
+export type PullRequestCommit = { message: string; note: string };
+
+// A real, public, merged pull request, shown in the Claude teaser as evidence of the way
+// of working.
+export type PullRequestCard = {
+  repository: string;
+  number: number;
+  title: string;
+  branch: string;
+  commits: PullRequestCommit[];
+  footnote: string;
+  label: string;
+};
+
+// The home page's Claude teaser, from the .split section of d-modern-v3.html.
+export type ClaudeTeaserContent = {
+  kicker: string;
+  heading: string;
+  about: string;
+  steps: WorkStep[];
+  // The line in the note box until the reader chooses a step.
+  prompt: string;
+  more: Link;
+  pullRequest: PullRequestCard;
+};
+
 export type Testimonial = {
   name: string;
   role: string;

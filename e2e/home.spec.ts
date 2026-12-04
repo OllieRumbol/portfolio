@@ -1,7 +1,8 @@
-// The home page title and career strip (T10; spec sections 6.1.1, 6.2 and 6.5, item 5).
+// The home page (T10 to T12; spec sections 6.1.1, 6.2 and 6.5, item 5).
 import { expect, test, type Page } from "@playwright/test";
 import { careerBlocks } from "../src/content/experience.ts";
 import { contactLabel } from "../src/content/site.ts";
+import { testimonials } from "../src/content/testimonials.ts";
 import { blockMonths, monthOf } from "../src/lib/months.ts";
 
 // The centre of the "o" as the font draws it, and the centre of the target's dot, in page
@@ -174,7 +175,7 @@ test.describe("the career strip", () => {
     page,
   }) => {
     await page.goto("");
-    const blocks = page.locator("section ol li a");
+    const blocks = page.locator("section ol:has(> li > a) > li > a");
 
     await expect(blocks).toHaveCount(careerBlocks.length);
     for (const [index, block] of careerBlocks.entries()) {
@@ -207,7 +208,9 @@ test.describe("the career strip", () => {
     await page.clock.setFixedTime(new Date(2030, 0, 15));
     await page.setViewportSize({ width: 901, height: 900 });
     await page.goto("");
-    await expect(page.locator("section ol li").last()).toBeVisible();
+    await expect(
+      page.locator("section ol:has(> li > a) > li").last(),
+    ).toBeVisible();
 
     const overflows = await page
       .locator('section ol a[href$="#education"]')
@@ -231,7 +234,7 @@ test.describe("the career strip", () => {
   test("draws each block as wide as the time it lasted", async ({ page }) => {
     await page.goto("");
     const widths = await page
-      .locator("section ol li")
+      .locator("section ol:has(> li > a) > li")
       .evaluateAll((items) =>
         items.map((item) => item.getBoundingClientRect().width),
       );
@@ -491,6 +494,99 @@ test.describe("the project cards on a phone at 375 px", () => {
       );
 
     expect(new Set(lefts).size).toBe(1);
+    const scrollsSideways = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth >
+        document.documentElement.clientWidth,
+    );
+    expect(scrollsSideways).toBe(false);
+  });
+});
+
+test.describe("the Claude teaser", () => {
+  test.use({
+    viewport: { width: 1280, height: 900 },
+    reducedMotion: "no-preference",
+  });
+
+  test("the line draws and the commits tick when they come on screen", async ({
+    page,
+  }) => {
+    await page.goto("");
+    const teaser = page.locator("main section:has(aside)");
+    const steps = teaser.locator("ol:has(button)");
+    const commits = teaser.locator("aside ol");
+    await expect(steps).toHaveAttribute("data-play", "waiting");
+    await expect(commits).toHaveAttribute("data-play", "waiting");
+
+    await teaser.scrollIntoViewIfNeeded();
+
+    await expect(steps).toHaveAttribute("data-play", "playing");
+    await expect(commits).toHaveAttribute("data-play", "playing");
+  });
+});
+
+test.describe("the testimonials", () => {
+  const kieran = testimonials.find(({ name }) => name === "Kieran Wrenn")!;
+
+  // Spec section 4.1, defect 10.
+  test("are in the page as it loads, and nothing loads for them later", async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    page.on("request", (request) => requests.push(request.url()));
+
+    await page.goto("");
+    await page.waitForLoadState("networkidle");
+
+    expect(requests.filter((url) => /testimonial/i.test(url))).toEqual([]);
+    for (const testimonial of testimonials) {
+      await expect(
+        page.getByRole("button", { name: testimonial.name }),
+      ).toBeVisible();
+    }
+  });
+
+  // Spec section 6.7: the text stays when JavaScript fails.
+  test("without JavaScript, every colleague shows, and each full text opens", async ({
+    browser,
+    baseURL,
+  }) => {
+    const noScript = await browser.newContext({
+      baseURL,
+      javaScriptEnabled: false,
+    });
+    const page = await noScript.newPage();
+    await page.goto("");
+
+    const voices = page.getByRole("region", { name: "Testimonials" });
+    for (const testimonial of testimonials) {
+      await expect(
+        voices.locator("blockquote").getByText(testimonial.pullQuote),
+      ).toBeVisible();
+    }
+
+    await voices.getByText("Read Kieran’s full testimonial").click();
+    await expect(voices.getByText(kieran.paragraphs[0])).toBeVisible();
+
+    await noScript.close();
+  });
+
+  // Spec section 6.7: very long testimonial text on a phone.
+  test("the longest testimonial fits a phone, with no sideways scroll", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("");
+    const voices = page.getByRole("region", { name: "Testimonials" });
+
+    await voices.getByRole("button", { name: "Kieran Wrenn" }).click();
+    await voices.getByText("Read Kieran’s full testimonial").click();
+
+    const lastParagraph = voices.getByText(kieran.paragraphs.at(-1)!, {
+      exact: true,
+    });
+    await expect(lastParagraph).toBeVisible();
     const scrollsSideways = await page.evaluate(
       () =>
         document.documentElement.scrollWidth >

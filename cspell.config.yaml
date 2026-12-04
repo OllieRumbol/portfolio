@@ -31,3 +31,6 @@ words:
   - pagesuite
   # A project name, from github.com/OllieRumbol/PicktimeAutomation.
   - Picktime
+  # Colleagues' surnames, from the testimonials (src/content/testimonials.ts).
+  - Loveridge
+  - Wrenn

@@ -1,14 +1,18 @@
 import { Link as RouterLink } from "react-router";
 import { ContactCta } from "@/components/site/ContactCta";
 import { Chip } from "@/components/ui/Chip";
+import { claudeTeaser } from "@/content/claude";
 import { careerBlocks, pageSuiteRoles } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projectCards, projectsInvite } from "@/content/projects";
-import { pages } from "@/content/site";
+import { closingContact, pages } from "@/content/site";
+import { testimonials } from "@/content/testimonials";
 import { pageMeta } from "@/lib/pageMeta";
 import { Bullseye } from "@/pages/home/Bullseye";
 import { CareerStrip } from "@/pages/home/CareerStrip";
+import { ClaudeTeaser } from "@/pages/home/ClaudeTeaser";
 import { ProjectCards } from "@/pages/home/ProjectCards";
+import { Testimonials } from "@/pages/home/Testimonials";
 import styles from "@/pages/home/HomePage.module.css";
 
 export const meta = () => pageMeta(pages.home);
@@ -45,9 +49,22 @@ export default function HomePage() {
         <ContactCta className={styles.actions} />
       </header>
 
+      {/* The order the owner agreed on 2026-11-12 (spec section 6.5, item 5). */}
       <ProjectCards invite={projectsInvite} cards={projectCards} />
 
+      <ClaudeTeaser teaser={claudeTeaser} />
+
       <CareerStrip blocks={careerBlocks} pageSuiteRoles={pageSuiteRoles} />
+
+      <Testimonials testimonials={testimonials} />
+
+      <section className={styles.closing} aria-labelledby="closing-contact">
+        <h2 id="closing-contact" className={styles.closingHeading}>
+          {closingContact.heading}
+        </h2>
+        <p className={styles.closingText}>{closingContact.text}</p>
+        <ContactCta />
+      </section>
     </main>
   );
 }

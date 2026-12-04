@@ -175,6 +175,18 @@ export type SetupPart = {
   extract?: { text: string; source: string; approved: boolean };   // spec section 6.1.6, item 6
 };
 
+export type WorkStep = { name: string; note: string };   // a step of the way of working, in the home page's Claude teaser
+export type PullRequestCommit = { message: string; note: string };
+export type PullRequestCard = {                           // a real, merged pull request, as evidence of the way of working
+  repository: string; number: number; title: string; branch: string;
+  commits: PullRequestCommit[]; footnote: string; label: string;
+};
+export type ClaudeTeaserContent = {
+  kicker: string; heading: string; about: string; steps: WorkStep[];
+  prompt: string;                                         // the line in the note box until the reader chooses a step
+  more: Link; pullRequest: PullRequestCard;
+};
+
 export type Testimonial = { name: string; role: string; company: string; paragraphs: string[]; pullQuote: string };
 ```
 

@@ -1,0 +1,127 @@
+/* From .voices and .people in docs/design/mockups/d-modern-v3.html, with the full
+   testimonial behind a link: option C in testimonials-options.html. */
+.voices {
+  padding-top: clamp(64px, 9vw, 128px);
+  text-align: center;
+}
+
+/* Before the script runs, every voice shows, with space between them. Afterwards only
+   one shows, and a hidden voice takes no space. */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+
+.figure {
+  margin: 0;
+}
+
+.quote {
+  display: grid;
+  place-items: center;
+  max-width: 24ch;
+  min-height: 4.7em;
+  margin: 0 auto;
+  font-size: clamp(1.6rem, 3.8vw, 3rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.said {
+  margin: 20px 0 0;
+  color: var(--muted);
+}
+
+.said strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.details {
+  margin-top: 20px;
+}
+
+.details summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.details summary::-webkit-details-marker {
+  display: none;
+}
+
+/* A chevron that turns when the testimonial opens. */
+.details summary::after {
+  width: 7px;
+  height: 7px;
+  transform: translateY(-2px) rotate(45deg);
+  border-right: 2px solid var(--green);
+  border-bottom: 2px solid var(--green);
+  content: "";
+  transition: transform 0.2s;
+}
+
+.details[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.full {
+  max-width: 62ch;
+  margin: 18px auto 0;
+  color: var(--muted);
+  text-align: left;
+}
+
+.full p {
+  margin: 0 0 14px;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.people button {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.people button:hover {
+  color: var(--ink);
+}
+
+.people button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Paper cannot press a button, so every voice prints, without the buttons. */
+@media print {
+  .voice[hidden] {
+    display: block !important;
+  }
+
+  .people {
+    display: none;
+  }
+}
