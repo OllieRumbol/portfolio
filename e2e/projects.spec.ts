@@ -64,10 +64,19 @@ test("the Draughts board fits its box on a 360 px phone", async ({ page }) => {
   await page.goto(address);
   const visual = page.locator("#draughts figure [role=img]");
 
-  const sizes = await visual.evaluate((box) => ({
-    box: box.getBoundingClientRect().width,
-    board: box.firstElementChild!.getBoundingClientRect().width,
-  }));
+  // The space inside the box's padding, where the board must fit.
+  const sizes = await visual.evaluate((box) => {
+    const style = getComputedStyle(box);
+    return {
+      box:
+        box.getBoundingClientRect().width -
+        parseFloat(style.paddingLeft) -
+        parseFloat(style.paddingRight) -
+        parseFloat(style.borderLeftWidth) -
+        parseFloat(style.borderRightWidth),
+      board: box.firstElementChild!.getBoundingClientRect().width,
+    };
+  });
 
   expect(sizes.board).toBeLessThanOrEqual(sizes.box);
 });
