@@ -21,7 +21,10 @@
   margin: 0;
   padding: 20px;
   border: 1px solid var(--line);
-  border-radius: var(--radius-large);
+  /* The drawing's 16 px corner, plus the 20 px padding and the 1 px border, so the white
+     band round the drawing is as wide at the corner as along the sides. The mock-up had
+     24 px, which made the band thicker at the corner (owner, 2026-12-07). */
+  border-radius: 37px;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
