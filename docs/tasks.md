@@ -281,7 +281,7 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
-    - Owner, 2026-12-07: plan 3.3 gains `Quote`, `Grade`, `Degree`, `School` and `Job.quote`; PACE was AngularJS, so "Angular" does not light AXA PPP; "Mostly Java in the first two years" waits for the owner's word (wording table).
+    - Owner, 2026-12-07: plan 3.3 gains `Quote`, `Grade`, `Degree`, `School` and `Job.quote`; PACE was AngularJS, so "Angular" does not light AXA PPP; "Mostly Java in the first two years" is confirmed by the owner (wording table).
     - For T15: the Projects page has placeholder sections `#jwt`, `#draughts`, `#picktime`, `#portfolio` and `#earlier` (owner, 2026-12-07). Keep these ids: `e2e/experience.spec.ts` checks every skill-map link.
     - Rule-driven differences from `experience.html`: the steps' h3 is "The roles" (test 2), a step's name is its label (WCAG 2.5.3), "Tech lead" does not wrap (plan 3.6), and unlit places are plain text.
     - `useScrollToAddressedSection` scrolls to `#section` again after hydration, because the collapsing years and roles move it. Use it on any page that collapses content.
