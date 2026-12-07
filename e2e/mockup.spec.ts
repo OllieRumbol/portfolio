@@ -287,3 +287,82 @@ test("the home page's Claude teaser, testimonials and closing contact match d-mo
 
   expect(differences).toEqual([]);
 });
+
+// T13: the Experience page title, the career timeline and the Logistics UK section.
+test("the Experience page's timeline and Logistics UK section match experience.html (test 12)", async ({
+  page,
+}) => {
+  const timeline = 'section[aria-label="Career, drawn to scale"]';
+  const year = "#logistics [role=tabpanel]:not([hidden])";
+  const experienceParts: Part[] = [
+    {
+      measure: "title size",
+      name: "Experience",
+      mockup: ".ex-head h1",
+      page: "h1",
+    },
+    {
+      measure: "content width",
+      name: "Career timeline",
+      mockup: ".ex-time",
+      page: timeline,
+    },
+    {
+      measure: "card radius",
+      name: "Career timeline",
+      mockup: ".ex-time",
+      page: timeline,
+    },
+    {
+      measure: "card radius",
+      name: "Career block",
+      mockup: ".ex-bar a",
+      page: `${timeline} ol a`,
+    },
+    {
+      measure: "grid columns",
+      name: "Logistics UK",
+      mockup: "#logistics",
+      page: "#logistics",
+    },
+    {
+      measure: "card radius",
+      name: "Facts",
+      mockup: "#logistics .ex-facts",
+      page: "#logistics aside",
+    },
+    {
+      measure: "title size",
+      name: "Logistics UK",
+      mockup: "#logistics h2",
+      page: "#logistics h2",
+    },
+    {
+      measure: "card radius",
+      name: "Year",
+      mockup: ".ex-year",
+      page: year,
+    },
+    {
+      measure: "content width",
+      name: "2026 chart",
+      mockup: ".ex-gantt",
+      page: `${year} [role=img]`,
+    },
+    {
+      measure: "grid columns",
+      name: "Project cards",
+      mockup: ".ex-year .ex-cards",
+      page: `${year} ul`,
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "experience/",
+    mockupAddress("experience.html"),
+    experienceParts,
+  );
+
+  expect(differences).toEqual([]);
+});

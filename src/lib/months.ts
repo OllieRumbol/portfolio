@@ -20,6 +20,13 @@ function parts(month: Month) {
   return { year: year ?? 0, number: number ?? 1 };
 }
 
+// A month as one count from year 0, so two months can be subtracted: March 2023 is
+// 2023 * 12 + 2.
+export function monthIndex(month: Month) {
+  const { year, number } = parts(month);
+  return year * 12 + number - 1;
+}
+
 // The month of a date, such as "2026-12".
 export function monthOf(date: Date): Month {
   const number = String(date.getMonth() + 1).padStart(2, "0");

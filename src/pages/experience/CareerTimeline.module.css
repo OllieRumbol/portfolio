@@ -1,0 +1,189 @@
+/* From .ex-time, .ex-bar and .ex-ticks in docs/design/mockups/experience.html. Each block
+   is as wide as the time it lasted. */
+.time {
+  padding: clamp(16px, 2.6vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.bar {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.bar li {
+  display: flex;
+  flex: var(--months) 1 0;
+  min-width: 0;
+}
+
+.block {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 132px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--raised);
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    transform 150ms ease;
+}
+
+.block:hover,
+.block:focus-visible {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.block strong {
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.block span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.block small {
+  margin-top: auto;
+  padding-top: 10px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.study {
+  border-style: dashed;
+  background: transparent;
+}
+
+.now {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.now strong,
+.now span,
+.now small {
+  color: var(--on-green);
+}
+
+/* The marks: a row of cells as wide as the blocks, with each label centred on its month. */
+.marks {
+  display: flex;
+  gap: 6px;
+  height: 22px;
+  margin-top: 10px;
+  border-top: 2px solid var(--line);
+}
+
+.cell {
+  position: relative;
+  flex: var(--months) 1 0;
+  min-width: 0;
+}
+
+.mark,
+.today {
+  position: absolute;
+  top: 6px;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+.mark::before,
+.today::before {
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 2px;
+  height: 6px;
+  background: var(--line);
+  content: "";
+}
+
+.today {
+  color: var(--green);
+  font-weight: 600;
+}
+
+.today::before {
+  top: -10px;
+  height: 8px;
+  background: var(--green);
+}
+
+/* The blocks stay exactly to scale, so the final-year block is narrow: 80 px at 1280 px.
+   It uses the mock-up's smaller text at every width, not only below 1100 px, and side by
+   side its padding tightens, so "University" fits whole from about 1100 px. Below that,
+   and as the "now" block grows each month, a long word may break inside it. Below
+   1100 px every block's padding tightens, as in the mock-up. */
+.study strong {
+  font-size: 0.86rem;
+}
+
+.study span,
+.study small {
+  font-size: 0.74rem;
+}
+
+@media (max-width: 1100px) {
+  .block {
+    padding: 12px 10px;
+  }
+}
+
+@media (min-width: 901px) {
+  .study {
+    padding-inline: 10px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+/* On a phone the blocks stack, newest first, and the marks are left out. */
+@media (max-width: 900px) {
+  .bar {
+    flex-direction: column-reverse;
+  }
+
+  .bar li {
+    flex: none;
+  }
+
+  .block {
+    min-height: 0;
+  }
+
+  .block small {
+    margin-top: 6px;
+    padding-top: 0;
+  }
+
+  .marks {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    transition: none;
+  }
+
+  .block:hover {
+    transform: none;
+  }
+}

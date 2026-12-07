@@ -29,7 +29,9 @@ async function seriousIssues(page: Page, include?: string) {
 }
 
 // Marks every element the keyboard should reach: each visible link, button and form
-// field that is not disabled or inside an inert part of the page. Returns how many.
+// field that is not disabled or inside an inert part of the page. Returns how many. A tab
+// that is not chosen is left out: in the WAI-ARIA tabs pattern, Tab reaches the chosen
+// tab and the arrow keys reach the others (e2e/experience.spec.ts tests those).
 async function markKeyboardTargets(page: Page) {
   return page.evaluate(() => {
     const selector =
@@ -39,6 +41,7 @@ async function markKeyboardTargets(page: Page) {
     ].filter(
       (element) =>
         !element.matches(":disabled") &&
+        !element.matches("[role='tab'][tabindex='-1']") &&
         element.closest("[inert]") === null &&
         element.checkVisibility({ visibilityProperty: true }),
     );

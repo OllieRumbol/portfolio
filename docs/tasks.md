@@ -264,6 +264,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Types `Job`, `Fact` and `Highlight` added to plan 3.3; no `YearProject.link`, so the brochureware card names vision.logistics.org.uk in plain text (owner, option B, 2026-12-07).
+    - The years use the WAI-ARIA tabs pattern, which plan 3.5, the print rule in `base.css` and test 8 expect; the mock-up has a group of buttons. Each year keeps a label for no-JS and print. The tabs do not print (`data-print="hide"`).
+    - The timeline is exactly to scale; the mock-up adds each block's padding to its width. The final-year block uses the small text at every width. Year marks keep a gap of 0.06 of the timeline from each other and from "Now" (`lib/timeline.ts`).
+    - The 2026 chart shows "Now" only while the reader's month is in 2026, in the middle of the month. The mock-up keeps it at the year's end.
+    - For T14: `JobSection` in `ExperiencePage.tsx` takes a `Job` and children, for PageSuite and AXA PPP. The pagesuite, axa and education sections are placeholders.
 
 - [ ] **T14 — Build the PageSuite steps, AXA PPP, skills and education**
   - Refs: spec 4.1 defects 2 and 5, spec 6.1.1 (Skills, Education), spec 6.1.3a, spec 6.1.4, spec 6.1.9 item 2; plan 3.3 (`Role`, `Skill`, `Place`), plan 3.4 (`experience.ts`, `skills.ts`, `education.ts`)

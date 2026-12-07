@@ -48,6 +48,25 @@ export type Role = {
   text: string;
 };
 
+// A row of an employer's facts card, such as "Where" and "Mostly remote.".
+export type Fact = { term: string; detail: string };
+
+// A list item that starts in bold, such as "Introduced Dapper" and the rest of its line.
+export type Highlight = { lead: string; text: string };
+
+// An employer's section of the Experience page. The anchor is the same as its CareerBlock.
+export type Job = {
+  anchor: string;
+  kicker: string;
+  name: string;
+  facts: Fact[];
+  technology: string[];
+  lead: string;
+  story: string[];
+  // "Beyond the code", or the teams at AXA PPP.
+  list?: { heading: string; items: Highlight[] };
+};
+
 export type YearProject = {
   name: string;
   text: string;
