@@ -12,6 +12,7 @@ import {
 } from "@/content/experience";
 import { pages } from "@/content/site";
 import { placeLinks, skills, skillsIntro, skillsKey } from "@/content/skills";
+import { useScrollToAddressedSection } from "@/hooks/useScrollToAddressedSection";
 import { pageMeta } from "@/lib/pageMeta";
 import { CareerTimeline } from "@/pages/experience/CareerTimeline";
 import { GradeChart } from "@/pages/experience/GradeChart";
@@ -70,10 +71,12 @@ function JobSection({ job, children }: JobSectionProps) {
           </>
         )}
         {job.quote && (
-          <blockquote className={styles.quote}>
-            <p>{`“${job.quote.text}”`}</p>
-            <cite>{`${job.quote.name}, ${job.quote.role} at ${job.quote.company}`}</cite>
-          </blockquote>
+          <figure className={styles.quote}>
+            <blockquote>
+              <p>{`“${job.quote.text}”`}</p>
+            </blockquote>
+            <figcaption>{`${job.quote.name}, ${job.quote.role} at ${job.quote.company}`}</figcaption>
+          </figure>
         )}
       </div>
     </section>
@@ -119,6 +122,8 @@ function Education({ degree, school }: EducationProps) {
 }
 
 export default function ExperiencePage() {
+  useScrollToAddressedSection();
+
   return (
     <main className="wrap">
       <header className={styles.head}>

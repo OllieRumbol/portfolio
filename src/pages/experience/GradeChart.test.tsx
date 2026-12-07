@@ -26,7 +26,7 @@ describe("GradeChart", () => {
     );
   });
 
-  it("claims every year is a first only when it is", () => {
+  it("says every year is above the mark for a first only when it is", () => {
     const grades = [
       { year: "First year", mark: 72, modules: [] },
       { year: "Second year", mark: 65, modules: [] },

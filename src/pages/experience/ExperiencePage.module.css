@@ -138,6 +138,10 @@
   background: var(--raised);
 }
 
+.quote blockquote {
+  margin: 0;
+}
+
 .story .quote p {
   margin: 0 0 6px;
   color: var(--ink);
@@ -145,10 +149,9 @@
   line-height: 1.45;
 }
 
-.quote cite {
+.quote figcaption {
   color: var(--muted);
   font-size: 0.85rem;
-  font-style: normal;
 }
 
 /* A section that spans the page: Skills and Education. */

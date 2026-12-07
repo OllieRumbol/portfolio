@@ -52,53 +52,57 @@ export function SkillMap({ skills, places, keyText }: SkillMapProps) {
 
   return (
     <>
-      <div className={styles.where}>
-        <p className={styles.line} aria-live="polite">
-          {chosen ? (
-            <>
-              <b>{chosen.name}</b>
-              {`: used at ${lit.length} ${lit.length === 1 ? "place" : "places"}.`}
-            </>
-          ) : (
-            "Choose a skill below."
-          )}
-        </p>
-        <div className={styles.places}>
-          {allPlaces.map((place) =>
-            lit.includes(place) ? (
-              <PlaceLink key={place} place={place} href={places[place]} />
+      {/* The places stay in view only while the skills scroll past, so they stop above
+          the key. */}
+      <div>
+        <div className={styles.where}>
+          <p className={styles.line} aria-live="polite">
+            {chosen ? (
+              <>
+                <b>{chosen.name}</b>
+                {`: used at ${lit.length} ${lit.length === 1 ? "place" : "places"}.`}
+              </>
             ) : (
-              <span key={place} className={styles.unlit}>
-                {place}
-              </span>
-            ),
-          )}
-        </div>
-      </div>
-      <div className={styles.groups}>
-        {groupsOf(skills).map((group) => (
-          <div key={group} className={styles.group}>
-            <h3>{group}</h3>
-            <div className={styles.skills}>
-              {skills
-                .filter((skill) => skill.group === group)
-                .map((skill) =>
-                  skill.usedAt.length > 0 ? (
-                    <button
-                      key={skill.name}
-                      type="button"
-                      aria-pressed={skill.name === chosenName}
-                      onClick={() => setChosenName(skill.name)}
-                    >
-                      {skill.name}
-                    </button>
-                  ) : (
-                    <span key={skill.name}>{skill.name}</span>
-                  ),
-                )}
-            </div>
+              "Choose a skill below."
+            )}
+          </p>
+          <div className={styles.places}>
+            {allPlaces.map((place) =>
+              lit.includes(place) ? (
+                <PlaceLink key={place} place={place} href={places[place]} />
+              ) : (
+                <span key={place} className={styles.unlit}>
+                  {place}
+                </span>
+              ),
+            )}
           </div>
-        ))}
+        </div>
+        <div className={styles.groups}>
+          {groupsOf(skills).map((group) => (
+            <div key={group} className={styles.group}>
+              <h3>{group}</h3>
+              <div className={styles.skills}>
+                {skills
+                  .filter((skill) => skill.group === group)
+                  .map((skill) =>
+                    skill.usedAt.length > 0 ? (
+                      <button
+                        key={skill.name}
+                        type="button"
+                        aria-pressed={skill.name === chosenName}
+                        onClick={() => setChosenName(skill.name)}
+                      >
+                        {skill.name}
+                      </button>
+                    ) : (
+                      <span key={skill.name}>{skill.name}</span>
+                    ),
+                  )}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
       <p className={styles.key}>
         <span>Dashed</span> {keyText}

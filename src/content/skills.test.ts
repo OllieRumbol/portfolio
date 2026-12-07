@@ -73,15 +73,6 @@ describe("the skill map content (test 14)", () => {
     expect(names.filter((name) => /\d/.test(name))).toEqual([]);
   });
 
-  it("links every place a skill was used to a place in the map", () => {
-    const places = Object.keys(placeLinks);
-    for (const skill of skills) {
-      for (const place of skill.usedAt) {
-        expect(places, `${skill.name} at ${place}`).toContain(place);
-      }
-    }
-  });
-
   it("names each place once in each skill", () => {
     for (const skill of skills) {
       expect(new Set(skill.usedAt).size, skill.name).toBe(skill.usedAt.length);

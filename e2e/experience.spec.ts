@@ -189,15 +189,17 @@ test.describe("the PageSuite steps", () => {
       labels: [...group.querySelectorAll("b")].map((label) => ({
         text: label.textContent,
         height: label.getBoundingClientRect().height,
+        lineHeight: parseFloat(getComputedStyle(label).lineHeight),
         // The text's own width against the step's: more means it spills out sideways.
         spill: label.scrollWidth - label.clientWidth,
       })),
     }));
 
     expect(sizes.last).toBeLessThanOrEqual(sizes.group + 0.5);
-    const lineHeight = Math.min(...sizes.labels.map((label) => label.height));
     for (const label of sizes.labels) {
-      expect(label.height, label.text ?? "").toBe(lineHeight);
+      expect(label.height, label.text ?? "").toBeLessThanOrEqual(
+        label.lineHeight + 0.5,
+      );
       expect(label.spill, label.text ?? "").toBeLessThanOrEqual(0);
     }
   });
@@ -218,7 +220,31 @@ test.describe("the skill map", () => {
     await skills.getByRole("link", { name: "Dynamic Vue Modal" }).click();
 
     await expect(page).toHaveURL(/\/portfolio\/projects\/#earlier$/);
-    await expect(page.locator("#earlier")).toBeAttached();
+    await expect(page.locator("#earlier")).toBeInViewport();
+  });
+
+  // The places stay in view while the skills scroll past, then stop above the key, so
+  // they never cover it.
+  test("the places stop above the key line when the reader scrolls past the skills", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto(address);
+    const places = page.locator("#skills div:has(> [aria-live])");
+    const key = page.locator("#skills p", { hasText: "Dashed" });
+    await expect(places).toBeVisible();
+
+    await key.evaluate((line) => {
+      line.scrollIntoView({ block: "center", behavior: "instant" });
+    });
+
+    const placesBottom = await places.evaluate(
+      (box) => box.getBoundingClientRect().bottom,
+    );
+    const keyTop = await key.evaluate(
+      (line) => line.getBoundingClientRect().top,
+    );
+    expect(placesBottom).toBeLessThanOrEqual(keyTop);
   });
 
   // Test 3 opens the links the first skill lights. These are the rest.
@@ -231,6 +257,25 @@ test.describe("the skill map", () => {
       await expect(page.locator(`#${id}`), href).toBeAttached();
     }
   });
+});
+
+// The home page's career strip links to each section. The pre-rendered page shows every
+// year and role, so the browser scrolls there before they collapse to one.
+test("a link to a section lands on that section once the page has loaded", async ({
+  page,
+}) => {
+  await page.goto("");
+  await page.goto(`${address}#axa`);
+  await expect(page.locator("#pagesuite").getByRole("group")).toBeVisible();
+
+  await expect(
+    page.getByRole("heading", { level: 2, name: "AXA PPP" }),
+  ).toBeInViewport();
+  const top = await page
+    .locator("#axa")
+    .evaluate((section) => section.getBoundingClientRect().top);
+  expect(top).toBeGreaterThanOrEqual(0);
+  expect(top).toBeLessThan(200);
 });
 
 // Paper cannot press a step or open a list, so every role and every year's modules print.
