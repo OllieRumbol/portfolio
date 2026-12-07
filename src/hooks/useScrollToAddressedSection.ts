@@ -16,7 +16,18 @@ export function useScrollToAddressedSection() {
     if (!prerendered || !hydrated) return;
     const id = decodeURIComponent(window.location.hash.slice(1));
     if (!id) return;
+    const section = document.getElementById(id);
+    if (!section) return;
+
     // Instant, because this corrects where the browser put the reader; it is not a move.
-    document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    section.scrollIntoView({ behavior: "instant" });
+
+    // html has scroll-behavior: smooth, so the browser's own scroll to the section is
+    // smooth. On a busy device it is still running here, and its next step moves the page
+    // again. Scrolling once more on the next frame puts the section in its place.
+    const frame = requestAnimationFrame(() => {
+      section.scrollIntoView({ behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [prerendered, hydrated]);
 }

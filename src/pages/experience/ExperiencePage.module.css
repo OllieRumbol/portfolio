@@ -17,7 +17,6 @@
   display: grid;
   gap: 28px;
   padding-top: clamp(64px, 9vw, 112px);
-  scroll-margin-top: 72px;
 }
 
 .facts {
@@ -157,7 +156,6 @@
 /* A section that spans the page: Skills and Education. */
 .band {
   padding-top: clamp(64px, 9vw, 120px);
-  scroll-margin-top: 72px;
 }
 
 .band > h2 {
