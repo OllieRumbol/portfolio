@@ -1,0 +1,414 @@
+/* From .hb-flow, .hb-node, .hb-inner, .hb-think, .hb-wire, .hb-lane and .hb-steps in
+   docs/design/mockups/projects-v3.html.
+
+   The plain style is the finished diagram: the steps ticked and the time bar full.
+   "waiting" shows the start, on screen only, so a printed page shows the diagram finished.
+   "playing" runs the request across and the answer back once (plan section 3.5). */
+.flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1.3fr);
+  align-items: center;
+  margin-top: 4px;
+}
+
+.node {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+.node h4,
+.node h5 {
+  margin: 0 0 4px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.node p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags > span {
+  padding: 3px 8px;
+  font-size: 0.75rem;
+}
+
+.where {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+/* What runs inside a part sits inside it, because it runs inside it. */
+.inner {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+}
+
+.inner h5 {
+  font-size: 0.92rem;
+}
+
+.steps {
+  display: grid;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  color: var(--ink);
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1.3;
+}
+
+.tick {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.tick svg {
+  width: 10px;
+  height: 10px;
+}
+
+.timeLimit {
+  margin-top: 10px;
+}
+
+.bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.bar i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transform-origin: left;
+}
+
+.barLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+/* Two lanes between the parts: the request goes over the top, and the answer comes back
+   underneath. */
+.wire {
+  position: relative;
+  height: 96px;
+}
+
+.lane {
+  position: absolute;
+  right: 10px;
+  left: 10px;
+  height: 2px;
+  background: var(--line);
+}
+
+.request {
+  top: 30px;
+}
+
+.response {
+  bottom: 30px;
+}
+
+/* The arrow heads. */
+.lane::after {
+  position: absolute;
+  top: -4px;
+  border: 5px solid transparent;
+  content: "";
+}
+
+.request::after {
+  right: -6px;
+  border-left-color: var(--line);
+}
+
+.response::after {
+  left: -6px;
+  border-right-color: var(--line);
+}
+
+.lane span {
+  position: absolute;
+  right: 0;
+  left: 0;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.request span {
+  bottom: 8px;
+}
+
+.response span {
+  top: 8px;
+}
+
+.packet {
+  position: absolute;
+  top: -4px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  opacity: 0;
+}
+
+.request .packet {
+  left: 0;
+}
+
+.response .packet {
+  right: 0;
+}
+
+@media screen {
+  .flow[data-play="waiting"] .tick {
+    opacity: 0;
+  }
+
+  .flow[data-play="waiting"] .bar i {
+    transform: scaleX(0);
+  }
+}
+
+/* The request crosses, the steps tick and the bar fills while the part works, then the
+   answer comes back. */
+.flow[data-play="playing"] .request .packet {
+  animation: go-right 700ms 300ms ease-in-out both;
+}
+
+.flow[data-play="playing"] .bar i {
+  animation: fill 1400ms 1000ms linear both;
+}
+
+.flow[data-play="playing"] .response .packet {
+  animation: go-left 700ms 2450ms ease-in-out both;
+}
+
+.flow[data-play="playing"] .tick {
+  animation: pop 0.4s both;
+}
+
+.flow[data-play="playing"] li:nth-child(1) .tick {
+  animation-delay: 1s;
+}
+
+.flow[data-play="playing"] li:nth-child(2) .tick {
+  animation-delay: 1.35s;
+}
+
+.flow[data-play="playing"] li:nth-child(3) .tick {
+  animation-delay: 1.7s;
+}
+
+.flow[data-play="playing"] li:nth-child(4) .tick {
+  animation-delay: 2.05s;
+}
+
+/* On a phone the parts stack, and the lanes run downwards. */
+@media (max-width: 700px) {
+  .flow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lane {
+    top: 8px;
+    right: auto;
+    bottom: 8px;
+    left: auto;
+    width: 2px;
+    height: auto;
+  }
+
+  .request {
+    left: 36%;
+  }
+
+  .response {
+    left: 64%;
+  }
+
+  .request::after {
+    top: auto;
+    right: auto;
+    bottom: -6px;
+    left: -4px;
+    border-color: transparent;
+    border-top-color: var(--line);
+  }
+
+  .response::after {
+    top: -6px;
+    left: -4px;
+    border-color: transparent;
+    border-bottom-color: var(--line);
+  }
+
+  .lane span {
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    transform: translateY(-50%);
+  }
+
+  .request span {
+    right: 12px;
+  }
+
+  .response span {
+    left: 12px;
+  }
+
+  .request .packet,
+  .response .packet {
+    right: auto;
+    left: -4px;
+  }
+
+  .flow[data-play="playing"] .request .packet {
+    animation-name: go-down;
+  }
+
+  .flow[data-play="playing"] .response .packet {
+    animation-name: go-up;
+  }
+}
+
+@keyframes go-right {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+
+@keyframes go-left {
+  0% {
+    right: 0;
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    right: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+
+@keyframes go-down {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+
+@keyframes go-up {
+  0% {
+    top: calc(100% - 10px);
+    opacity: 0;
+  }
+
+  10%,
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    top: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

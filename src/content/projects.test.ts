@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  caseStudies,
   draughtsCapture,
   jwtDrawing,
   picktimeDrawing,
@@ -95,6 +96,75 @@ describe("the Picktime drawing", () => {
       "17:00",
       "18:00",
       "19:00",
+    ]);
+  });
+});
+
+// Spec section 6.1.5, item 2: each case study is the problem, how it's built, the result,
+// and the technology and links.
+describe("the case studies", () => {
+  const sentences = (text: string) =>
+    text.split(/(?<=[.!?])\s+/).filter((sentence) => sentence.length > 0);
+
+  it("show the JWT Validator and Draughts Game, in the spec's order", () => {
+    expect(caseStudies.map((study) => study.id)).toEqual(["jwt", "draughts"]);
+  });
+
+  it.each(caseStudies)(
+    "$name states the problem in one or two sentences",
+    (study) => {
+      expect(sentences(study.problem).length).toBeGreaterThanOrEqual(1);
+      expect(sentences(study.problem).length).toBeLessThanOrEqual(2);
+    },
+  );
+
+  it.each(caseStudies)("$name gives each part one sentence", (study) => {
+    for (const part of study.parts) {
+      expect(sentences(part.text), part.title).toHaveLength(1);
+    }
+  });
+
+  it.each(caseStudies)("$name shows at most four results", (study) => {
+    expect(study.results.length).toBeGreaterThan(0);
+    expect(study.results.length).toBeLessThanOrEqual(4);
+  });
+
+  // Spec section 6.1.5: each number says what was counted and when.
+  it.each(caseStudies)("$name says when the results were counted", (study) => {
+    expect(study.countedOn).toMatch(
+      /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/,
+    );
+  });
+
+  it.each(caseStudies)(
+    "$name links to the technology and the code",
+    (study) => {
+      expect(study.technology.length).toBeGreaterThan(0);
+      expect(study.links.length).toBeGreaterThan(0);
+      for (const link of study.links) {
+        expect(link.href, link.label).toMatch(/^https:\/\//);
+      }
+    },
+  );
+
+  it("Draughts Game says it was built for the grandad, and links to the About page", () => {
+    const draughts = caseStudies.find((study) => study.id === "draughts");
+
+    expect(draughts?.note?.text).toMatch(/grandad/);
+    expect(draughts?.note?.link.href).toBe(
+      "https://ollierumbol.github.io/draughtsgame/#/about",
+    );
+  });
+
+  // The figures from the DraughtsGameFunction repository (spec section 6.1.5).
+  it("Draughts Game shows the measured figures", () => {
+    const draughts = caseStudies.find((study) => study.id === "draughts");
+
+    expect(draughts?.results.map((stat) => stat.value)).toEqual([
+      "96.2%",
+      "100%",
+      "92%",
+      "3×",
     ]);
   });
 });

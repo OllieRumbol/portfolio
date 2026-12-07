@@ -455,3 +455,85 @@ test("the Experience page's PageSuite, AXA PPP, skills and education match exper
 
   expect(differences).toEqual([]);
 });
+
+// T15: the Projects page title, the index, and the JWT Validator and Draughts Game case
+// studies. The page's parts are found by their structure, as the class names are hashed.
+test("the Projects page's index and first two case studies match projects-v3.html (test 12)", async ({
+  page,
+}) => {
+  const projectParts: Part[] = [
+    {
+      measure: "title size",
+      name: "Projects",
+      mockup: ".page-head h1",
+      page: "h1",
+    },
+    {
+      measure: "grid columns",
+      name: "Index",
+      mockup: ".index",
+      page: 'nav[aria-label="Projects on this page"]',
+    },
+    {
+      measure: "card radius",
+      name: "Index tile",
+      mockup: ".index a",
+      page: 'nav[aria-label="Projects on this page"] a',
+    },
+  ];
+  for (const id of ["jwt", "draughts"]) {
+    projectParts.push(
+      {
+        measure: "grid columns",
+        name: `${id} case study`,
+        mockup: `#${id}`,
+        page: `#${id}`,
+      },
+      {
+        measure: "card radius",
+        name: `${id} drawing`,
+        mockup: `#${id} .specimen`,
+        page: `#${id} figure`,
+      },
+      {
+        measure: "content width",
+        name: `${id} drawing`,
+        mockup: `#${id} .visual`,
+        page: `#${id} figure [role=img]`,
+      },
+      {
+        measure: "title size",
+        name: `${id} name`,
+        mockup: `#${id} h2`,
+        page: `#${id} h2`,
+      },
+      {
+        measure: "grid columns",
+        name: `${id} how it's built`,
+        mockup: `#${id} .hb-flow`,
+        page: `#${id} div[data-play]:has(h4)`,
+      },
+      {
+        measure: "card radius",
+        name: `${id} part`,
+        mockup: `#${id} .hb-node`,
+        page: `#${id} div:has(> h4)`,
+      },
+      {
+        measure: "grid columns",
+        name: `${id} results`,
+        mockup: `#${id} .stats`,
+        page: `#${id} h3:nth-of-type(3) + div`,
+      },
+    );
+  }
+
+  const differences = await differencesFromMockup(
+    page,
+    "projects/",
+    mockupAddress("projects-v3.html"),
+    projectParts,
+  );
+
+  expect(differences).toEqual([]);
+});

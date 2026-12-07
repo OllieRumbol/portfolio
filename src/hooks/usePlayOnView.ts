@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 
 // How a drawing shows (plan section 3.5, "Animations"). Its CSS draws:
@@ -52,7 +53,16 @@ export function usePlayOnView<T extends Element>() {
     return () => observer.disconnect();
   }, [reducedMotion]);
 
+  // Plays the drawing again from the start, for a Replay button. The drawing goes back to
+  // its start pose first, and the browser applies that pose, so its CSS animations and
+  // transitions start again, as the Replay button in projects-v3.html does.
+  function replay() {
+    flushSync(() => setViewState("waiting"));
+    ref.current?.getBoundingClientRect();
+    setViewState("playing");
+  }
+
   // A reader who turns on reduced motion sees every drawing finished at once.
   const state = reducedMotion ? "finished" : viewState;
-  return { ref, state };
+  return { ref, state, replay };
 }

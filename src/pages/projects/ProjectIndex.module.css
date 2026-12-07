@@ -1,0 +1,83 @@
+/* From .index in docs/design/mockups/projects-v3.html: four tiles in a row, two on a
+   tablet and one on a phone. */
+.index {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 40px;
+}
+
+@media (max-width: 860px) {
+  .index {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.index a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.index a:hover {
+  border-color: var(--green);
+}
+
+.index svg {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.index strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.index span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* The marks' colours follow the theme. */
+.green {
+  fill: var(--green);
+}
+
+.ink {
+  fill: var(--ink);
+}
+
+.muted {
+  fill: var(--muted);
+}
+
+.piece {
+  fill: var(--surface);
+  stroke: var(--ink);
+}
+
+.ring {
+  fill: none;
+  stroke: var(--green);
+}
+
+.letters {
+  fill: var(--on-green);
+  font-size: 13px;
+  font-weight: 700;
+}

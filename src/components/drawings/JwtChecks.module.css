@@ -42,8 +42,9 @@
   /* The longest name, WithSigningKeyFromSecret, is 14.4em wide, after a 15 px tick and an
      8 px gap. In a narrow card the text shrinks so the whole name shows (spec section 6.5,
      item 6: a method name is the real one). The 12 px is for Chromium on Linux, which can
-     round each of the 24 letters up by half a pixel. */
-  font-size: min(0.78rem, calc((100cqi - 35px) / 14.6));
+     round each of the 24 letters up by half a pixel. A page sets --check-size for bigger
+     names, as the Projects page does. */
+  font-size: min(var(--check-size, 0.78rem), calc((100cqi - 35px) / 14.6));
   list-style: none;
 }
 

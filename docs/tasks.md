@@ -298,6 +298,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Plan 3.3 changes, waiting for the owner: `CaseStudy.note` is `{ text, link }`, `also` is a `Highlight`, and `CaseStudy` gains `drawingLabel` and `caption`; `Part.inner` gains `text`, `tags` and `timeLimit`.
+    - Content: text in `backticks` shows as code (`CodeText`). The numbers were counted again on 7 December 2026: 3,380 downloads (the mock-up had 3,340) and 38 test methods (the mock-up had 44). The Draughts 92% is a score, with a draw as half a win (84 wins, 16 draws), not 92% won: waiting for the owner.
+    - Differences from `projects-v3.html`: the drawing is a `figure` with a `figcaption`, not an `aside` named "Drawing"; Replay replays the drawing only, and shows only when the drawing can play; the lane labels and the time limit can be read by a screen reader; the inner heading is an h5; the problems have 2 sentences and each part 1 (spec 6.1.5).
+    - Sizes: the case study sets `--check-size` (JWT drawing) and `--board-cell` (Draughts board, `min(32px, 100cqi / 8)`), which fixes the T9 fault at 360 px. `usePlayOnView` gains `replay`.
+    - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing in the specimen (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 
 - [ ] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**
   - Refs: spec 6.1.5; plan 3.1 (`EarlierProjects`, `PortfolioBuild`, `ExpressionTree`, `VueModal`), plan 3.4 (`projects.ts`, missing content)

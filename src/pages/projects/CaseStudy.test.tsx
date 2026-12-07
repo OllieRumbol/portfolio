@@ -1,0 +1,123 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { caseStudies } from "@/content/projects";
+import { CaseStudy } from "@/pages/projects/CaseStudy";
+import {
+  fakeIntersectionObserver,
+  fakeMatchMedia,
+  removeBrowserFakes,
+} from "@/test/browserFakes";
+
+const [jwt, draughts] = caseStudies;
+
+// jsdom has neither matchMedia nor IntersectionObserver. By default the drawing is on
+// screen and can play.
+beforeEach(() => {
+  fakeMatchMedia(false);
+  fakeIntersectionObserver(1);
+});
+
+afterEach(() => {
+  removeBrowserFakes();
+});
+
+describe("CaseStudy", () => {
+  // Spec section 6.1.5, item 2.
+  it("shows the four parts in order: problem, how it's built, result, and the technology", () => {
+    render(<CaseStudy study={jwt} />);
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: jwt.name }),
+    ).toBeInTheDocument();
+    expect(
+      screen
+        .getAllByRole("heading", { level: 3 })
+        .map((heading) => heading.textContent),
+    ).toEqual(["Problem", "How it’s built", "Result", "Built with"]);
+  });
+
+  it("is a section named by its heading, with the id the other pages link to", () => {
+    render(<CaseStudy study={draughts} />);
+
+    const section = screen.getByRole("region", { name: draughts.name });
+
+    expect(section).toHaveAttribute("id", "draughts");
+  });
+
+  it("shows code in the problem in the monospace font", () => {
+    render(<CaseStudy study={jwt} />);
+
+    const code = screen.getByText("TokenValidationParameters");
+
+    expect(code.tagName).toBe("CODE");
+  });
+
+  it("shows each result with what was counted, and when", () => {
+    render(<CaseStudy study={draughts} />);
+
+    for (const stat of draughts.results) {
+      expect(screen.getByText(stat.value)).toBeInTheDocument();
+      expect(screen.getByText(stat.label)).toBeInTheDocument();
+    }
+    expect(screen.getByText(draughts.countedOn)).toBeInTheDocument();
+  });
+
+  it("shows the technology and the links, which open in a new tab", () => {
+    render(<CaseStudy study={jwt} />);
+
+    for (const name of jwt.technology) {
+      expect(screen.getAllByText(name).length).toBeGreaterThan(0);
+    }
+    for (const link of jwt.links) {
+      const shown = screen.getByRole("link", { name: link.label });
+      expect(shown).toHaveAttribute("href", link.href);
+      expect(shown).toHaveAttribute("target", "_blank");
+      expect(shown).toHaveAttribute("rel", "noopener noreferrer");
+    }
+  });
+
+  it("says the Draughts Game was built for the grandad, with a link to the About page", () => {
+    render(<CaseStudy study={draughts} />);
+
+    expect(screen.getByText(/in memory of my grandad/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: draughts.note?.link.label }),
+    ).toHaveAttribute(
+      "href",
+      "https://ollierumbol.github.io/draughtsgame/#/about",
+    );
+  });
+
+  it("labels the drawing and gives it a caption", () => {
+    render(<CaseStudy study={draughts} />);
+
+    const figure = screen.getByRole("figure");
+
+    expect(
+      within(figure).getByRole("img", { name: draughts.drawingLabel }),
+    ).toBeInTheDocument();
+    expect(within(figure).getByText(draughts.caption)).toBeInTheDocument();
+  });
+
+  it("has no Replay button when the drawing cannot play", () => {
+    fakeMatchMedia(true);
+    fakeIntersectionObserver(1);
+
+    render(<CaseStudy study={jwt} />);
+
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("plays the drawing again when the reader chooses Replay", async () => {
+    const user = userEvent.setup();
+    render(<CaseStudy study={jwt} />);
+    const drawing = screen.getByRole("img", { name: jwt.drawingLabel });
+
+    await user.click(
+      screen.getByRole("button", { name: "Replay the JWT Validator drawing" }),
+    );
+
+    expect(drawing.firstElementChild).toHaveAttribute("data-play", "playing");
+  });
+});
