@@ -1,5 +1,5 @@
-/* From .ex-head, .ex-job, .ex-facts, .ex-story and .ex-list in
-   docs/design/mockups/experience.html. */
+/* From .ex-head, .ex-job, .ex-facts, .ex-story, .ex-list, .ex-quote, .ex-band and .ex-edu
+   in docs/design/mockups/experience.html. */
 .head {
   padding: clamp(48px, 7vw, 96px) 0 clamp(28px, 4vw, 40px);
 }
@@ -127,6 +127,152 @@
 .list strong {
   color: var(--ink);
   font-weight: 600;
+}
+
+/* As wide as the steps above it, as the mock-up renders it. */
+.quote {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 12px 12px 0;
+  background: var(--raised);
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.story .quote p {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.quote figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* A section that spans the page: Skills and Education. */
+.band {
+  padding-top: clamp(64px, 9vw, 120px);
+  scroll-margin-top: 72px;
+}
+
+.band > h2 {
+  margin: 0 0 8px;
+  font-size: var(--text-section-title);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.band > p {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.education {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.card .sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card details {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.card summary {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card details ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  column-gap: 24px;
+  columns: 2;
+}
+
+.card details li {
+  margin-bottom: 4px;
+  break-inside: avoid;
+}
+
+.school {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school li {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.school b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .education {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card details ul {
+    columns: 1;
+  }
+}
+
+/* Paper cannot open a module list, so every list prints open. */
+@media print {
+  .card details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
 }
 
 @media (min-width: 980px) {

@@ -270,7 +270,7 @@ Base branch: release/redesign
     - For T14: `JobSection` in `ExperiencePage.tsx` takes a `Job` and children, for PageSuite and AXA PPP. The pagesuite, axa and education sections are placeholders.
     - Evidence: pull request #30.
 
-- [ ] **T14 — Build the PageSuite steps, AXA PPP, skills and education**
+- [x] **T14 — Build the PageSuite steps, AXA PPP, skills and education**
   - Refs: spec 4.1 defects 2 and 5, spec 6.1.1 (Skills, Education), spec 6.1.3a, spec 6.1.4, spec 6.1.9 item 2; plan 3.3 (`Role`, `Skill`, `Place`), plan 3.4 (`experience.ts`, `skills.ts`, `education.ts`)
   - Depends on: T13
   - Done when:
@@ -281,6 +281,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Owner, 2026-12-07: plan 3.3 gains `Quote`, `Grade`, `Degree`, `School` and `Job.quote`; PACE was AngularJS, so "Angular" does not light AXA PPP; "Mostly Java in the first two years" is confirmed by the owner (wording table).
+    - For T15: the Projects page has placeholder sections `#jwt`, `#draughts`, `#picktime`, `#portfolio` and `#earlier` (owner, 2026-12-07). Keep these ids: `e2e/experience.spec.ts` checks every skill-map link.
+    - Rule-driven differences from `experience.html`: the steps' h3 is "The roles" (test 2), a step's name is its label (WCAG 2.5.3), "Tech lead" does not wrap (plan 3.6), and unlit places are plain text.
+    - `useScrollToAddressedSection` scrolls to `#section` again after hydration, because the collapsing years and roles move it. Use it on any page that collapses content.
+    - Evidence: pull request #31.
 
 - [ ] **T15 — Build the Projects page with the JWT Validator and Draughts Game case studies**
   - Refs: spec 4.1 defects 3 and 6, spec 6.1.5, spec 6.5 item 6; plan 3.1 (projects), plan 3.2, plan 3.3 (`CaseStudy`, `Part`, `Stat`), plan 3.4 (`projects.ts`)
@@ -367,6 +372,7 @@ Base branch: release/redesign
   - Verify: `npm ci && npm run typecheck && npm run lint && npm run format:check && npm run spell && npm test && npm run build && npm run e2e && npm run lighthouse && npm run release-check && npm outdated`
   - Notes:
     - From T13 (owner, 2026-12-07): finish the Logistics UK wording with the owner's answers, listed in pull request #30: his role in each project, who uses each product, whether the deadlines were met, what the AI does in the PCN microservice, which old systems were switched off, whether Dapper is the standard, and his proudest project. A measured result needs a spec 6.1.3 change first.
+    - From T14 (owner, 2026-12-07): check the PageSuite wording, listed in pull request #31: whether PageSuite still works with publishers around the world (the lead is in the present tense), what the owner did to move developers to the latest .NET, and the real name of "the HTML5 PDF reader".
 
 ## Phase 5 — Release
 

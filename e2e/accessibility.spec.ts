@@ -105,6 +105,46 @@ for (const theme of themes) {
         expect(issues).toEqual([]);
       });
 
+      // axe skips a hidden role, and each skill lights other places, so each step and each
+      // skill is chosen in turn and checked (T14: the page checks pass in every step and
+      // skill state).
+      test("/portfolio/experience/: axe finds no serious or critical issue in any role step or skill (test 9)", async ({
+        page,
+      }) => {
+        // 33 axe runs, one for each step and skill, take longer than the 30 s default
+        // when every test runs at once.
+        test.slow();
+        await page.goto("experience/");
+        await page.waitForLoadState("networkidle");
+        const parts = [
+          {
+            section: "#pagesuite",
+            buttons: page
+              .locator("#pagesuite")
+              .getByRole("group")
+              .getByRole("button"),
+          },
+          {
+            section: "#skills",
+            buttons: page.locator("#skills button[aria-pressed]"),
+          },
+        ];
+
+        const issues: string[] = [];
+        for (const { section, buttons } of parts) {
+          await expect(buttons.first()).toBeVisible();
+          for (const button of await buttons.all()) {
+            const choice = await button.textContent();
+            await button.click();
+            await expect(button).toHaveAttribute("aria-pressed", "true");
+            const found = await seriousIssues(page, section);
+            issues.push(...found.map((issue) => `${choice}: ${issue}`));
+          }
+        }
+
+        expect(issues).toEqual([]);
+      });
+
       for (const address of everyAddress) {
         test(`/portfolio/${address}: axe finds no serious or critical issue (test 9)`, async ({
           page,

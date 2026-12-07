@@ -139,7 +139,14 @@ export type Job = {                                           // an employer's s
   facts: Fact[]; technology: string[];
   lead: string; story: string[];
   list?: { heading: string; items: Highlight[] };             // "Beyond the code", or AXA PPP's teams
+  quote?: Quote;                                              // a line from a testimonial, under the story
 };
+
+export type Quote = { text: string; name: string; role: string; company: string };  // words exactly as in testimonials.ts
+
+export type Grade = { year: string; mark: number; modules: string[]; placement?: boolean };  // one year of the degree
+export type Degree = { title: string; about: string; grades: Grade[] };
+export type School = { name: string; about: string; results: Highlight[] };
 
 export type YearProject = {
   name: string; text: string; note?: string;

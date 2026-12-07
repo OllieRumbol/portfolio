@@ -34,3 +34,8 @@ words:
   # Colleagues' surnames, from the testimonials (src/content/testimonials.ts).
   - Loveridge
   - Wrenn
+  # A school qualification and a .NET tool, from the old About page (src/content/education.ts
+  # and src/content/skills.ts).
+  - BTEC
+  - BTECs
+  - LINQPad
