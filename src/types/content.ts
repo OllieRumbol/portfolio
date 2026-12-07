@@ -109,19 +109,26 @@ export type CaseStudy = {
   name: string;
   kicker: string;
   summary: string;
+  // One or two sentences (spec section 6.1.5, item 2). Text in `backticks` shows as code.
   problem: string;
-  // The Draughts sentence about the owner's grandad (spec section 6.1.5).
-  note?: string;
+  // The Draughts sentence about the owner's grandad, and the link to the game's About page
+  // (spec section 6.1.5).
+  note?: { text: string; link: Link };
   // "How it's built": two parts and the two lanes between them.
   parts: [Part, Part];
   lanes: { request: string; response: string };
-  also?: string;
-  // Up to four numbers (spec section 6.1.5, item 2).
+  // A related project under the diagram, such as the JWT Validator's documentation site.
+  also?: Highlight;
+  // Up to four numbers (spec section 6.1.5, item 2), and what was counted and when.
   results: Stat[];
   countedOn: string;
   technology: string[];
   links: Link[];
   drawing: "jwt" | "draughts" | "picktime" | "portfolio";
+  // What the drawing shows, for a reader who cannot see it.
+  drawingLabel: string;
+  // The line under the drawing, for example "The four checks pass in turn".
+  caption: string;
 };
 
 // A featured project's card on the home page. Its tags are shorter than the case study's
@@ -148,12 +155,21 @@ export type DraughtsPosition = {
   move: { from: Square; over: Square; to: Square };
 };
 
+// A part of a "How it's built" diagram. Text in `backticks` in `where` shows as code.
 export type Part = {
   title: string;
   text: string;
   tags: string[];
   where?: string;
-  inner?: { title: string; text?: string; steps?: string[] };
+  // What runs inside the part, such as the JWT Validator's checks or the Draughts search.
+  inner?: {
+    title: string;
+    text?: string;
+    tags?: string[];
+    steps?: string[];
+    // A bar that fills while the part works, for example "Hard thinks", "up to 1,000 ms".
+    timeLimit?: { label: string; value: string };
+  };
 };
 
 export type Stat = { value: string; label: string };

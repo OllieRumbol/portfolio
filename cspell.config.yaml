@@ -39,3 +39,5 @@ words:
   - BTEC
   - BTECs
   - LINQPad
+  # A build tool, from the Projects page's case studies (src/content/projects.ts).
+  - Vite

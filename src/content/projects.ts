@@ -1,4 +1,178 @@
-import type { DraughtsPosition, ProjectCard } from "@/types/content";
+import type { CaseStudy, DraughtsPosition, ProjectCard } from "@/types/content";
+
+// The line under the Projects page title, from projects-v3.html.
+export const projectsIntro =
+  "Four projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.";
+
+// The featured projects' case studies on the Projects page, in the order of spec section
+// 6.1.5. The wording starts from projects-v3.html. The facts come from each project's own
+// repository, and the numbers were counted again on the date each one gives. T16 adds the
+// Picktime Automation and Portfolio case studies.
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "jwt",
+    name: "JWT Validator",
+    kicker: "NuGet library and documentation site",
+    summary:
+      "Validate a JWT in C# in a few readable lines, without learning Microsoft's IdentityModel types first.",
+    // The two types are the first two the library's README says it hides.
+    problem:
+      "After an OpenID Connect sign-in, an application must check the ID token before it trusts it. Microsoft's own types for this, such as `TokenValidationParameters` and `JwtSecurityTokenHandler`, are powerful but hard to use correctly, and I kept seeing developers struggle with them.",
+    parts: [
+      {
+        title: "Your application",
+        text: "Receives a token, for example an ID token after an OpenID Connect sign-in, and asks the library whether to trust it.",
+        tags: [".NET 10", "NuGet"],
+        where: "`dotnet add package JWTValidator`",
+      },
+      {
+        title: "JWT Validator",
+        text: "An options builder sets what to check, and the validator checks the token and returns its claims as a dictionary.",
+        tags: ["C#", "IdentityModel 8", "MSTest"],
+        inner: {
+          title: "The checks",
+          text: "The signing key comes from a secret, or from the provider's OpenID configuration.",
+          steps: ["Signature", "Issuer", "Audience", "Expiry"],
+        },
+      },
+    ],
+    lanes: { request: "token and options", response: "valid, and the claims" },
+    also: {
+      lead: "Also: the documentation site.",
+      text: " React, TypeScript and Vite. Every C# example on it is a real program that the pipeline compiles, so an example cannot go out of date.",
+    },
+    // Downloads: the nuget.org search API. Versions: the versions nuget.org lists (1.0.0
+    // and 2.0.0-beta.1 are unlisted). Test methods: [TestMethod] in JWTValidatorTests on
+    // main. Tasks: the ticked tasks in each repository's docs/tasks.md.
+    results: [
+      { value: "3,380", label: "downloads of the package on NuGet" },
+      { value: "4", label: "versions listed on NuGet" },
+      { value: "38", label: "test methods in the library" },
+      {
+        value: "52",
+        label: "planned tasks completed: 18 for the library, 34 for the site",
+      },
+    ],
+    countedOn:
+      "Downloads from nuget.org, and the rest counted from the repositories, on 7 December 2026.",
+    technology: [
+      "C#",
+      ".NET 10",
+      "MSTest",
+      "GitHub Actions",
+      "React",
+      "TypeScript",
+      "Vite",
+    ],
+    links: [
+      {
+        label: "NuGet package",
+        href: "https://www.nuget.org/packages/JWTValidator/",
+      },
+      {
+        label: "Documentation site",
+        href: "https://ollierumbol.github.io/JWTValidator",
+      },
+      {
+        label: "Library code",
+        href: "https://github.com/OllieRumbol/ID_Token-JWT_Validator",
+      },
+      {
+        label: "Site code",
+        href: "https://github.com/OllieRumbol/JWTValidator",
+      },
+    ],
+    drawing: "jwt",
+    drawingLabel:
+      "A token passes the library's four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
+    caption: "The four checks pass in turn",
+  },
+  {
+    id: "draughts",
+    name: "Draughts Game",
+    kicker: "Web app and Azure Function",
+    summary:
+      "Play draughts against another person on the same device, or against the computer at three levels.",
+    // Spec section 6.1.5: one sentence, and a link to the About page, which holds the
+    // tribute. The game keeps the #/about address in its rebuild (its spec section 6.1.10, item 2).
+    note: {
+      text: "I built this game in memory of my grandad, using the house rules we played together.",
+      link: {
+        label: "Read about him on the game's About page",
+        href: "https://ollierumbol.github.io/draughtsgame/#/about",
+      },
+    },
+    problem:
+      "Those rules are not standard English draughts: captures are optional, and a man cannot capture a king. So no ready-made engine would play them, and the computer opponent had to be written for these rules.",
+    parts: [
+      {
+        title: "Web app",
+        text: "Draws the board, checks every move against the house rules, and saves the game in the browser.",
+        tags: ["React", "TypeScript", "Vite"],
+        where: "Hosted on GitHub Pages",
+      },
+      {
+        title: "Azure Function",
+        text: "Plays as the computer, and tells the web app where a player can move.",
+        tags: ["C#", ".NET 10", "Flex Consumption"],
+        // The levels and the time limit, from the DraughtsGameFunction README.
+        inner: {
+          title: "The search",
+          text: "Easy plays a random move, but takes a capture when it can. Normal and Hard look ahead, deeper each time, until they reach their limit, then play the best move found.",
+          tags: ["Alpha-beta", "Iterative deepening", "Transposition table"],
+          timeLimit: { label: "Hard thinks", value: "up to 1,000 ms" },
+        },
+      },
+    ],
+    lanes: { request: "board and level", response: "the move" },
+    // From the DraughtsGameFunction repository: the self-play runs in pull request 41, and
+    // the .NET 6 and .NET 10 times in its spec section 2.5 (388 ms and 118 ms at depth 5).
+    // A draw counts as half a win, so 84 wins and 16 draws score 92%.
+    results: [
+      {
+        value: "96.2%",
+        label: "scored by Hard against Normal, over 200 games",
+      },
+      { value: "100%", label: "scored by Normal against Easy, over 200 games" },
+      {
+        value: "92%",
+        label: "scored by the new Hard against the old one, over 100 games",
+      },
+      {
+        value: "3×",
+        label: "faster search after moving from .NET 6 to .NET 10",
+      },
+    ],
+    countedOn:
+      "From the function's self-play tool, on 13 November 2026. The 3× comes from its specification, measured on 4 November 2026 on the same machine at the same depth.",
+    technology: [
+      "C#",
+      ".NET 10",
+      "Azure Functions",
+      "React",
+      "TypeScript",
+      "GitHub Actions",
+    ],
+    links: [
+      {
+        label: "Play the game",
+        href: "https://ollierumbol.github.io/draughtsgame",
+      },
+      {
+        label: "Function code",
+        href: "https://github.com/OllieRumbol/DraughtsGameFunction",
+      },
+      {
+        label: "Web app code",
+        href: "https://github.com/OllieRumbol/draughtsgame",
+      },
+    ],
+    drawing: "draughts",
+    drawingLabel:
+      "A light man jumps a dark man and takes it, a legal capture under the house rules.",
+    caption: "A legal capture under the house rules",
+  },
+];
 
 // The line above the home page's project cards, from d-modern-v3.html.
 export const projectsInvite =

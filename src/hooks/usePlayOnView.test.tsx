@@ -1,4 +1,5 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { renderToString } from "react-dom/server";
 import { afterEach, describe, expect, it } from "vitest";
 import { usePlayOnView } from "@/hooks/usePlayOnView";
@@ -13,6 +14,18 @@ import {
 function Drawing() {
   const { ref, state } = usePlayOnView<HTMLDivElement>();
   return <div ref={ref} data-play={state} data-testid="drawing" />;
+}
+
+function DrawingWithReplay() {
+  const { ref, state, replay } = usePlayOnView<HTMLDivElement>();
+  return (
+    <>
+      <div ref={ref} data-play={state} data-testid="drawing" />
+      <button type="button" onClick={replay}>
+        Replay
+      </button>
+    </>
+  );
 }
 
 function playState() {
@@ -104,5 +117,27 @@ describe("usePlayOnView", () => {
     setReducedMotion(false);
 
     expect(playState()).toBe("playing");
+  });
+
+  // The Replay button on the Projects page (projects-v3.html): back to the start, then play.
+  it("plays again from the start on replay", async () => {
+    const user = userEvent.setup();
+    fakeMatchMedia(false);
+    fakeIntersectionObserver(1);
+    render(<DrawingWithReplay />);
+    // Each record keeps the value before the change, so the records show every step.
+    const before: (string | null)[] = [];
+    const watcher = new MutationObserver((records) => {
+      before.push(...records.map((record) => record.oldValue));
+    });
+    watcher.observe(screen.getByTestId("drawing"), {
+      attributeFilter: ["data-play"],
+      attributeOldValue: true,
+    });
+
+    await user.click(screen.getByRole("button", { name: "Replay" }));
+    watcher.disconnect();
+
+    expect([...before, playState()]).toEqual(["playing", "waiting", "playing"]);
   });
 });

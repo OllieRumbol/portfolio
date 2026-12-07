@@ -11,9 +11,10 @@
 }
 
 /* Eight squares by eight. The dark squares are at the top right and bottom left of each
-   two by two tile, so the bottom left square is dark. */
+   two by two tile, so the bottom left square is dark. A page sets --board-cell for a
+   bigger board, as the Projects page does. */
 .board {
-  --cell: 23px;
+  --cell: var(--board-cell, 23px);
 
   position: relative;
   flex: none;

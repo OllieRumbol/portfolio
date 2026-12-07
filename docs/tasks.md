@@ -287,7 +287,7 @@ Base branch: release/redesign
     - `useScrollToAddressedSection` scrolls to `#section` again after hydration, because the collapsing years and roles move it. Use it on any page that collapses content.
     - Evidence: pull request #31.
 
-- [ ] **T15 — Build the Projects page with the JWT Validator and Draughts Game case studies**
+- [x] **T15 — Build the Projects page with the JWT Validator and Draughts Game case studies**
   - Refs: spec 4.1 defects 3 and 6, spec 6.1.5, spec 6.5 item 6; plan 3.1 (projects), plan 3.2, plan 3.3 (`CaseStudy`, `Part`, `Stat`), plan 3.4 (`projects.ts`)
   - Depends on: T11
   - Done when:
@@ -298,6 +298,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Evidence: pull request #32. Owner, 2026-12-07: plan 3.3 (`CaseStudy.note`, `also`, `drawingLabel`, `caption`; `Part.inner.tags` and `timeLimit`) and spec 6.1.5 (the 92% is a score) changed. The wording choices are in the pull request.
+    - The numbers were counted again on 7 December 2026: 3,380 downloads, 38 test methods, 4 versions listed on NuGet.
+    - A page sizes the drawings with `--check-size`, `--board-cell` and `--token-opacity`. `usePlayOnView` gains `replay`. On this page the global 80 px scroll padding is the only offset.
+    - Do not release between T15 and T16: the index shows two tiles, and the intro says "Four projects". Outside T15: the Experience page adds `scroll-margin-top: 72px` to the global 80 px.
+    - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 
 - [ ] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**
   - Refs: spec 6.1.5; plan 3.1 (`EarlierProjects`, `PortfolioBuild`, `ExpressionTree`, `VueModal`), plan 3.4 (`projects.ts`, missing content)

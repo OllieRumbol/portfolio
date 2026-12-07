@@ -1,0 +1,20 @@
+/* From .page-head in docs/design/mockups/projects-v3.html. */
+.head {
+  padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 4vw, 48px);
+}
+
+.head h1 {
+  margin: 0 0 20px;
+}
+
+.head p {
+  max-width: 52ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+}
+
+/* The sections T16 builds. */
+.later {
+  padding-top: clamp(56px, 8vw, 112px);
+}
