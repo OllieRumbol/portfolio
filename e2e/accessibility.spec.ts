@@ -28,6 +28,19 @@ async function seriousIssues(page: Page, include?: string) {
     );
 }
 
+// How many transitions and animations are running in a part of the page. A transition that
+// waits for its delay counts as running.
+async function runningTransitions(page: Page, selector: string) {
+  return page
+    .locator(selector)
+    .evaluate(
+      (part) =>
+        part
+          .getAnimations({ subtree: true })
+          .filter((animation) => animation.playState === "running").length,
+    );
+}
+
 // Marks every element the keyboard should reach: each visible link, button and form
 // field that is not disabled or inside an inert part of the page. Returns how many. A tab
 // that is not chosen is left out: in the WAI-ARIA tabs pattern, Tab reaches the chosen
@@ -160,6 +173,11 @@ for (const theme of themes) {
             await expect(
               page.getByRole("navigation", { name: "Menu" }),
             ).toBeVisible();
+            // The rows fade in one after another. Axe checks the open menu, not a row
+            // part-way through its fade, which fails colour contrast.
+            await expect
+              .poll(() => runningTransitions(page, "#site-menu"))
+              .toBe(0);
             expect(await seriousIssues(page, "#site-menu")).toEqual([]);
           }
         });
