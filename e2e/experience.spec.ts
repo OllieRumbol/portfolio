@@ -175,7 +175,7 @@ test.describe("the PageSuite steps", () => {
 
   // On a phone the narrowest step grows to fit its label, so no label wraps (plan
   // section 3.6), and the steps still fit the box.
-  test("at 375 px each step's label is on one line, and the steps fit", async ({
+  test("at 375 px each step's label is on one line, inside its step, and the steps fit", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 375, height: 812 });
@@ -186,14 +186,20 @@ test.describe("the PageSuite steps", () => {
     const sizes = await steps.evaluate((group) => ({
       group: group.getBoundingClientRect().right,
       last: group.lastElementChild!.getBoundingClientRect().right,
-      labels: [...group.querySelectorAll("b")].map(
-        (label) => label.getBoundingClientRect().height,
-      ),
+      labels: [...group.querySelectorAll("b")].map((label) => ({
+        text: label.textContent,
+        height: label.getBoundingClientRect().height,
+        // The text's own width against the step's: more means it spills out sideways.
+        spill: label.scrollWidth - label.clientWidth,
+      })),
     }));
 
     expect(sizes.last).toBeLessThanOrEqual(sizes.group + 0.5);
-    const lineHeight = Math.min(...sizes.labels);
-    for (const height of sizes.labels) expect(height).toBe(lineHeight);
+    const lineHeight = Math.min(...sizes.labels.map((label) => label.height));
+    for (const label of sizes.labels) {
+      expect(label.height, label.text ?? "").toBe(lineHeight);
+      expect(label.spill, label.text ?? "").toBeLessThanOrEqual(0);
+    }
   });
 });
 
