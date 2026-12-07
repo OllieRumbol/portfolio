@@ -63,7 +63,7 @@ export const school: School = {
   results: [
     {
       lead: "3 A levels",
-      text: "Computing (C), Geography (C), and IT BTEC (Double Distinction Star)",
+      text: "Computing (C), Geography (C) and IT BTEC (Double Distinction Star)",
     },
     { lead: "12 GCSEs and 2 BTECs", text: "Grades A* to C" },
   ],

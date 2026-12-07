@@ -372,6 +372,7 @@ Base branch: release/redesign
   - Verify: `npm ci && npm run typecheck && npm run lint && npm run format:check && npm run spell && npm test && npm run build && npm run e2e && npm run lighthouse && npm run release-check && npm outdated`
   - Notes:
     - From T13 (owner, 2026-12-07): finish the Logistics UK wording with the owner's answers, listed in pull request #30: his role in each project, who uses each product, whether the deadlines were met, what the AI does in the PCN microservice, which old systems were switched off, whether Dapper is the standard, and his proudest project. A measured result needs a spec 6.1.3 change first.
+    - From T14 (owner, 2026-12-07): check the PageSuite wording, listed in pull request #31: whether PageSuite still works with publishers around the world (the lead is in the present tense), what the owner did to move developers to the latest .NET, and the real name of "the HTML5 PDF reader".
 
 ## Phase 5 — Release
 

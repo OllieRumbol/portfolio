@@ -47,21 +47,21 @@ export const pageSuiteRoles: Role[] = [
     shortTitle: "Junior",
     start: "2020-06",
     end: "2021-05",
-    text: "My first developer job after university. The first month or two was support tickets, which taught me a wide range of products: management portals, subscription services and the HTML5 PDF reader. Then came backend work: feed wrappers, sign-in integrations with third-party APIs, web endpoints and automations.",
+    text: "My first developer job after university. For the first month or two I worked on support tickets, which introduced me to a wide range of products: management portals, subscription services and the HTML5 PDF reader. Then came backend work: feed wrappers, sign-in integrations with third-party APIs, web endpoints and automations.",
   },
   {
     title: "Backend Developer",
     shortTitle: "Developer",
     start: "2021-06",
     end: "2021-12",
-    text: "I took a bigger part in the sales process, and helped lead it from the technical side: breaking down customer requirements, estimating, checking feasibility and working through the technical detail with major clients. I also had more say in how new features and products were built, and used it to push code quality.",
+    text: "I took a bigger part in the sales process and helped lead it from the technical side: breaking down customer requirements, estimating, checking feasibility and working through the technical detail with major clients. I also had more say in how new features and products were built, and used it to push for higher code quality.",
   },
   {
     title: "Backend Technical Lead",
     shortTitle: "Tech lead",
     start: "2022-01",
     end: "2022-04",
-    text: "I set the direction for our technology, to get the most value for the business. Developers started to use the latest .NET, not only the .NET Framework. I built general solutions, not one-off ones. The best was a single sign-on gateway: developers could connect any third-party or custom sign-in to every PageSuite product in hours instead of days.",
+    text: "I set the direction for our technology, to get the most value for the business. Developers started to use the latest versions of .NET, not only the .NET Framework. I built general solutions, not one-off ones. The best was a single sign-on gateway: developers could connect any third-party or custom sign-in to every PageSuite product in hours instead of days.",
   },
   {
     title: "Backend Team Lead",
@@ -86,7 +86,7 @@ export const pageSuiteJob: Job = {
     { term: "Dates", detail: "June 2020 – March 2023" },
   ],
   technology: ["C#", ".NET", ".NET Framework", "AWS", "TypeScript"],
-  lead: "PageSuite is a digital publishing company that works with publishers around the world, with app and web products used across the industry. My work there was always backend, and I grew from my first developer job to leading three teams.",
+  lead: "PageSuite is a digital publishing company that works with publishers around the world. Its app and web products are used across the industry. My work there was always on the backend, and I grew from my first developer job to leading three teams.",
   story: [],
   quote: {
     text: "Ollie's skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed.",
@@ -122,11 +122,11 @@ export const axaJob: Job = {
     items: [
       {
         lead: "PACE:",
-        text: " an in-house tool that recorded marketing consent across the business’s products. It had an AngularJS front end and a .NET API, with IBM MDM matching records for the same person. I was one of two .NET developers, and worked across the front end, the back end and fully automated BDD and unit tests.",
+        text: " an in-house tool that recorded marketing consent across the business’s products. It had an AngularJS front end and a .NET API, with IBM MDM to match the records that belonged to the same person. I was one of two .NET developers. I worked on the front end and the back end, and on the fully automated BDD and unit tests.",
       },
       {
         lead: "PMA:",
-        text: " the Provider Management Application, which manages information on providers, from small specialists to major private hospitals. It was built with .NET MVC and jQuery. Near the end of my year, I built a proof of concept showing how React could improve its performance and developer productivity.",
+        text: " the Provider Management Application, which managed information on providers, from small specialists to major private hospitals. It was built with .NET MVC and jQuery. Near the end of my year, I built a proof of concept showing how React could improve its performance and developer productivity.",
       },
     ],
   },
