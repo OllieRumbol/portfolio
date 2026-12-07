@@ -22,6 +22,17 @@ async function shownYears(page: Page) {
   return shown;
 }
 
+// html's scroll-padding-top in src/styles/base.css keeps a section clear of the sticky top
+// bar. A section adds no offset of its own: the mock-up's 72 px came on top of it.
+const scrollPadding = 80;
+
+// How far a section's top is from the top of the screen, in whole pixels.
+async function sectionTop(page: Page, id: string) {
+  return page
+    .locator(`#${id}`)
+    .evaluate((section) => Math.round(section.getBoundingClientRect().top));
+}
+
 test.describe("the Logistics UK years", () => {
   test("without JavaScript, every year shows under its label, with no tabs", async ({
     browser,
@@ -274,19 +285,14 @@ test("a link to a section lands on that section once the page has loaded", async
   await expect(
     page.getByRole("heading", { level: 2, name: "AXA PPP" }),
   ).toBeInViewport();
-  const top = await page
-    .locator("#axa")
-    .evaluate((section) => section.getBoundingClientRect().top);
-  expect(top).toBeGreaterThanOrEqual(0);
-  expect(top).toBeLessThan(200);
+  // useScrollToAddressedSection scrolls there again once the page hydrates, so wait for it:
+  // a single read can come first and see the section above the screen.
+  await expect.poll(() => sectionTop(page, "axa")).toBe(scrollPadding);
 });
 
-// html's scroll-padding-top in src/styles/base.css keeps a section clear of the sticky top
-// bar. A section adds no offset of its own: the mock-up's 72 px came on top of it.
 test("each block in the career timeline goes to its section, just under the top bar", async ({
   page,
 }) => {
-  const scrollPadding = 80;
   await page.goto(address);
   const timeline = page.getByRole("region", { name: "Career, drawn to scale" });
   const anchors = await timeline
@@ -300,15 +306,7 @@ test("each block in the career timeline goes to its section, just under the top 
     await timeline.locator(`a[href="#${anchor}"]`).click();
 
     await expect(page).toHaveURL(new RegExp(`#${anchor}$`));
-    await expect
-      .poll(() =>
-        page
-          .locator(`#${anchor}`)
-          .evaluate((section) =>
-            Math.round(section.getBoundingClientRect().top),
-          ),
-      )
-      .toBe(scrollPadding);
+    await expect.poll(() => sectionTop(page, anchor)).toBe(scrollPadding);
   }
 });
 
