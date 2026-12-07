@@ -158,13 +158,16 @@ export type Year = { year: "2026" | "2025" | "2024" | "earlier"; heading: string
 export type CaseStudy = {
   id: "jwt" | "draughts" | "picktime" | "portfolio";
   name: string; kicker: string; summary: string;
-  problem: string; note?: string;              // the Draughts sentence about the owner's grandad (spec section 6.1.5)
+  problem: string;                             // one or two sentences; text in `backticks` shows as code
+  note?: { text: string; link: Link };         // the Draughts sentence about the owner's grandad, and the About page link (spec section 6.1.5)
   parts: [Part, Part];                         // "How it's built": two parts and the two lanes between them
   lanes: { request: string; response: string };
-  also?: string;
+  also?: Highlight;                            // a related project under the diagram: "Also: the documentation site."
   results: Stat[]; countedOn: string;          // up to four numbers (spec section 6.1.5, item 2)
   technology: string[]; links: Link[];
   drawing: "jwt" | "draughts" | "picktime" | "portfolio";
+  drawingLabel: string;                        // what the drawing shows, for a reader who cannot see it
+  caption: string;                             // the line under the drawing: "The four checks pass in turn"
 };
 
 export type ProjectCard = {
@@ -181,7 +184,13 @@ export type DraughtsPosition = {                 // a position and one capture i
   move: { from: Square; over: Square; to: Square };
 };
 
-export type Part = { title: string; text: string; tags: string[]; where?: string; inner?: { title: string; text?: string; steps?: string[] } };
+export type Part = {
+  title: string; text: string; tags: string[]; where?: string;     // text in `backticks` in where shows as code
+  inner?: {                                                         // what runs inside the part, such as the checks or the search
+    title: string; text?: string; tags?: string[]; steps?: string[];
+    timeLimit?: { label: string; value: string };                   // a bar that fills: "Hard thinks", "up to 1,000 ms"
+  };
+};
 
 export type Stat = { value: string; label: string };
 
