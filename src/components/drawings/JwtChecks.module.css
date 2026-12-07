@@ -15,7 +15,9 @@
   font-size: 0.8rem;
   line-height: 1.7;
   word-break: break-all;
-  opacity: 0.5;
+  /* A page whose axe check sees the finished drawing sets --token-opacity to 1, as the
+     Projects page does: at 0.5 the token fails colour contrast (test 9). */
+  opacity: var(--token-opacity, 0.5);
 }
 
 .token b {

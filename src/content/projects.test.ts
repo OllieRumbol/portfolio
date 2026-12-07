@@ -124,6 +124,19 @@ describe("the case studies", () => {
     }
   });
 
+  // CodeText shows the text between two backticks as code, so an unpaired one would turn
+  // the rest of the sentence into code.
+  it.each(caseStudies)("$name closes every backtick it opens", (study) => {
+    const texts = [
+      study.problem,
+      ...study.parts.map((part) => part.where ?? ""),
+    ];
+
+    for (const text of texts) {
+      expect(text.split("`").length % 2, text).toBe(1);
+    }
+  });
+
   it.each(caseStudies)("$name shows at most four results", (study) => {
     expect(study.results.length).toBeGreaterThan(0);
     expect(study.results.length).toBeLessThanOrEqual(4);

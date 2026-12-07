@@ -287,20 +287,27 @@
     border-bottom-color: var(--line);
   }
 
+  /* Each label has a little over a third of the width beside its lane, 103 px at 360 px,
+     so a long label wraps rather than running into the side margin (test 8). */
   .lane span {
     top: 50%;
     right: auto;
     bottom: auto;
     left: auto;
+    width: max-content;
+    max-width: 96px;
+    white-space: normal;
     transform: translateY(-50%);
   }
 
   .request span {
     right: 12px;
+    text-align: right;
   }
 
   .response span {
     left: 12px;
+    text-align: left;
   }
 
   .request .packet,

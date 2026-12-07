@@ -109,10 +109,13 @@ describe("CaseStudy", () => {
     expect(screen.queryByRole("button")).toBeNull();
   });
 
-  it("plays the drawing again when the reader chooses Replay", async () => {
+  it("plays the drawing when the reader chooses Replay", async () => {
     const user = userEvent.setup();
+    // Only a little of it is on screen, so it waits.
+    fakeIntersectionObserver(0.1);
     render(<CaseStudy study={jwt} />);
     const drawing = screen.getByRole("img", { name: jwt.drawingLabel });
+    expect(drawing.firstElementChild).toHaveAttribute("data-play", "waiting");
 
     await user.click(
       screen.getByRole("button", { name: "Replay the JWT Validator drawing" }),

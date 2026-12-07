@@ -17,5 +17,4 @@
 /* The sections T16 builds. */
 .later {
   padding-top: clamp(56px, 8vw, 112px);
-  scroll-margin-top: 72px;
 }

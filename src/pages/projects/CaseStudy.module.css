@@ -4,7 +4,6 @@
   display: grid;
   gap: 32px;
   padding: clamp(56px, 8vw, 112px) 0 0;
-  scroll-margin-top: 72px;
 }
 
 /* A wide screen keeps the drawing beside the story while the story scrolls past it. */
@@ -36,10 +35,12 @@
 }
 
 /* The drawings are bigger here than on the home page's cards. The board's squares shrink
-   so the board fits a 360 px screen. */
+   so the board fits a 360 px screen. The JWT drawing plays to its finished pose on load, so
+   its token keeps full opacity to meet colour contrast (test 9). */
 .visual {
   --check-size: 0.85rem;
   --board-cell: min(32px, 100cqi / 8);
+  --token-opacity: 1;
 
   display: grid;
   place-items: center;
@@ -53,11 +54,14 @@
   container-type: inline-size;
 }
 
+/* The Replay button appears only after the page loads, so the caption keeps room for it
+   from the start: its line, its padding and its border. Otherwise the story below moves. */
 .caption {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  min-height: calc(0.85rem * 1.6 + 16px);
   color: var(--muted);
   font-size: 0.85rem;
 }
