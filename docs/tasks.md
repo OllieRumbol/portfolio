@@ -270,7 +270,7 @@ Base branch: release/redesign
     - For T14: `JobSection` in `ExperiencePage.tsx` takes a `Job` and children, for PageSuite and AXA PPP. The pagesuite, axa and education sections are placeholders.
     - Evidence: pull request #30.
 
-- [ ] **T14 — Build the PageSuite steps, AXA PPP, skills and education**
+- [x] **T14 — Build the PageSuite steps, AXA PPP, skills and education**
   - Refs: spec 4.1 defects 2 and 5, spec 6.1.1 (Skills, Education), spec 6.1.3a, spec 6.1.4, spec 6.1.9 item 2; plan 3.3 (`Role`, `Skill`, `Place`), plan 3.4 (`experience.ts`, `skills.ts`, `education.ts`)
   - Depends on: T13
   - Done when:
@@ -281,11 +281,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
-    - Owner decisions on 2026-12-07: plan 3.3 gains `Quote`, `Grade`, `Degree`, `School` and `Job.quote`. The PACE front end at AXA PPP was AngularJS, so the "Angular" skill does not light AXA PPP.
-    - Outside the Done-when list, chosen by the owner on 2026-12-07: the Projects page has placeholder sections `#jwt`, `#draughts`, `#picktime`, `#portfolio` and `#earlier`, so the skill map's links work. T15 replaces them and must keep these ids (`e2e/experience.spec.ts`, "every place links to a part of the site that exists").
-    - Differences from `experience.html`, each for a rule: the steps' h3 is "The roles" with and without JavaScript (test 2), and the instruction line takes its place on screen; a step's name is its label and its description is the role's title and dates (WCAG 2.5.3: "Tech lead" was not in "Backend Technical Lead"); a step is never narrower than its label, so "Tech lead" does not wrap at 375 px (plan 3.6, T9 note).
-    - The step tone is a formula (30, 53, 77 and 100 %), not the mock-up's 30, 50, 72 and 100 %. Unlit places are plain text, not disabled links. The quote fills the column, as the mock-up renders it.
-    - New skills come from `skills.ts`; a skill with no places shows dashed. "Mostly Java in the first two years" is the mock-up's text, not the old site's: it is in the wording table.
+    - Owner, 2026-12-07: plan 3.3 gains `Quote`, `Grade`, `Degree`, `School` and `Job.quote`; PACE was AngularJS, so "Angular" does not light AXA PPP; "Mostly Java in the first two years" waits for the owner's word (wording table).
+    - For T15: the Projects page has placeholder sections `#jwt`, `#draughts`, `#picktime`, `#portfolio` and `#earlier` (owner, 2026-12-07). Keep these ids: `e2e/experience.spec.ts` checks every skill-map link.
+    - Rule-driven differences from `experience.html`: the steps' h3 is "The roles" (test 2), a step's name is its label (WCAG 2.5.3), "Tech lead" does not wrap (plan 3.6), and unlit places are plain text.
+    - `useScrollToAddressedSection` scrolls to `#section` again after hydration, because the collapsing years and roles move it. Use it on any page that collapses content.
+    - Evidence: pull request #31.
 
 - [ ] **T15 — Build the Projects page with the JWT Validator and Draughts Game case studies**
   - Refs: spec 4.1 defects 3 and 6, spec 6.1.5, spec 6.5 item 6; plan 3.1 (projects), plan 3.2, plan 3.3 (`CaseStudy`, `Part`, `Stat`), plan 3.4 (`projects.ts`)
