@@ -281,6 +281,37 @@ test("a link to a section lands on that section once the page has loaded", async
   expect(top).toBeLessThan(200);
 });
 
+// html's scroll-padding-top in src/styles/base.css keeps a section clear of the sticky top
+// bar. A section adds no offset of its own: the mock-up's 72 px came on top of it.
+test("each block in the career timeline goes to its section, just under the top bar", async ({
+  page,
+}) => {
+  const scrollPadding = 80;
+  await page.goto(address);
+  const timeline = page.getByRole("region", { name: "Career, drawn to scale" });
+  const anchors = await timeline
+    .getByRole("link")
+    .evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href")!.slice(1)),
+    );
+  expect(anchors.length).toBeGreaterThan(0);
+
+  for (const anchor of anchors) {
+    await timeline.locator(`a[href="#${anchor}"]`).click();
+
+    await expect(page).toHaveURL(new RegExp(`#${anchor}$`));
+    await expect
+      .poll(() =>
+        page
+          .locator(`#${anchor}`)
+          .evaluate((section) =>
+            Math.round(section.getBoundingClientRect().top),
+          ),
+      )
+      .toBe(scrollPadding);
+  }
+});
+
 // Paper cannot press a step or open a list, so every role and every year's modules print.
 test("print shows every role and every year's modules, without the steps", async ({
   page,
