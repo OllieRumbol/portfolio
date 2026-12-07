@@ -51,8 +51,11 @@ describe("SkillMap (test 24)", () => {
 
     await user.click(screen.getByRole("button", { name: "Vue" }));
 
-    expect(line).toHaveTextContent("Vue: used at 1 place.");
-    expect(litPlaces()).toEqual([["Dynamic Vue Modal", "/projects/#earlier"]]);
+    expect(line).toHaveTextContent("Vue: used at 2 places.");
+    expect(litPlaces()).toEqual([
+      ["PageSuite", "#pagesuite"],
+      ["Dynamic Vue Modal", "/projects/#earlier"],
+    ]);
     expect(screen.getByRole("button", { name: "C#" })).toHaveAttribute(
       "aria-pressed",
       "false",
@@ -60,7 +63,10 @@ describe("SkillMap (test 24)", () => {
 
     await user.click(screen.getByRole("button", { name: "SQL" }));
 
-    expect(litPlaces()).toEqual([["Logistics UK", "#logistics"]]);
+    expect(litPlaces()).toEqual([
+      ["Logistics UK", "#logistics"],
+      ["University of Kent", "#education"],
+    ]);
   });
 
   it("shows every place, but an unlit place is plain text that Tab skips", async () => {

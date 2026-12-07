@@ -41,3 +41,5 @@ words:
   - LINQPad
   # A build tool, from the Projects page's case studies (src/content/projects.ts).
   - Vite
+  # A test framework, from the skill map (src/content/skills.ts).
+  - Vitest

@@ -1,7 +1,10 @@
 import { describe, expect, it } from "vitest";
+import { axaJob, logisticsJob, pageSuiteJob } from "@/content/experience";
 import { placeLinks, skills } from "@/content/skills";
+import type { Place } from "@/types/content";
 
-// The list the owner agreed on 2026-11-11 (spec section 6.1.4). The grouping and order are
+// The list the owner agreed on 2026-11-11, with the skills added on 2026-12-07 (spec section
+// 6.1.4). The grouping and order are
 // design decisions, so only the names are checked here.
 const agreedSkills = [
   "C#",
@@ -14,8 +17,12 @@ const agreedSkills = [
   "Python",
   "React",
   "React Native",
+  "Expo",
+  "Vite",
   "Angular",
+  "AngularJS",
   "Vue",
+  "jQuery",
   ".NET",
   "ASP.NET Core",
   ".NET Framework (MVC and Web Forms)",
@@ -27,7 +34,9 @@ const agreedSkills = [
   "Selenium",
   "SpecFlow",
   "Playwright",
+  "Vitest",
   "SQL Server",
+  "Dapper",
   "MongoDB",
   "Azure",
   "Azure Functions",
@@ -55,6 +64,8 @@ const removedSkills = [
   "LINQ",
   "Newtonsoft",
   ".NET 5",
+  "Create React App",
+  "C++",
 ];
 
 // Test 14: every place in the skill map exists, every agreed skill is there once, and no
@@ -78,7 +89,6 @@ describe("the skill map content (test 14)", () => {
       expect(new Set(skill.usedAt).size, skill.name).toBe(skill.usedAt.length);
     }
   });
-
   // The Experience page has these sections; the Projects page has the rest (test 3 opens
   // each link in the browser).
   it("links each place to a section of the Experience page or the Projects page", () => {
@@ -88,4 +98,27 @@ describe("the skill map content (test 14)", () => {
       );
     }
   });
+});
+
+// Each job's technology list is a short choice from the skills used at that job (spec
+// section 6.1.4, item 3). The lists use shorter names for the .NET Framework skill.
+const shortNames: Record<string, string> = {
+  ".NET Framework": ".NET Framework (MVC and Web Forms)",
+  ".NET MVC": ".NET Framework (MVC and Web Forms)",
+  "Web Forms": ".NET Framework (MVC and Web Forms)",
+};
+
+describe("each job's technology list", () => {
+  it.each([logisticsJob, pageSuiteJob, axaJob])(
+    "$name names only skills the skill map links to $name",
+    (job) => {
+      const usedHere = skills
+        .filter((skill) => skill.usedAt.includes(job.name as Place))
+        .map((skill) => skill.name);
+
+      for (const name of job.technology) {
+        expect(usedHere, name).toContain(shortNames[name] ?? name);
+      }
+    },
+  );
 });

@@ -1,9 +1,11 @@
 import type { Place, Skill } from "@/types/content";
 
-// The skills the owner agreed on 2026-11-11 (spec section 6.1.4), grouped and ordered as in
-// the skill map in experience.html, current skills first. Where each was used comes from
-// the same skill map. A skill with no places is one the owner has used, but not in work
-// shown on this site.
+// The skills the owner agreed on 2026-11-11, with the changes of 2026-12-07 (spec section
+// 6.1.4), grouped and ordered as in the skill map in experience.html, current skills first.
+// Where each was used comes from the owner, 2026-12-07, and for the projects from their
+// repositories. Each skill names its places in the map's order, the order of placeLinks
+// below. A skill with no places is one the owner has used, but not in work shown on this
+// site.
 export const skills: Skill[] = [
   {
     name: "C#",
@@ -21,37 +23,91 @@ export const skills: Skill[] = [
   {
     name: "TypeScript",
     group: "Languages",
-    usedAt: ["PageSuite", "JWT Validator", "Draughts Game"],
+    usedAt: [
+      "Logistics UK",
+      "PageSuite",
+      "JWT Validator",
+      "Draughts Game",
+      "Portfolio",
+    ],
   },
   {
     name: "JavaScript",
     group: "Languages",
-    usedAt: ["AXA PPP", "Dynamic Vue Modal"],
+    usedAt: ["Logistics UK", "PageSuite", "AXA PPP", "Dynamic Vue Modal"],
   },
-  { name: "HTML", group: "Languages", usedAt: [] },
-  { name: "CSS", group: "Languages", usedAt: [] },
-  { name: "SQL", group: "Languages", usedAt: ["Logistics UK"] },
+  {
+    name: "HTML",
+    group: "Languages",
+    usedAt: [
+      "Logistics UK",
+      "PageSuite",
+      "University of Kent",
+      "JWT Validator",
+      "Draughts Game",
+      "Portfolio",
+      "Dynamic Vue Modal",
+    ],
+  },
+  {
+    name: "CSS",
+    group: "Languages",
+    usedAt: [
+      "Logistics UK",
+      "PageSuite",
+      "University of Kent",
+      "JWT Validator",
+      "Draughts Game",
+      "Portfolio",
+      "Dynamic Vue Modal",
+    ],
+  },
+  {
+    name: "SQL",
+    group: "Languages",
+    usedAt: ["Logistics UK", "University of Kent"],
+  },
   { name: "Java", group: "Languages", usedAt: ["University of Kent"] },
   { name: "Python", group: "Languages", usedAt: [] },
   {
     name: "React",
     group: "Libraries and frameworks",
-    usedAt: ["Logistics UK", "AXA PPP", "JWT Validator", "Draughts Game"],
+    usedAt: [
+      "Logistics UK",
+      "PageSuite",
+      "AXA PPP",
+      "University of Kent",
+      "JWT Validator",
+      "Draughts Game",
+      "Portfolio",
+    ],
   },
   {
     name: "React Native",
     group: "Libraries and frameworks",
     usedAt: ["Logistics UK"],
   },
+  { name: "Expo", group: "Libraries and frameworks", usedAt: ["Logistics UK"] },
   {
-    name: "Angular",
+    name: "Vite",
     group: "Libraries and frameworks",
-    usedAt: ["Logistics UK"],
+    usedAt: ["Logistics UK", "JWT Validator", "Draughts Game", "Portfolio"],
+  },
+  { name: "Angular", group: "Libraries and frameworks", usedAt: ["PageSuite"] },
+  {
+    name: "AngularJS",
+    group: "Libraries and frameworks",
+    usedAt: ["Logistics UK", "AXA PPP"],
   },
   {
     name: "Vue",
     group: "Libraries and frameworks",
-    usedAt: ["Dynamic Vue Modal"],
+    usedAt: ["PageSuite", "Dynamic Vue Modal"],
+  },
+  {
+    name: "jQuery",
+    group: "Libraries and frameworks",
+    usedAt: ["AXA PPP", "University of Kent"],
   },
   {
     name: ".NET",
@@ -59,7 +115,6 @@ export const skills: Skill[] = [
     usedAt: [
       "Logistics UK",
       "PageSuite",
-      "AXA PPP",
       "JWT Validator",
       "Draughts Game",
       "Picktime Automation",
@@ -72,27 +127,61 @@ export const skills: Skill[] = [
     group: "Libraries and frameworks",
     usedAt: ["Logistics UK", "PageSuite", "AXA PPP"],
   },
-  { name: "Entity Framework", group: "Libraries and frameworks", usedAt: [] },
+  {
+    name: "Entity Framework",
+    group: "Libraries and frameworks",
+    usedAt: ["PageSuite"],
+  },
   { name: "Bootstrap", group: "Libraries and frameworks", usedAt: [] },
   {
     name: "MS Test",
     group: "Automated testing",
-    usedAt: ["AXA PPP", "JWT Validator", "Tree Calculator"],
+    usedAt: [
+      "AXA PPP",
+      "JWT Validator",
+      "Draughts Game",
+      "Picktime Automation",
+      "Tree Calculator",
+    ],
   },
-  { name: "xUnit", group: "Automated testing", usedAt: [] },
+  {
+    name: "xUnit",
+    group: "Automated testing",
+    usedAt: ["Logistics UK", "PageSuite"],
+  },
   { name: "NUnit", group: "Automated testing", usedAt: [] },
   { name: "Selenium", group: "Automated testing", usedAt: ["AXA PPP"] },
   { name: "SpecFlow", group: "Automated testing", usedAt: ["AXA PPP"] },
-  { name: "Playwright", group: "Automated testing", usedAt: ["JWT Validator"] },
+  {
+    name: "Playwright",
+    group: "Automated testing",
+    usedAt: ["JWT Validator", "Draughts Game", "Portfolio"],
+  },
+  {
+    name: "Vitest",
+    group: "Automated testing",
+    usedAt: ["JWT Validator", "Draughts Game", "Portfolio"],
+  },
   {
     name: "Azure",
     group: "Cloud and deployment",
-    usedAt: ["Logistics UK", "AXA PPP", "Draughts Game", "Picktime Automation"],
+    usedAt: [
+      "Logistics UK",
+      "AXA PPP",
+      "University of Kent",
+      "Draughts Game",
+      "Picktime Automation",
+    ],
   },
   {
     name: "Azure Functions",
     group: "Cloud and deployment",
-    usedAt: ["Draughts Game", "Picktime Automation"],
+    usedAt: [
+      "Logistics UK",
+      "University of Kent",
+      "Draughts Game",
+      "Picktime Automation",
+    ],
   },
   {
     name: "AWS",
@@ -119,29 +208,61 @@ export const skills: Skill[] = [
     group: "Cloud and deployment",
     usedAt: ["JWT Validator", "Draughts Game", "Portfolio"],
   },
-  { name: "IIS", group: "Cloud and deployment", usedAt: ["Logistics UK"] },
+  {
+    name: "IIS",
+    group: "Cloud and deployment",
+    usedAt: ["Logistics UK", "PageSuite"],
+  },
   {
     name: "SQL Server",
     group: "Data and architecture",
     usedAt: ["Logistics UK"],
   },
+  { name: "Dapper", group: "Data and architecture", usedAt: ["Logistics UK"] },
   { name: "MongoDB", group: "Data and architecture", usedAt: [] },
   {
     name: "Microservices",
     group: "Data and architecture",
     usedAt: ["Logistics UK"],
   },
-  { name: "Visual Studio", group: "Tools", usedAt: [] },
-  { name: "VS Code", group: "Tools", usedAt: [] },
-  { name: "Git", group: "Tools", usedAt: [] },
-  { name: "Fork", group: "Tools", usedAt: [] },
-  { name: "Postman", group: "Tools", usedAt: [] },
-  { name: "LINQPad", group: "Tools", usedAt: [] },
-  { name: "Chocolatey", group: "Tools", usedAt: [] },
+  {
+    name: "Visual Studio",
+    group: "Tools",
+    usedAt: ["Logistics UK", "PageSuite", "AXA PPP"],
+  },
+  {
+    name: "VS Code",
+    group: "Tools",
+    usedAt: ["Logistics UK", "PageSuite", "AXA PPP"],
+  },
+  {
+    name: "Git",
+    group: "Tools",
+    usedAt: [
+      "Logistics UK",
+      "PageSuite",
+      "AXA PPP",
+      "JWT Validator",
+      "Draughts Game",
+      "Picktime Automation",
+      "Portfolio",
+      "Tree Calculator",
+      "Dynamic Vue Modal",
+    ],
+  },
+  { name: "Fork", group: "Tools", usedAt: ["Logistics UK", "PageSuite"] },
+  {
+    name: "Postman",
+    group: "Tools",
+    usedAt: ["Logistics UK", "PageSuite", "AXA PPP"],
+  },
+  { name: "LINQPad", group: "Tools", usedAt: ["PageSuite"] },
+  { name: "Chocolatey", group: "Tools", usedAt: ["PageSuite", "AXA PPP"] },
   {
     name: "Claude Code",
     group: "Tools",
     usedAt: [
+      "Logistics UK",
       "JWT Validator",
       "Draughts Game",
       "Picktime Automation",

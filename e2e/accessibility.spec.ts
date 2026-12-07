@@ -124,7 +124,7 @@ for (const theme of themes) {
       test("/portfolio/experience/: axe finds no serious or critical issue in any role step or skill (test 9)", async ({
         page,
       }) => {
-        // 33 axe runs, one for each step and skill, take longer than the 30 s default
+        // More than 40 axe runs, one for each step and skill, take longer than the 30 s default
         // when every test runs at once.
         test.slow();
         await page.goto("experience/");

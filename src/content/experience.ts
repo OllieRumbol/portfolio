@@ -158,12 +158,12 @@ export const logisticsJob: Job = {
     "SQL Server",
     "React",
     "React Native",
-    "Angular",
+    "AngularJS",
     "Web Forms",
   ],
   lead: "Logistics UK is a trade association that represents and supports the UK logistics and freight sector. I design, build and maintain Vision, its platform for driver and fleet compliance, and other core products across the business.",
   story: [
-    "I have delivered dozens of projects at Logistics UK. Some are new products that bring new revenue to the business; others move older systems onto newer ones. Teams are small, normally two developers, so I work across the whole stack: C# microservices and SQL Server, React websites and React Native apps, and older Angular and Web Forms projects.",
+    "I have delivered dozens of projects at Logistics UK. Some are new products that bring new revenue to the business; others move older systems onto newer ones. Teams are small, normally two developers, so I work across the whole stack: C# microservices and SQL Server, React websites and React Native apps, and older AngularJS and Web Forms projects.",
   ],
   list: {
     heading: "Beyond the code",

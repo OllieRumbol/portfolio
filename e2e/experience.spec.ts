@@ -226,7 +226,7 @@ test.describe("the skill map", () => {
 
     await expect(skills.getByRole("link")).toHaveCount(1);
     await skills.getByRole("button", { name: "Vue" }).click();
-    await expect(skills.getByRole("link")).toHaveCount(1);
+    await expect(skills.getByRole("link")).toHaveCount(2);
 
     await skills.getByRole("link", { name: "Dynamic Vue Modal" }).click();
 
