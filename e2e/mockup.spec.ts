@@ -366,3 +366,92 @@ test("the Experience page's timeline and Logistics UK section match experience.h
 
   expect(differences).toEqual([]);
 });
+
+// T14: the PageSuite steps, AXA PPP, the skill map and the education cards.
+test("the Experience page's PageSuite, AXA PPP, skills and education match experience.html (test 12)", async ({
+  page,
+}) => {
+  const experienceParts: Part[] = [
+    {
+      measure: "grid columns",
+      name: "PageSuite",
+      mockup: "#pagesuite",
+      page: "#pagesuite",
+    },
+    {
+      measure: "card radius",
+      name: "Steps",
+      mockup: ".ex-climb",
+      page: "#pagesuite div:has(> [role=group])",
+    },
+    {
+      measure: "content width",
+      name: "Steps",
+      mockup: ".ex-climb",
+      page: "#pagesuite div:has(> [role=group])",
+    },
+    {
+      measure: "grid columns",
+      name: "AXA PPP",
+      mockup: "#axa",
+      page: "#axa",
+    },
+    {
+      measure: "title size",
+      name: "Skills",
+      mockup: "#skills > h2",
+      page: "#skills > h2",
+    },
+    {
+      measure: "card radius",
+      name: "Places",
+      mockup: ".ex-where",
+      page: "#skills div:has(> [aria-live])",
+    },
+    {
+      measure: "grid columns",
+      name: "Skill groups",
+      mockup: ".ex-groups",
+      page: "#skills div:has(> div > h3)",
+    },
+    {
+      measure: "card radius",
+      name: "Skill group",
+      mockup: ".ex-group",
+      page: "#skills div:has(> h3)",
+    },
+    {
+      measure: "title size",
+      name: "Education",
+      mockup: "#education > h2",
+      page: "#education > h2",
+    },
+    {
+      measure: "grid columns",
+      name: "Education",
+      mockup: ".ex-edu",
+      page: "#education > div",
+    },
+    {
+      measure: "card radius",
+      name: "Degree",
+      mockup: ".ex-card",
+      page: "#education article",
+    },
+    {
+      measure: "grid columns",
+      name: "Grade chart",
+      mockup: ".ex-grades",
+      page: "#education [role=img]",
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "experience/",
+    mockupAddress("experience.html"),
+    experienceParts,
+  );
+
+  expect(differences).toEqual([]);
+});

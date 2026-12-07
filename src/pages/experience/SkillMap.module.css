@@ -1,0 +1,149 @@
+/* From .ex-where, .ex-places, .ex-groups, .ex-skills and .ex-key in
+   docs/design/mockups/experience.html. The places stay in view while the reader scrolls
+   through the skills. */
+.where {
+  position: sticky;
+  top: 76px;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.line {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.line b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.places {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lit,
+.unlit {
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.unlit {
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.lit {
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.lit:hover {
+  text-decoration: underline;
+}
+
+.groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.group {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.group h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.skills button,
+.skills span {
+  padding: 6px 11px;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.skills button {
+  border: 1px solid var(--line);
+  background: var(--raised);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.skills button:hover {
+  border-color: var(--green);
+}
+
+.skills button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.skills span {
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+.key {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.key span {
+  display: inline-block;
+  margin-right: 4px;
+  padding: 2px 8px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+}
+
+@media (max-width: 1000px) {
+  .groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .groups {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* On paper the places do not need to stay in view. */
+@media print {
+  .where {
+    position: static;
+    backdrop-filter: none;
+  }
+}

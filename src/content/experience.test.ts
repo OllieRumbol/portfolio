@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { degree } from "@/content/education";
 import {
+  axaJob,
   careerBlocks,
   logisticsJob,
   logisticsYears,
+  pageSuiteJob,
   pageSuiteRoles,
 } from "@/content/experience";
+import { testimonials } from "@/content/testimonials";
 import { blockDates, monthIndex } from "@/lib/months";
 import type { Month } from "@/types/content";
 
@@ -69,15 +73,18 @@ describe("the career dates (test 15)", () => {
     }
   });
 
-  it("gives Logistics UK the same dates in its facts as on the timeline", () => {
-    const block = careerBlocks.find(
-      (candidate) => candidate.anchor === logisticsJob.anchor,
-    );
-    const dates = logisticsJob.facts.find((fact) => fact.term === "Dates");
+  it.each([logisticsJob, pageSuiteJob, axaJob])(
+    "gives $name the same dates in its facts as on the timeline",
+    (job) => {
+      const block = careerBlocks.find(
+        (candidate) => candidate.anchor === job.anchor,
+      );
+      const dates = job.facts.find((fact) => fact.term === "Dates");
 
-    expect(block).toBeDefined();
-    expect(dates?.detail).toBe(block && blockDates(block));
-  });
+      expect(block).toBeDefined();
+      expect(dates?.detail).toBe(block && blockDates(block));
+    },
+  );
 });
 
 // Test 16: the Logistics UK years match spec section 6.1.3, and the 2026 projects have the
@@ -133,5 +140,48 @@ describe("the Logistics UK years (test 16)", () => {
     ];
 
     expect(texts.filter((text) => /\d/.test(text))).toEqual([]);
+  });
+});
+
+// The PageSuite quote and the AXA PPP grade repeat content from elsewhere, so they must
+// match it (spec section 6.1.2, rule 4: no invented content).
+describe("the content repeated from elsewhere", () => {
+  it("quotes Jonathon Wigmore word for word, with his role and company", () => {
+    const quote = pageSuiteJob.quote;
+    const source = testimonials.find(
+      (testimonial) => testimonial.name === quote?.name,
+    );
+
+    expect(source).toBeDefined();
+    expect(source?.paragraphs.join(" ")).toContain(quote?.text);
+    expect(quote?.role).toBe(source?.role);
+    expect(quote?.company).toBe(source?.company);
+  });
+
+  it("gives AXA PPP the industry year's mark from the degree", () => {
+    const placement = degree.grades.find((grade) => grade.placement);
+    const fact = axaJob.facts.find((candidate) => candidate.term === "Grade");
+
+    expect(placement?.mark).toBe(81);
+    expect(fact?.detail).toBe(`${placement?.mark}% for the industry year`);
+  });
+});
+
+// Spec section 6.1.9, item 2: the degree, the grade and the university come first.
+describe("the education content", () => {
+  it("names the degree with its grade, then the university", () => {
+    expect(degree.title).toBe("1st Class BSc in Computer Science");
+    expect(degree.about).toMatch(/^University of Kent, 2016 – 2020/);
+  });
+
+  it("has the four years in order, with the industry year as the placement", () => {
+    expect(
+      degree.grades.map((grade) => [grade.year, grade.mark, !!grade.placement]),
+    ).toEqual([
+      ["First year", 72, false],
+      ["Second year", 74, false],
+      ["Industry year", 81, true],
+      ["Final year", 73, false],
+    ]);
   });
 });

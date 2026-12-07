@@ -65,7 +65,29 @@ export type Job = {
   story: string[];
   // "Beyond the code", or the teams at AXA PPP.
   list?: { heading: string; items: Highlight[] };
+  // A line from a testimonial, under the story.
+  quote?: Quote;
 };
+
+// Words from a testimonial, exactly as in testimonials.ts, with who said them.
+export type Quote = {
+  text: string;
+  name: string;
+  role: string;
+  company: string;
+};
+
+// One year of the degree, with its mark in per cent. The industry year is a placement.
+export type Grade = {
+  year: string;
+  mark: number;
+  modules: string[];
+  placement?: boolean;
+};
+
+export type Degree = { title: string; about: string; grades: Grade[] };
+
+export type School = { name: string; about: string; results: Highlight[] };
 
 export type YearProject = {
   name: string;
