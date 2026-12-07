@@ -303,6 +303,12 @@ Base branch: release/redesign
     - Differences from `projects-v3.html`: the drawing is a `figure` with a `figcaption`, not an `aside` named "Drawing"; Replay replays the drawing only, and shows only when the drawing can play; the lane labels and the time limit can be read by a screen reader; the inner heading is an h5; the problems have 2 sentences and each part 1 (spec 6.1.5).
     - Sizes: the case study sets `--check-size` (JWT drawing) and `--board-cell` (Draughts board, `min(32px, 100cqi / 8)`), which fixes the T9 fault at 360 px. `usePlayOnView` gains `replay`.
     - Rule-driven differences from the mock-up (review round): the JWT token keeps full opacity (`--token-opacity: 1`), because at 0.5 it fails colour contrast (test 9); the phone lane labels wrap at 96 px (test 8); the caption keeps room for Replay, so the page does not move on load.
+    - Owner, 2026-12-07: the index tiles reuse the kicker, so the JWT tile says "NuGet library and documentation site", not the mock-up's "NuGet library and site".
+    - Owner, 2026-12-07: "The search" keeps the README facts: Easy takes a capture when it can, and Normal and Hard stop at "their limit" (Normal has a depth limit too), not "their time limit".
+    - Owner, 2026-12-07: the JWT result is "4 versions listed on NuGet", not "versions published" (6 were published; 1.0.0 and 2.0.0-beta.1 are unlisted).
+    - Owner, 2026-12-07: the Draughts counted line gives the dates and the source: "The 3× comes from its specification, measured on 4 November 2026 ...".
+    - Owner, 2026-12-07: the JWT case study links the site's repository too ("Site code"), as spec 6.1.5 item 2 asks; the mock-up left it out.
+    - Owner, 2026-12-07: the result tiles keep four columns from 760 px, as in the mock-up, though they are narrow at 980 to 1200 px.
     - Until T16 the index shows two tiles while the intro says "Four projects", so do not release between T15 and T16. The Experience page also adds `scroll-margin-top: 72px` to the global 80 px scroll padding: a follow-up, outside T15.
     - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing in the specimen (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 

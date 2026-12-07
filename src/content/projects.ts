@@ -77,6 +77,10 @@ export const caseStudies: CaseStudy[] = [
         label: "Library code",
         href: "https://github.com/OllieRumbol/ID_Token-JWT_Validator",
       },
+      {
+        label: "Site code",
+        href: "https://github.com/OllieRumbol/JWTValidator",
+      },
     ],
     drawing: "jwt",
     drawingLabel:
@@ -140,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     countedOn:
-      "From the function's self-play tool, on 13 November 2026. The 3× was measured on 4 November 2026, on the same machine at the same depth.",
+      "From the function's self-play tool, on 13 November 2026. The 3× comes from its specification, measured on 4 November 2026 on the same machine at the same depth.",
     technology: [
       "C#",
       ".NET 10",
