@@ -83,6 +83,28 @@ for (const theme of themes) {
     test.describe(`accessibility, in ${theme}, at ${name} width`, () => {
       test.use({ colorScheme: theme, viewport });
 
+      // axe skips a hidden tab panel, so each year tab on the Experience page is chosen in
+      // turn and checked as it shows (T13: the page checks pass in every tab state).
+      test("/portfolio/experience/: axe finds no serious or critical issue in any year tab (test 9)", async ({
+        page,
+      }) => {
+        await page.goto("experience/");
+        await page.waitForLoadState("networkidle");
+        const tabs = page.locator("#logistics").getByRole("tab");
+        await expect(tabs.first()).toBeVisible();
+
+        const issues: string[] = [];
+        for (const tab of await tabs.all()) {
+          const year = await tab.textContent();
+          await tab.click();
+          await expect(tab).toHaveAttribute("aria-selected", "true");
+          const found = await seriousIssues(page, "#logistics");
+          issues.push(...found.map((issue) => `${year}: ${issue}`));
+        }
+
+        expect(issues).toEqual([]);
+      });
+
       for (const address of everyAddress) {
         test(`/portfolio/${address}: axe finds no serious or critical issue (test 9)`, async ({
           page,

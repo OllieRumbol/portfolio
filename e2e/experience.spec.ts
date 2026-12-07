@@ -67,7 +67,11 @@ test.describe("the Logistics UK years", () => {
     ).toBeVisible();
 
     await page.keyboard.press("ArrowRight");
-    await expect(tabs.getByRole("tab", { name: "Earlier" })).toBeFocused();
+    const earlier = tabs.getByRole("tab", { name: "Earlier" });
+    await expect(earlier).toBeFocused();
+    // The arrow keys reach this tab, not Tab, so test 11 does not check its focus ring.
+    await expect(earlier).toHaveCSS("outline-style", "solid");
+    await expect(earlier).toHaveCSS("outline-width", "2px");
     await expect(
       page.getByRole("tabpanel").getByText("A new brochureware site"),
     ).toBeVisible();

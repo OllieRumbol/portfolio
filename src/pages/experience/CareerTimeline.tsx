@@ -25,7 +25,7 @@ export function CareerTimeline({ blocks }: { blocks: CareerBlock[] }) {
         {blocks.map((block) => (
           <li key={block.anchor} style={sized(blockMonths(block, today))}>
             <a
-              className={`${styles.block} ${styles[block.kind]}`}
+              className={`${styles.block} ${styles[block.kind] ?? ""}`}
               href={`#${block.anchor}`}
             >
               <strong>{block.title}</strong>

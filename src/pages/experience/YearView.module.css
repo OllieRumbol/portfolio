@@ -36,9 +36,11 @@
   background: var(--surface);
 }
 
-/* Before the script runs, every year shows, one after another, each with its label. */
-.year + .year {
-  margin-top: 14px;
+/* Before the script runs, every year shows, one after another, each with its label. A
+   gap, not a margin, so a hidden panel adds no space above the one that shows. */
+.panels {
+  display: grid;
+  gap: 14px;
 }
 
 .label {

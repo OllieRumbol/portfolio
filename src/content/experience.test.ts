@@ -39,6 +39,19 @@ describe("the career dates (test 15)", () => {
     }
   });
 
+  it("has the four PageSuite roles with the spec's dates", () => {
+    expect(
+      pageSuiteRoles.map(
+        (role) => `${role.title}: ${role.start} to ${role.end}`,
+      ),
+    ).toEqual([
+      "Junior Backend Developer: 2020-06 to 2021-05",
+      "Backend Developer: 2021-06 to 2021-12",
+      "Backend Technical Lead: 2022-01 to 2022-04",
+      "Backend Team Lead: 2022-05 to 2023-03",
+    ]);
+  });
+
   it("has the four PageSuite roles end to end, from June 2020 to March 2023", () => {
     const pageSuite = careerBlocks.find(
       (block) => block.anchor === "pagesuite",

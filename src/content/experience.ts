@@ -208,7 +208,7 @@ export const logisticsYears: Year[] = [
       },
       {
         name: "Many other projects",
-        text: "Work across Vision and other products, alongside the brochureware site.",
+        text: "Many projects across Vision and other products, alongside the brochureware site.",
         note: "2023",
       },
     ],

@@ -25,9 +25,10 @@ function nextIndex(key: string, index: number, count: number) {
 }
 
 // One year of projects: its heading, the chart if it has months, and a card for each
-// project.
+// project. "Earlier" spans several years, so it has no chart.
 function YearPanel({ year }: { year: Year }) {
-  const charted = year.projects.some((project) => project.months);
+  const charted =
+    year.year !== "earlier" && year.projects.some((project) => project.months);
 
   return (
     <>
@@ -100,22 +101,26 @@ export function YearView({ years }: { years: Year[] }) {
           })}
         </div>
       )}
-      {years.map((year) => (
-        <div
-          key={year.year}
-          id={panelId(year)}
-          className={styles.year}
-          role={hydrated ? "tabpanel" : undefined}
-          aria-labelledby={hydrated ? tabId(year) : undefined}
-          tabIndex={hydrated ? 0 : undefined}
-          hidden={hydrated && year.year !== chosen}
-        >
-          <h4 className={`${styles.label} ${hydrated ? styles.printOnly : ""}`}>
-            {yearName(year)}
-          </h4>
-          <YearPanel year={year} />
-        </div>
-      ))}
+      <div className={styles.panels}>
+        {years.map((year) => (
+          <div
+            key={year.year}
+            id={panelId(year)}
+            className={styles.year}
+            role={hydrated ? "tabpanel" : undefined}
+            aria-labelledby={hydrated ? tabId(year) : undefined}
+            tabIndex={hydrated ? 0 : undefined}
+            hidden={hydrated && year.year !== chosen}
+          >
+            <h4
+              className={`${styles.label} ${hydrated ? styles.printOnly : ""}`}
+            >
+              {yearName(year)}
+            </h4>
+            <YearPanel year={year} />
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
