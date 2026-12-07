@@ -234,8 +234,11 @@ test.describe("the skill map", () => {
     const key = page.locator("#skills p", { hasText: "Dashed" });
     await expect(places).toBeVisible();
 
+    // The key 150 px from the top, just under the top bar, where a stuck panel would
+    // cover it.
     await key.evaluate((line) => {
-      line.scrollIntoView({ block: "center", behavior: "instant" });
+      line.scrollIntoView({ block: "start", behavior: "instant" });
+      window.scrollBy({ top: -150, behavior: "instant" });
     });
 
     const placesBottom = await places.evaluate(
