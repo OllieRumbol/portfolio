@@ -93,7 +93,7 @@ describe("the Logistics UK years (test 16)", () => {
       "2026: PCN microservice, Restricted access, White labelling, Bulk imports, Inspections migration",
       "2025: Licence check, Grey fleet check",
       "2024: Unknown driver alert, Asset management migration",
-      "earlier: A new brochureware site, Many other projects",
+      "earlier: A new marketing site for Vision, Many other projects",
     ]);
   });
 

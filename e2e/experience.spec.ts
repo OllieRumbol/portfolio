@@ -73,7 +73,7 @@ test.describe("the Logistics UK years", () => {
     await expect(earlier).toHaveCSS("outline-style", "solid");
     await expect(earlier).toHaveCSS("outline-width", "2px");
     await expect(
-      page.getByRole("tabpanel").getByText("A new brochureware site"),
+      page.getByRole("tabpanel").getByText("A new marketing site for Vision"),
     ).toBeVisible();
   });
 

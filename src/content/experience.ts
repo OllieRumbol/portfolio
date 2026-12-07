@@ -103,18 +103,18 @@ export const logisticsJob: Job = {
   ],
   lead: "Logistics UK is a trade association that represents and supports the UK logistics and freight sector. I design, build and maintain Vision, its platform for driver and fleet compliance, and other core products across the business.",
   story: [
-    "Most of my time is project work, and I have delivered dozens of projects there: moving older systems onto newer ones, and building new products that bring new revenue to the business. As a full stack developer I work across all of it, from C# microservices and SQL Server to React websites, React Native apps and older Angular and Web Forms projects.",
+    "I have delivered dozens of projects at Logistics UK. Some are new products that bring new revenue to the business; others move older systems onto newer ones. Teams are small, normally two developers, so I work across the whole stack: C# microservices and SQL Server, React websites and React Native apps, and older Angular and Web Forms projects.",
   ],
   list: {
     heading: "Beyond the code",
     items: [
       {
         lead: "Introduced Dapper",
-        text: " to the business, to replace manual mapping of data.",
+        text: " to the business: a simple data-mapping library that replaces hand-written mapping code.",
       },
       {
         lead: "Scrum master",
-        text: " in the second half of 2024, before the teams were reorganised for the licence check.",
+        text: " in the second half of 2024.",
       },
       {
         lead: "Mentor",
@@ -140,17 +140,17 @@ export const logisticsYears: Year[] = [
       },
       {
         name: "Restricted access",
-        text: "Not everyone in the business needs access to Vision, so access is now restricted.",
+        text: "Access to Vision is now limited to the people in the business who need it.",
         months: { start: 3, end: 4 },
       },
       {
         name: "White labelling",
-        text: "Partners can sell Vision on Logistics UK’s behalf, and resellers can sell it under their own brand and manage their own accounts.",
+        text: "A new way to sell Vision: partners sell it on Logistics UK’s behalf, and resellers sell it under their own brand and manage their own accounts.",
         months: { start: 4, end: 6 },
       },
       {
         name: "Bulk imports",
-        text: "Importing very large spreadsheets of data into three or four microservices. Some imports were upgraded, and some were new.",
+        text: "Importing very large spreadsheets of data into several microservices: upgrades to existing imports, and new ones.",
         note: "More still to do",
         months: { start: 6, end: 9, ongoing: true },
       },
@@ -202,13 +202,13 @@ export const logisticsYears: Year[] = [
     aside: "In summary",
     projects: [
       {
-        name: "A new brochureware site",
+        name: "A new marketing site for Vision",
         text: "Built from scratch, on top of an older Web Forms project. It is public at vision.logistics.org.uk.",
         note: "2023",
       },
       {
         name: "Many other projects",
-        text: "Many projects across Vision and other products, alongside the brochureware site.",
+        text: "Many projects across Vision and other products, alongside the marketing site.",
         note: "2023",
       },
     ],
