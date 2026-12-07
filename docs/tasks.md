@@ -287,7 +287,7 @@ Base branch: release/redesign
     - `useScrollToAddressedSection` scrolls to `#section` again after hydration, because the collapsing years and roles move it. Use it on any page that collapses content.
     - Evidence: pull request #31.
 
-- [ ] **T15 — Build the Projects page with the JWT Validator and Draughts Game case studies**
+- [x] **T15 — Build the Projects page with the JWT Validator and Draughts Game case studies**
   - Refs: spec 4.1 defects 3 and 6, spec 6.1.5, spec 6.5 item 6; plan 3.1 (projects), plan 3.2, plan 3.3 (`CaseStudy`, `Part`, `Stat`), plan 3.4 (`projects.ts`)
   - Depends on: T11
   - Done when:
@@ -298,19 +298,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
-    - Owner, 2026-12-07: plan 3.3 changes approved: `CaseStudy.note` is `{ text, link }`, `also` is a `Highlight`, and `CaseStudy` gains `drawingLabel` and `caption`; `Part.inner` gains `tags` and `timeLimit`.
-    - Content: text in `backticks` shows as code (`CodeText`). The numbers were counted again on 7 December 2026: 3,380 downloads (the mock-up had 3,340) and 38 test methods (the mock-up had 44). Owner, 2026-12-07: the Draughts 92% is a score, with a draw as half a win (84 wins, 16 draws), so spec 6.1.5 now says "scored 92%", not "beat ... in 92%".
-    - Differences from `projects-v3.html`: the drawing is a `figure` with a `figcaption`, not an `aside` named "Drawing"; Replay replays the drawing only, and shows only when the drawing can play; the lane labels and the time limit can be read by a screen reader; the inner heading is an h5; the problems have 2 sentences and each part 1 (spec 6.1.5).
-    - Sizes: the case study sets `--check-size` (JWT drawing) and `--board-cell` (Draughts board, `min(32px, 100cqi / 8)`), which fixes the T9 fault at 360 px. `usePlayOnView` gains `replay`.
-    - Rule-driven differences from the mock-up (review round): the JWT token keeps full opacity (`--token-opacity: 1`), because at 0.5 it fails colour contrast (test 9); the phone lane labels wrap at 96 px (test 8); the caption keeps room for Replay, so the page does not move on load.
-    - Owner, 2026-12-07: the index tiles reuse the kicker, so the JWT tile says "NuGet library and documentation site", not the mock-up's "NuGet library and site".
-    - Owner, 2026-12-07: "The search" keeps the README facts: Easy takes a capture when it can, and Normal and Hard stop at "their limit" (Normal has a depth limit too), not "their time limit".
-    - Owner, 2026-12-07: the JWT result is "4 versions listed on NuGet", not "versions published" (6 were published; 1.0.0 and 2.0.0-beta.1 are unlisted).
-    - Owner, 2026-12-07: the Draughts counted line gives the dates and the source: "The 3× comes from its specification, measured on 4 November 2026 ...".
-    - Owner, 2026-12-07: the JWT case study links the site's repository too ("Site code"), as spec 6.1.5 item 2 asks; the mock-up left it out.
-    - Owner, 2026-12-07: the result tiles keep four columns from 760 px, as in the mock-up, though they are narrow at 980 to 1200 px.
-    - Until T16 the index shows two tiles while the intro says "Four projects", so do not release between T15 and T16. The Experience page also adds `scroll-margin-top: 72px` to the global 80 px scroll padding: a follow-up, outside T15.
-    - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing in the specimen (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
+    - Evidence: pull request #32. Owner, 2026-12-07: plan 3.3 (`CaseStudy.note`, `also`, `drawingLabel`, `caption`; `Part.inner.tags` and `timeLimit`) and spec 6.1.5 (the 92% is a score) changed. The wording choices are in the pull request.
+    - The numbers were counted again on 7 December 2026: 3,380 downloads, 38 test methods, 4 versions listed on NuGet.
+    - A page sizes the drawings with `--check-size`, `--board-cell` and `--token-opacity`. `usePlayOnView` gains `replay`. On this page the global 80 px scroll padding is the only offset.
+    - Do not release between T15 and T16: the index shows two tiles, and the intro says "Four projects". Outside T15: the Experience page adds `scroll-margin-top: 72px` to the global 80 px.
+    - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 
 - [ ] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**
   - Refs: spec 6.1.5; plan 3.1 (`EarlierProjects`, `PortfolioBuild`, `ExpressionTree`, `VueModal`), plan 3.4 (`projects.ts`, missing content)
