@@ -131,6 +131,16 @@ export type CareerBlock = {
 
 export type Role = { title: string; shortTitle: string; start: Month; end: Month; text: string };
 
+export type Fact = { term: string; detail: string };         // a row of an employer's facts card
+export type Highlight = { lead: string; text: string };      // a list item that starts in bold: "Introduced Dapper"
+export type Job = {                                           // an employer's section of the Experience page
+  anchor: string;                                             // the same as its CareerBlock
+  kicker: string; name: string;
+  facts: Fact[]; technology: string[];
+  lead: string; story: string[];
+  list?: { heading: string; items: Highlight[] };             // "Beyond the code", or AXA PPP's teams
+};
+
 export type YearProject = {
   name: string; text: string; note?: string;
   months?: { start: number; end: number; ongoing?: boolean; phases?: number };  // 2026 chart only, approximate

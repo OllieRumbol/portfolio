@@ -29,7 +29,9 @@ async function seriousIssues(page: Page, include?: string) {
 }
 
 // Marks every element the keyboard should reach: each visible link, button and form
-// field that is not disabled or inside an inert part of the page. Returns how many.
+// field that is not disabled or inside an inert part of the page. Returns how many. A tab
+// that is not chosen is left out: in the WAI-ARIA tabs pattern, Tab reaches the chosen
+// tab and the arrow keys reach the others (e2e/experience.spec.ts tests those).
 async function markKeyboardTargets(page: Page) {
   return page.evaluate(() => {
     const selector =
@@ -39,6 +41,7 @@ async function markKeyboardTargets(page: Page) {
     ].filter(
       (element) =>
         !element.matches(":disabled") &&
+        !element.matches("[role='tab'][tabindex='-1']") &&
         element.closest("[inert]") === null &&
         element.checkVisibility({ visibilityProperty: true }),
     );
@@ -79,6 +82,28 @@ for (const theme of themes) {
   for (const { name, viewport } of widths) {
     test.describe(`accessibility, in ${theme}, at ${name} width`, () => {
       test.use({ colorScheme: theme, viewport });
+
+      // axe skips a hidden tab panel, so each year tab on the Experience page is chosen in
+      // turn and checked as it shows (T13: the page checks pass in every tab state).
+      test("/portfolio/experience/: axe finds no serious or critical issue in any year tab (test 9)", async ({
+        page,
+      }) => {
+        await page.goto("experience/");
+        await page.waitForLoadState("networkidle");
+        const tabs = page.locator("#logistics").getByRole("tab");
+        await expect(tabs.first()).toBeVisible();
+
+        const issues: string[] = [];
+        for (const tab of await tabs.all()) {
+          const year = await tab.textContent();
+          await tab.click();
+          await expect(tab).toHaveAttribute("aria-selected", "true");
+          const found = await seriousIssues(page, "#logistics");
+          issues.push(...found.map((issue) => `${year}: ${issue}`));
+        }
+
+        expect(issues).toEqual([]);
+      });
 
       for (const address of everyAddress) {
         test(`/portfolio/${address}: axe finds no serious or critical issue (test 9)`, async ({

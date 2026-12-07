@@ -112,7 +112,7 @@ a {
     background-image: none;
   }
 
-  /* The top bar and the theme toggle are of no use on paper. */
+  /* The top bar, the theme toggle and the year tabs are of no use on paper. */
   [data-print="hide"] {
     display: none !important;
   }

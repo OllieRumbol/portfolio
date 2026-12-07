@@ -253,7 +253,7 @@ Base branch: release/redesign
     - Test 8 now opens every `details` and presses each `aria-pressed` button, for T13 and T14 too.
     - Evidence: pull request #29.
 
-- [ ] **T13 — Build the Experience career timeline and Logistics UK years**
+- [x] **T13 — Build the Experience career timeline and Logistics UK years**
   - Refs: spec 4.1 defects 1 and 2, spec 6.1.3, spec 6.1.3a, spec 6.5 item 6; plan 3.1 (experience), plan 3.3 (`CareerBlock`, `Year`, `YearProject`), plan 3.4 (`experience.ts`), plan 3.5 ("Now" on the timelines)
   - Depends on: T6, T7, T8, T9
   - Done when:
@@ -264,6 +264,11 @@ Base branch: release/redesign
     - The pull request has the wording table.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Types `Job`, `Fact` and `Highlight` added to plan 3.3; no `YearProject.link`, so the brochureware card names vision.logistics.org.uk in plain text (owner, option B, 2026-12-07).
+    - The years use the WAI-ARIA tabs pattern, which plan 3.5, the print rule in `base.css` and test 8 expect; the mock-up has a group of buttons. Each year keeps a label for no-JS and print. The tabs do not print (`data-print="hide"`).
+    - The timeline is exactly to scale (the mock-up adds block padding); year marks keep a 0.06 gap (`lib/timeline.ts`). The 2026 chart shows "Now" only while the reader's month is in 2026.
+    - For T14: `JobSection` in `ExperiencePage.tsx` takes a `Job` and children, for PageSuite and AXA PPP. The pagesuite, axa and education sections are placeholders.
+    - Evidence: pull request #30.
 
 - [ ] **T14 — Build the PageSuite steps, AXA PPP, skills and education**
   - Refs: spec 4.1 defects 2 and 5, spec 6.1.1 (Skills, Education), spec 6.1.3a, spec 6.1.4, spec 6.1.9 item 2; plan 3.3 (`Role`, `Skill`, `Place`), plan 3.4 (`experience.ts`, `skills.ts`, `education.ts`)
@@ -361,6 +366,7 @@ Base branch: release/redesign
     - Every test in plan section 7.2, except 22, passes on the release branch.
   - Verify: `npm ci && npm run typecheck && npm run lint && npm run format:check && npm run spell && npm test && npm run build && npm run e2e && npm run lighthouse && npm run release-check && npm outdated`
   - Notes:
+    - From T13 (owner, 2026-12-07): finish the Logistics UK wording with the owner's answers, listed in pull request #30: his role in each project, who uses each product, whether the deadlines were met, what the AI does in the PCN microservice, which old systems were switched off, whether Dapper is the standard, and his proudest project. A measured result needs a spec 6.1.3 change first.
 
 ## Phase 5 — Release
 

@@ -92,7 +92,7 @@ export function CareerStrip({ blocks, pageSuiteRoles }: CareerStripProps) {
           return (
             <li key={block.anchor} style={sized(blockMonths(block, today))}>
               <RouterLink
-                className={`${styles.block} ${styles[block.kind]}`}
+                className={`${styles.block} ${styles[block.kind] ?? ""}`}
                 to={`/experience/#${block.anchor}`}
               >
                 <strong>{block.title}</strong>
