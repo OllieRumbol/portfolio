@@ -6,7 +6,11 @@ export const sitePages = [
   { address: "", heading: "Oliver Bourne", text: pages.home },
   { address: "experience/", heading: "Experience", text: pages.experience },
   { address: "projects/", heading: "Projects", text: pages.projects },
-  { address: "claude/", heading: "Claude", text: pages.claude },
+  {
+    address: "claude/",
+    heading: "How I work with Claude",
+    text: pages.claude,
+  },
 ];
 
 // Every page and an unknown address, which serves 404.html.

@@ -571,3 +571,84 @@ test("the Projects page matches projects-v3.html (test 12)", async ({
 
   expect(differences).toEqual([]);
 });
+
+// T17: the Claude page title, the loop, the setup parts, the pace and the closing contact.
+// T18 adds the results.
+test("the Claude page's loop and setup parts match claude.html (test 12)", async ({
+  page,
+}) => {
+  const loop = 'section[aria-label="The way of working"]';
+  const setup = "main section:has(article)";
+  const claudeParts: Part[] = [
+    {
+      measure: "title size",
+      name: "How I work with Claude",
+      mockup: ".cl-head h1",
+      page: "h1",
+    },
+    {
+      measure: "grid columns",
+      name: "Page head",
+      mockup: ".cl-head",
+      page: "main > header",
+    },
+    {
+      measure: "content width",
+      name: "Loop",
+      mockup: ".cl-loop",
+      page: loop,
+    },
+    { measure: "card radius", name: "Loop", mockup: ".cl-loop", page: loop },
+    {
+      measure: "grid columns",
+      name: "Loop steps",
+      mockup: ".cl-steps",
+      page: `${loop} ol`,
+    },
+    {
+      measure: "card radius",
+      name: "Loop step",
+      mockup: ".cl-step",
+      page: `${loop} li`,
+    },
+    {
+      measure: "title size",
+      name: "The setup, part by part",
+      mockup: ".cl-band > h2",
+      page: `${setup} > h2`,
+    },
+    {
+      measure: "grid columns",
+      name: "Setup parts",
+      mockup: ".cl-parts",
+      page: `${setup} > div`,
+    },
+    {
+      measure: "card radius",
+      name: "Setup part",
+      mockup: ".cl-part",
+      page: `${setup} article`,
+    },
+    {
+      measure: "title size",
+      name: "Pace",
+      mockup: ".cl-pace p",
+      page: "main > section:has(+ section:last-child) p",
+    },
+    {
+      measure: "title size",
+      name: "Closing contact",
+      mockup: ".cta h2",
+      page: "main > section:last-child h2",
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "claude/",
+    mockupAddress("claude.html"),
+    claudeParts,
+  );
+
+  expect(differences).toEqual([]);
+});

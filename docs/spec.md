@@ -310,8 +310,8 @@ The details SHALL cover every part of the setup, so that the section shows the f
 | Planning skills | Specification, plan and tasks are written and approved before code. A separate review checks the three documents together. |
 | Task skill | One task at a time, each on its own branch and pull request. This skill came from a retrospective. |
 | Retrospective skill | The setup changes after each project, from evidence. This is the part that improved the process most. |
-| Agents | Independent reviews that do not see the working conversation: a task review, a code review and a design review. |
-| Hooks | A build check for .NET that runs automatically. |
+| Agents | Independent reviews: a task review and a design review that do not see the working conversation, and a code review. |
+| Hooks | A build check for .NET, and a guard against lost work, that run automatically. |
 | Plugins | Which plugins are installed, and why each one was chosen. |
 | Templates | One fixed shape for the specification, the plan and the tasks. |
 | Cost rule | Free tiers only. |

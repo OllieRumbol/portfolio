@@ -1,0 +1,64 @@
+/* From .cl-files, .cl-arrow and .cl-rules in docs/design/mockups/claude.html. */
+.files,
+.rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.files button {
+  font: inherit;
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.files button[aria-pressed="true"] {
+  border-color: var(--ink);
+}
+
+.loads {
+  margin: 2px 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.rules {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rules li {
+  padding: 5px 9px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  transition:
+    background 160ms ease,
+    color 160ms ease,
+    border-color 160ms ease;
+}
+
+.rules li.on {
+  border-style: solid;
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-green);
+}
+
+/* Read by screen readers only. */
+.spoken {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

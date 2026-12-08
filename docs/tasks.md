@@ -321,7 +321,7 @@ Base branch: release/redesign
     - Owner, 2026-12-08: the Portfolio case study, its drawing and its skill-map place are removed, and the footer has a "Site source" link (spec 6.1.5, 6.1.9 item 3). The index row has one column per project (option A); revisit it at five projects.
     - Owner, 2026-12-08: Picktime cost 8p on the Azure bill for November 2026, not £0. The Dynamic Vue third tag is AWS S3. No placeholder is left on the Projects page except its page description.
 
-- [ ] **T17 — Build the Claude page loop and setup parts**
+- [x] **T17 — Build the Claude page loop and setup parts**
   - Refs: spec 6.1.6, spec 6.2, spec 6.5 item 6; plan 3.1 (claude), plan 3.3 (`SetupPart`), plan 3.4 (`claude.ts`), plan 3.6 (terminal colours)
   - Depends on: T6, T7, T8, T9
   - Done when:
@@ -332,6 +332,11 @@ Base branch: release/redesign
     - The pull request has the wording table, and lists each extract for the owner to check.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Evidence: pull request #40. Owner, 2026-12-08: spec 6.1.6 "Agents" row (the code review runs in the session) and "Hooks" row (the git guard hook, shown in the Hooks part).
+    - Setup facts checked on 2026-12-08 differ from the mock-up (31 changes, 7 retrospectives, 272 and 528 lines, 2 hooks, 8 plugins). The wording table and the six extracts for the owner are in the pull request.
+    - The pace and `ClosingContact` already close the page. The rule chooser also speaks its choice in a hidden live region.
+    - For T18: put the results and "Last updated" between the parts and the pace, recount the facts and metas, and apply the owner's answers on the plugins reason and the home teaser ("five steps", reviews).
+    - Not done: the head, loop and drawing content are typed in `claude.ts`, not as plan 3.3 types, and `WorkStep` gets `reviewers` inline, as T11 did.
 
 - [ ] **T18 — Count and add the Claude results**
   - Refs: spec 6.1.6 items 3, 4 and 6; plan 3.4 (how the Claude results are counted), plan 7.2 test 19, plan 8.2
