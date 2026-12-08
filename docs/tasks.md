@@ -300,8 +300,8 @@ Base branch: release/redesign
   - Notes:
     - Evidence: pull request #32. Owner, 2026-12-07: plan 3.3 (`CaseStudy.note`, `also`, `drawingLabel`, `caption`; `Part.inner.tags` and `timeLimit`) and spec 6.1.5 (the 92% is a score) changed. The wording choices are in the pull request.
     - The numbers were counted again on 7 December 2026: 3,380 downloads, 38 test methods, 4 versions listed on NuGet.
-    - A page sizes the drawings with `--check-size`, `--board-cell` and `--token-opacity`. `usePlayOnView` gains `replay`. On this page the global 80 px scroll padding is the only offset.
-    - Do not release between T15 and T16: the index shows two tiles, and the intro says "Four projects". Outside T15: the Experience page adds `scroll-margin-top: 72px` to the global 80 px.
+    - A page sizes the drawings with `--check-size`, `--board-cell` and `--token-opacity`. `usePlayOnView` gains `replay`. On this page the global 80 px scroll padding is the only offset. The drawing frame's corner is 37 px, in the mock-up too (owner, 2026-12-07).
+    - Do not release between T15 and T16: the index shows two tiles, and the intro says "Four projects". Pull request #33 removed the Experience page's extra 72 px scroll offset.
     - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 
 - [ ] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**

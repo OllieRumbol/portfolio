@@ -464,7 +464,7 @@
   .ex-head p { font-size: clamp(1.1rem, 1.8vw, 1.35rem); line-height: 1.45; color: var(--muted); max-width: 56ch; margin: 0; }
 
   /* ---- The career, drawn to scale. Each block is a link to its section. ---- */
-  .ex-time { background: var(--surface); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); padding: clamp(16px, 2.6vw, 28px); }
+  .ex-time { background: var(--surface); border: 1px solid var(--line); border-radius: calc(17px + clamp(16px, 2.6vw, 28px)); box-shadow: var(--shadow); padding: clamp(16px, 2.6vw, 28px); }
   .ex-bar { display: flex; gap: 6px; }
   .ex-bar a { flex: var(--months) 1 0; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 14px; min-height: 132px; border-radius: 16px; text-decoration: none; background: var(--raised); border: 1px solid var(--line); transition: border-color 150ms ease, transform 150ms ease; }
   .ex-bar a:hover, .ex-bar a:focus-visible { border-color: var(--green); transform: translateY(-2px); }
