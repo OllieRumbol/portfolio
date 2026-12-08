@@ -10,9 +10,11 @@ const widths = [
   { name: "phone", viewport: { width: 375, height: 812 } },
 ] as const;
 
-// The serious and critical issues, as "rule: element" lines that say what to fix.
+// The serious and critical issues, as "rule: element" lines that say what to fix. Text
+// marked as decoration, such as the JWT drawing's faded token, is left out: WCAG 1.4.3
+// does not ask decoration to meet the contrast minimum.
 async function seriousIssues(page: Page, include?: string) {
-  let axe = new AxeBuilder({ page });
+  let axe = new AxeBuilder({ page }).exclude("[data-decorative]");
   if (include) axe = axe.include(include);
   const results = await axe.analyze();
 
@@ -206,14 +208,16 @@ for (const theme of themes) {
         // text it cannot see. With reduced motion each drawing shows its finished state.
         test.use({ reducedMotion: "reduce" });
 
-        test("/portfolio/claude/: axe finds no serious or critical issue in the finished drawings (test 9)", async ({
-          page,
-        }) => {
-          await page.goto("claude/");
-          await page.waitForLoadState("networkidle");
+        for (const address of everyAddress) {
+          test(`/portfolio/${address}: axe finds no serious or critical issue in the finished drawings (test 9)`, async ({
+            page,
+          }) => {
+            await page.goto(address);
+            await page.waitForLoadState("networkidle");
 
-          expect(await seriousIssues(page)).toEqual([]);
-        });
+            expect(await seriousIssues(page)).toEqual([]);
+          });
+        }
       });
 
       test("the keyboard can use the theme toggle and follow a link", async ({

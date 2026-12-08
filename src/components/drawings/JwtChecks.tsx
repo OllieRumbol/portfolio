@@ -19,7 +19,13 @@ export function JwtChecks({ state, hint }: JwtChecksProps) {
 
   return (
     <div className={styles.jwt} data-play={state} aria-hidden="true">
-      <div className={`mono ${styles.token}`}>
+      {/* Once the checks have run, the token is a used, made-up string, and the checks and
+          the result carry the meaning. Then it is decoration (WCAG 1.4.3), so it can fade
+          below the contrast minimum. While it waits, it is the drawing, at full colour. */}
+      <div
+        className={`mono ${styles.token}`}
+        data-decorative={state === "waiting" ? undefined : ""}
+      >
         <b className={styles.header}>{token.header}</b>.
         <b className={styles.payload}>{token.payload}</b>.
         <b className={styles.signature}>{token.signature}</b>

@@ -22,6 +22,21 @@ describe("JwtChecks", () => {
     expect(container.firstElementChild).toHaveAttribute("data-play", "waiting");
   });
 
+  // The faded, used token is decoration, which the axe check leaves out (test 9). The
+  // waiting token is at full colour, and axe checks it.
+  it("marks the token as decoration only once the checks have run", () => {
+    const { rerender } = render(<JwtChecks state="waiting" />);
+    const token = () =>
+      screen.getByText(jwtDrawing.token.signature).parentElement;
+    expect(token()).not.toHaveAttribute("data-decorative");
+
+    rerender(<JwtChecks state="playing" />);
+    expect(token()).toHaveAttribute("data-decorative");
+
+    rerender(<JwtChecks state="finished" />);
+    expect(token()).toHaveAttribute("data-decorative");
+  });
+
   it("shows the hint only when it is given", () => {
     const { rerender } = render(<JwtChecks state="waiting" />);
     expect(screen.queryByText("Hover to validate")).toBeNull();
