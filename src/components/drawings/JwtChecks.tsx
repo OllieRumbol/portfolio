@@ -19,7 +19,9 @@ export function JwtChecks({ state, hint }: JwtChecksProps) {
 
   return (
     <div className={styles.jwt} data-play={state} aria-hidden="true">
-      <div className={`mono ${styles.token}`}>
+      {/* The token is a made-up string, and the checks and the result carry the meaning.
+          It is decoration (WCAG 1.4.3), so it can fade below the contrast minimum. */}
+      <div className={`mono ${styles.token}`} data-decorative="">
         <b className={styles.header}>{token.header}</b>.
         <b className={styles.payload}>{token.payload}</b>.
         <b className={styles.signature}>{token.signature}</b>
