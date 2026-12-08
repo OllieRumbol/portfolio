@@ -1,4 +1,6 @@
 /* From .stat in docs/design/mockups/projects-v3.html. */
+/* A container, so the value below can size to it. Its width comes from the grid column: a
+   container takes no width from its content, so in an auto-width place it would shrink. */
 .stat {
   container-type: inline-size;
   padding: 16px;

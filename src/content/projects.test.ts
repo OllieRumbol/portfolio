@@ -125,6 +125,12 @@ describe("the case studies", () => {
     expect(new Set(ids).size).toBe(ids.length);
   });
 
+  // The id is used in the index's link and in the section's id, so a space or a "#" in it
+  // would break both (code review of T16).
+  it.each(caseStudies)("$name has an id that works as an anchor", (study) => {
+    expect(study.id).toMatch(/^[a-z][a-z0-9-]*$/);
+  });
+
   it("are counted right in the page's introduction", () => {
     expect(projectsIntro).toMatch(
       /^Four projects .* and two from earlier on\./,
@@ -246,6 +252,15 @@ describe("the earlier projects", () => {
         expect(link.href, link.label).toMatch(/^https:\/\//);
       }
     },
+  );
+});
+
+// The design review of T16 found the sum split across two lines.
+it("keeps the Tree Calculator's sum on one line", () => {
+  const noBreak = String.fromCodePoint(0xa0);
+
+  expect(earlierProjects[0].text).toContain(
+    ["5", "+", "3", "×", "4"].join(noBreak),
   );
 });
 

@@ -318,7 +318,7 @@ Base branch: release/redesign
     - Owner, 2026-12-08, option A: plan 3.3 `CaseStudy.id` is a `string`, `drawing`, `drawingLabel` and `caption` are one optional `drawing`, and `EarlierProject` is new. The index mark follows `drawing.name`; a project with no drawing gets a plain mark.
     - Facts checked against the repositories on 8 December 2026 changed the mock-up's wording: 107 test methods (not 122), "October to March" (not "all winter"), MSTest added, and the earlier projects' text. Each change is in the pull request's wording table. The earlier projects have links, as the spec says; the mock-up has none.
     - Deviations from the mock-up: the earlier cards have a 45 px corner (the mock-up is updated), and their tags sit at the foot. The Picktime case drawing has no "Runs at 00:05" hint. The Portfolio ticks are staggered. A result value shrinks in a cell too narrow for 2rem, which fixes the "00:05" overflow at 1024 px from T17's notes.
-    - Outside the Done when list: `ClosingContact` is shared by the home page and the Projects page. A part's text shows `backticks` as code.
+    - Outside the Done when list: `ClosingContact` is shared by the home page and the Projects page. A part's text shows `backticks` as code. Owner, 2026-12-08: plan 3.1 (`ClosingContact`) and plan 3.3 (`Part.text`) changed to match.
     - For later tasks: move `portfolioDrawing.current` in `projects.ts` on as the site moves on. Placeholders for the owner: the Portfolio problem and result, the Picktime £0 against the Azure bill, and the Dynamic Vue third tag.
 
 - [ ] **T17 — Build the Claude page loop and setup parts**

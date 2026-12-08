@@ -72,7 +72,7 @@ src/
     claude/                   ClaudePage, WorkLoop, SetupPart, ResultsGrid
     not-found/                NotFoundPage
   components/
-    site/                     TopBar, ThemeToggle, Footer, ContactCta
+    site/                     TopBar, ThemeToggle, Footer, ContactCta, ClosingContact
     drawings/                 JwtChecks, DraughtsCapture, PicktimeBooking, PortfolioBuild, ExpressionTree, VueModal, BullseyeTarget
     ui/                       Card, Tag, Stat, Chip, Section
   content/                    Typed content: site, profile, experience, projects, skills, education, testimonials, claude
@@ -192,7 +192,7 @@ export type DraughtsPosition = {                 // a position and one capture i
 };
 
 export type Part = {
-  title: string; text: string; tags: string[]; where?: string;     // text in `backticks` in where shows as code
+  title: string; text: string; tags: string[]; where?: string;     // text in `backticks` in text and where shows as code (owner, 2026-12-08)
   inner?: {                                                         // what runs inside the part, such as the checks or the search
     title: string; text?: string; tags?: string[]; steps?: string[];
     timeLimit?: { label: string; value: string };                   // a bar that fills: "Hard thinks", "up to 1,000 ms"

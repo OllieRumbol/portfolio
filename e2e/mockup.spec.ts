@@ -560,7 +560,8 @@ test("the Projects page matches projects-v3.html (test 12)", async ({
       measure: "title size",
       name: "Closing contact",
       mockup: ".cta h2",
-      page: "main > section:last-child h2",
+      // The only section on this page without an id, wherever it sits.
+      page: "main > section:not([id]) h2",
     },
   );
 

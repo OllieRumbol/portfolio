@@ -1,4 +1,9 @@
-import { render, screen, within } from "@testing-library/react";
+import {
+  getDefaultNormalizer,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { earlierIntro, earlierProjects } from "@/content/projects";
@@ -44,7 +49,12 @@ describe("EarlierProjects", () => {
       expect(
         shown.getByRole("img", { name: project.drawing?.label }),
       ).toBeInTheDocument();
-      expect(shown.getByText(project.text)).toBeInTheDocument();
+      // Exactly as written: the text keeps its no-break spaces.
+      expect(
+        shown.getByText(project.text, {
+          normalizer: getDefaultNormalizer({ collapseWhitespace: false }),
+        }),
+      ).toBeInTheDocument();
       for (const tag of project.tags) {
         expect(shown.getByText(tag)).toBeInTheDocument();
       }

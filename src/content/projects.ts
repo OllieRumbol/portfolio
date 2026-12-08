@@ -313,7 +313,8 @@ export const earlierIntro =
 export const earlierProjects: EarlierProject[] = [
   {
     name: "Tree Calculator",
-    text: "Solves an equation by turning it into a tree, then solving the tree from the bottom up. It follows BIDMAS, so 5 + 3 × 4 gives 17, not 32.",
+    // Non-breaking spaces keep the sum "5 + 3 × 4" on one line (design review of T16).
+    text: "Solves an equation by turning it into a tree, then solving the tree from the bottom up. It follows BIDMAS, so 5 + 3 × 4 gives 17, not 32.",
     tags: ["C#", ".NET Core", "MSTest"],
     links: [
       {
