@@ -1,6 +1,8 @@
 /* From .index in docs/design/mockups/projects-v3.html: every tile in one row, two on a
-   tablet and one on a phone. The row takes one column for each project, so a project
-   added with content only does not leave a gap (spec section 6.1.5, item 5). */
+   tablet and one on a phone. On a wide screen the row has one column for each project,
+   so it has no empty column (owner, 2026-12-08). At five or more projects the tiles get
+   narrow, so look at this rule again then. On a tablet an odd number of tiles leaves
+   one empty cell. */
 .index {
   display: grid;
   grid-auto-columns: minmax(0, 1fr);

@@ -10,7 +10,7 @@ export const gitHub: Link = {
 };
 
 // This site's own code. The owner chose the footer link and its text on 2026-12-08, when
-// the Portfolio case study was removed (spec section 6.1.9, item 1).
+// the Portfolio case study was removed (spec section 6.1.9, item 3).
 export const siteSource: Link = {
   label: "Site source",
   href: "https://github.com/OllieRumbol/portfolio",

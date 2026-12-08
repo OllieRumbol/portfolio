@@ -4,7 +4,7 @@ import styles from "@/components/site/Footer.module.css";
 
 // The footer of every page. The owner chose its content on 2026-12-02: the name and job
 // title, and the two contact links. The link to this site's code was added on 2026-12-08
-// (spec section 6.1.9, item 1).
+// (spec section 6.1.9, items 1 and 3).
 export function Footer() {
   return (
     <div className="wrap">

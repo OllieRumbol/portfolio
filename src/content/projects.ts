@@ -216,7 +216,8 @@ export const caseStudies: CaseStudy[] = [
     ],
     lanes: { request: "slots, then bookings", response: "the result" },
     // Test methods: [TestMethod] in the repository on master. Tasks: the ticked tasks in
-    // its docs/tasks.md, 25 of 25.
+    // its docs/tasks.md, 25 of 25. Cost: the Azure bill for November 2026, from the owner
+    // on 2026-12-08.
     results: [
       {
         value: "00:05",
@@ -224,10 +225,10 @@ export const caseStudies: CaseStudy[] = [
       },
       { value: "107", label: "test methods" },
       { value: "25", label: "planned tasks completed" },
-      { value: "£0", label: "a month to run, inside the Azure free grant" },
+      { value: "8p", label: "a month to run on Azure" },
     ],
     countedOn:
-      "Counted from the repository on 8 December 2026. [PLACEHOLDER: check the £0 against the Azure bill before release]",
+      "Counted from the repository on 8 December 2026. The cost is from the Azure bill for November 2026.",
     technology: [
       "C#",
       ".NET 10",
@@ -279,7 +280,8 @@ export const earlierProjects: EarlierProject[] = [
   {
     name: "Dynamic Vue Modal",
     text: "Adds a login modal to an old page with one script tag, without touching the page's own code. It loads Vue only when the modal is needed, and removes it again when the modal closes.",
-    tags: ["JavaScript", "Vue", "[PLACEHOLDER: AWS S3, or no third tag]"],
+    // The page loaded its scripts from AWS S3 (owner, 2026-12-08).
+    tags: ["JavaScript", "Vue", "AWS S3"],
     links: [
       {
         label: "Code on GitHub",
