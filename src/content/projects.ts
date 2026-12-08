@@ -7,12 +7,12 @@ import type {
 
 // The line under the Projects page title, from projects-v3.html.
 export const projectsIntro =
-  "Four projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.";
+  "Three projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.";
 
 // The featured projects' case studies on the Projects page, in the order of spec section
 // 6.1.5. The wording starts from projects-v3.html. The facts come from each project's own
 // repository, and the numbers were counted again on the date each one gives. T16 adds the
-// Picktime Automation and Portfolio case studies.
+// Picktime Automation case study.
 export const caseStudies: CaseStudy[] = [
   {
     id: "jwt",
@@ -249,58 +249,6 @@ export const caseStudies: CaseStudy[] = [
       caption: "Where 2b is taken, 3a is booked",
     },
   },
-  {
-    id: "portfolio",
-    name: "Portfolio",
-    kicker: "This site",
-    summary: "The site you are reading, rebuilt from a written specification.",
-    problem:
-      "[PLACEHOLDER: why the old portfolio needed replacing, in one or two sentences]",
-    // From .github/workflows in this repository and the branch rules on GitHub: the checks
-    // job, the e2e job with its axe checks, and the Lighthouse job.
-    parts: [
-      {
-        title: "GitHub",
-        text: "Every change reaches `main` through a pull request, and cannot merge until its checks pass.",
-        tags: ["React Router", "TypeScript", "GitHub Actions"],
-        inner: {
-          title: "Every pull request",
-          steps: ["Build", "Tests", "Accessibility check", "Performance check"],
-        },
-      },
-      {
-        title: "GitHub Pages",
-        text: "Serves the site as static files, with no server, no database and no cost.",
-        tags: ["Static site", "Free"],
-        where: "Deploys without a personal access token.",
-      },
-    ],
-    lanes: { request: "on merge to main", response: "the live site" },
-    results: [],
-    countedOn:
-      "[PLACEHOLDER: the Portfolio result, written when the site is released]",
-    technology: [
-      "React",
-      "React Router",
-      "TypeScript",
-      "Vite",
-      "Playwright",
-      "GitHub Pages",
-      "GitHub Actions",
-    ],
-    links: [
-      {
-        label: "Code on GitHub",
-        href: "https://github.com/OllieRumbol/portfolio",
-      },
-    ],
-    drawing: {
-      name: "portfolio",
-      label:
-        "The site's own process: the specification, plan and tasks are approved, and the build is in progress. The release is still to come.",
-      caption: "Where this site is in its own process",
-    },
-  },
 ];
 
 // The line under "Earlier projects", from projects-v3.html.
@@ -345,21 +293,6 @@ export const earlierProjects: EarlierProject[] = [
     },
   },
 ];
-
-// The Portfolio drawing: where this site is in its own process. A stage before `current`
-// is done, and a stage after it is still to come. The dates are when each document was
-// approved: the specification's first commit, marked approved, and the plan's status line,
-// which also gives the tasks' approval. Move `current` on as the site moves on.
-export const portfolioDrawing = {
-  stages: [
-    { name: "Specification", note: "Approved 13 Nov" },
-    { name: "Plan", note: "Approved 18 Nov" },
-    { name: "Tasks", note: "Approved 19 Nov" },
-    { name: "Build", note: "In progress" },
-    { name: "Release", note: "" },
-  ],
-  current: "Build",
-};
 
 // The line above the home page's project cards, from d-modern-v3.html.
 export const projectsInvite =

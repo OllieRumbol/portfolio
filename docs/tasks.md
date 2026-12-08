@@ -305,10 +305,10 @@ Base branch: release/redesign
     - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 
 - [x] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**
-  - Refs: spec 6.1.5; plan 3.1 (`EarlierProjects`, `PortfolioBuild`, `ExpressionTree`, `VueModal`), plan 3.4 (`projects.ts`, missing content)
+  - Refs: spec 6.1.5; plan 3.1 (`EarlierProjects`, `ExpressionTree`, `VueModal`), plan 3.4 (`projects.ts`, missing content)
   - Depends on: T15
   - Done when:
-    - The Picktime Automation and Portfolio case studies are complete, as in `projects-v3.html`, with the Portfolio drawing.
+    - The Picktime Automation case study is complete, as in `projects-v3.html`. The footer of every page links to the site's source (spec section 6.1.9, item 3).
     - The Tree Calculator and Dynamic Vue Modal show as earlier projects, with their drawings.
     - Adding a project needs content only (spec section 6.1.5, item 5). A component test shows it.
     - The page checks pass for the whole page.
@@ -318,8 +318,8 @@ Base branch: release/redesign
     - Evidence: pull request #39. Owner, 2026-12-08: plan 3.3 option A (`CaseStudy.id` a `string`, one optional `drawing`, new `EarlierProject`), plan 3.1 `ClosingContact`, and plan 3.3 `Part.text` shows `backticks` as code.
     - The wording changes from the mock-up after the fact checks (107 test methods, "October to March", the earlier projects' text) are in the pull request's wording table.
     - Mock-up differences: the earlier cards have a 45 px corner (mock-up updated) with tags at the foot; no "Runs at 00:05" hint; a result value shrinks in a narrow cell.
-    - For later tasks: move `portfolioDrawing.current` on as the site moves on, and decide how the drawing shows the site released (code review finding 3).
-    - Placeholders for the owner: the Portfolio problem and result, the Picktime £0 against the Azure bill, and the Dynamic Vue third tag.
+    - Owner, 2026-12-08: the Portfolio case study, its drawing and its skill-map place are removed, and the footer has a "Site source" link (spec 6.1.5, 6.1.9 item 3). The index row takes one column for each project.
+    - Placeholders for the owner: the Picktime £0 against the Azure bill, and the Dynamic Vue third tag.
 
 - [ ] **T17 — Build the Claude page loop and setup parts**
   - Refs: spec 6.1.6, spec 6.2, spec 6.5 item 6; plan 3.1 (claude), plan 3.3 (`SetupPart`), plan 3.4 (`claude.ts`), plan 3.6 (terminal colours)

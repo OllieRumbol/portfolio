@@ -128,12 +128,15 @@ describe("CaseStudy", () => {
   });
 
   it("shows no results row until the results are written", () => {
-    const portfolio = caseStudies.find((study) => study.id === "portfolio");
-    if (!portfolio) throw new Error("No Portfolio case study");
+    const unreleased: CaseStudyContent = {
+      ...jwt,
+      results: [],
+      countedOn: "[PLACEHOLDER: the result, written at the release]",
+    };
 
-    const { container } = render(<CaseStudy study={portfolio} />);
+    const { container } = render(<CaseStudy study={unreleased} />);
 
-    expect(screen.getByText(portfolio.countedOn)).toBeInTheDocument();
+    expect(screen.getByText(unreleased.countedOn)).toBeInTheDocument();
     expect(container.querySelector("[class*='stats']")).toBeNull();
   });
 

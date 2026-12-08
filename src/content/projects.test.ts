@@ -5,7 +5,6 @@ import {
   earlierProjects,
   jwtDrawing,
   picktimeDrawing,
-  portfolioDrawing,
   projectCards,
   projectsIntro,
 } from "@/content/projects";
@@ -109,12 +108,11 @@ describe("the case studies", () => {
   const sentences = (text: string) =>
     text.split(/(?<=[.!?])\s+/).filter((sentence) => sentence.length > 0);
 
-  it("show the four case studies, in the spec's order", () => {
+  it("show the three case studies, in the spec's order", () => {
     expect(caseStudies.map((study) => study.id)).toEqual([
       "jwt",
       "draughts",
       "picktime",
-      "portfolio",
     ]);
   });
 
@@ -133,9 +131,9 @@ describe("the case studies", () => {
 
   it("are counted right in the page's introduction", () => {
     expect(projectsIntro).toMatch(
-      /^Four projects .* and two from earlier on\./,
+      /^Three projects .* and two from earlier on\./,
     );
-    expect(caseStudies).toHaveLength(4);
+    expect(caseStudies).toHaveLength(3);
     expect(earlierProjects).toHaveLength(2);
   });
 
@@ -262,25 +260,4 @@ it("keeps the Tree Calculator's sum on one line", () => {
   expect(earlierProjects[0].text).toContain(
     ["5", "+", "3", "×", "4"].join(noBreak),
   );
-});
-
-// The Portfolio drawing: where this site is in its own process.
-describe("the Portfolio drawing", () => {
-  it("has the current stage among its stages", () => {
-    expect(portfolioDrawing.stages.map((stage) => stage.name)).toContain(
-      portfolioDrawing.current,
-    );
-  });
-
-  it("dates each approved stage", () => {
-    const current = portfolioDrawing.stages.findIndex(
-      (stage) => stage.name === portfolioDrawing.current,
-    );
-
-    for (const stage of portfolioDrawing.stages.slice(0, current)) {
-      expect(stage.note, stage.name).toMatch(
-        /^Approved \d{1,2} [A-Z][a-z]{2}$/,
-      );
-    }
-  });
 });

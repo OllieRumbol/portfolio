@@ -23,13 +23,7 @@ export const skills: Skill[] = [
   {
     name: "TypeScript",
     group: "Languages",
-    usedAt: [
-      "Logistics UK",
-      "PageSuite",
-      "JWT Validator",
-      "Draughts Game",
-      "Portfolio",
-    ],
+    usedAt: ["Logistics UK", "PageSuite", "JWT Validator", "Draughts Game"],
   },
   {
     name: "JavaScript",
@@ -45,7 +39,6 @@ export const skills: Skill[] = [
       "University of Kent",
       "JWT Validator",
       "Draughts Game",
-      "Portfolio",
       "Dynamic Vue Modal",
     ],
   },
@@ -58,7 +51,6 @@ export const skills: Skill[] = [
       "University of Kent",
       "JWT Validator",
       "Draughts Game",
-      "Portfolio",
       "Dynamic Vue Modal",
     ],
   },
@@ -79,7 +71,6 @@ export const skills: Skill[] = [
       "University of Kent",
       "JWT Validator",
       "Draughts Game",
-      "Portfolio",
     ],
   },
   {
@@ -91,7 +82,7 @@ export const skills: Skill[] = [
   {
     name: "Vite",
     group: "Libraries and frameworks",
-    usedAt: ["Logistics UK", "JWT Validator", "Draughts Game", "Portfolio"],
+    usedAt: ["Logistics UK", "JWT Validator", "Draughts Game"],
   },
   { name: "Angular", group: "Libraries and frameworks", usedAt: ["PageSuite"] },
   {
@@ -155,12 +146,12 @@ export const skills: Skill[] = [
   {
     name: "Playwright",
     group: "Automated testing",
-    usedAt: ["JWT Validator", "Draughts Game", "Portfolio"],
+    usedAt: ["JWT Validator", "Draughts Game"],
   },
   {
     name: "Vitest",
     group: "Automated testing",
-    usedAt: ["JWT Validator", "Draughts Game", "Portfolio"],
+    usedAt: ["JWT Validator", "Draughts Game"],
   },
   {
     name: "Azure",
@@ -196,17 +187,12 @@ export const skills: Skill[] = [
   {
     name: "GitHub Actions",
     group: "Cloud and deployment",
-    usedAt: [
-      "JWT Validator",
-      "Draughts Game",
-      "Picktime Automation",
-      "Portfolio",
-    ],
+    usedAt: ["JWT Validator", "Draughts Game", "Picktime Automation"],
   },
   {
     name: "GitHub Pages",
     group: "Cloud and deployment",
-    usedAt: ["JWT Validator", "Draughts Game", "Portfolio"],
+    usedAt: ["JWT Validator", "Draughts Game"],
   },
   {
     name: "IIS",
@@ -245,7 +231,6 @@ export const skills: Skill[] = [
       "JWT Validator",
       "Draughts Game",
       "Picktime Automation",
-      "Portfolio",
       "Tree Calculator",
       "Dynamic Vue Modal",
     ],
@@ -266,7 +251,6 @@ export const skills: Skill[] = [
       "JWT Validator",
       "Draughts Game",
       "Picktime Automation",
-      "Portfolio",
     ],
   },
 ];
@@ -282,7 +266,6 @@ export const placeLinks: Record<Place, string> = {
   "JWT Validator": "/projects/#jwt",
   "Draughts Game": "/projects/#draughts",
   "Picktime Automation": "/projects/#picktime",
-  Portfolio: "/projects/#portfolio",
   "Tree Calculator": "/projects/#earlier",
   "Dynamic Vue Modal": "/projects/#earlier",
 };

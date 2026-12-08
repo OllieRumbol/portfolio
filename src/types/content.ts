@@ -11,7 +11,6 @@ export type Place =
   | "JWT Validator"
   | "Draughts Game"
   | "Picktime Automation"
-  | "Portfolio"
   | "Tree Calculator"
   | "Dynamic Vue Modal";
 
@@ -129,7 +128,7 @@ export type CaseStudy = {
   // A project without a drawing still looks complete (spec section 6.1.5, item 3).
   drawing?: {
     // Which drawing, and so the project's mark in the index.
-    name: "jwt" | "draughts" | "picktime" | "portfolio";
+    name: "jwt" | "draughts" | "picktime";
     // What the drawing shows, for a reader who cannot see it.
     label: string;
     // The line under the drawing, for example "The four checks pass in turn".

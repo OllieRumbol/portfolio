@@ -258,14 +258,13 @@ Removed from the current list: Go, Erlang, NetBeans, IntelliJ, LINQ, Newtonsoft 
 5. The layout scales. Adding a project needs new content only, not a layout change.
 6. The most relevant projects for a job application appear first.
 
-The owner agreed this list on 2026-11-11. All listed repositories are public.
+The owner agreed this list on 2026-11-11. All listed repositories are public. On 2026-12-08 the owner removed the Portfolio case study: the reader is already on the site, so its problem says nothing new, and the home page and the Claude section describe the way of working. The footer links to the site's code instead (section 6.1.9, item 3).
 
 | Project | Level | Repository | Live |
 | --- | --- | --- | --- |
 | JWT Validator: NuGet package and its site, shown as a pair | Featured | `ID_Token-JWT_Validator`, `JWTValidator` | NuGet, GitHub Pages |
 | Draughts Game: site and Azure Function, shown as a pair | Featured | `draughtsgame`, `DraughtsGameFunction` | GitHub Pages |
 | Picktime Automation | Featured | `PicktimeAutomation` | None |
-| Portfolio (this site) | Featured | `portfolio` | GitHub Pages |
 | Tree Calculator | Smaller entry | `TreeCalculator` | None |
 | Dynamic Vue Modal | Smaller entry | `Dynamic-Vue` | None |
 
@@ -347,6 +346,7 @@ The exact content of each row is checked against the setup at the design step.
 
 1. **Contact.** The Introduction and the footer of every page have a "Message me on LinkedIn" action that opens the owner's LinkedIn profile. The site shows no email address and no phone number.
 2. **Education.** The degree, the grade and the university come first. The lists of modules are collapsed or removed. Which one is a design decision.
+3. **Site source.** The footer of every page has a "Site source" link to this site's repository. The owner chose this on 2026-12-08, when the Portfolio case study was removed.
 
 ### 6.2 Worked examples
 
@@ -439,7 +439,7 @@ All 15 questions were resolved with the owner on 2026-11-11. The list is kept as
 | --- | --- | --- |
 | A "Message me on LinkedIn" action | Accepted. LinkedIn only, no email address. | 6.1.9 |
 | A "what I am looking for" line | Rejected for now | — |
-| A "how this site was built" note | Accepted on 2026-11-11, then dropped on 2026-11-12. The home page section on the way of working, and the Portfolio case study, already cover it. | — |
+| A "how this site was built" note | Accepted on 2026-11-11, then dropped on 2026-11-12. The home page section on the way of working, and the Portfolio case study, already cover it. The Portfolio case study was removed on 2026-12-08, and the footer's "Site source" link leads to the code. | 6.1.9 |
 | An accessibility and performance check on every pull request | Accepted | 6.1.8 |
 | Education shortened | Accepted | 6.1.9 |
 | Search and sharing metadata | Already a requirement | 6.1.7, 6.6 |

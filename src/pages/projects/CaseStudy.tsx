@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import { DraughtsCapture } from "@/components/drawings/DraughtsCapture";
 import { JwtChecks } from "@/components/drawings/JwtChecks";
 import { PicktimeBooking } from "@/components/drawings/PicktimeBooking";
-import { PortfolioBuild } from "@/components/drawings/PortfolioBuild";
 import { Stat } from "@/components/ui/Stat";
 import { Tag } from "@/components/ui/Tag";
 import { usePlayOnView, type PlayState } from "@/hooks/usePlayOnView";
@@ -15,12 +14,11 @@ type CaseStudyProps = { study: CaseStudyContent };
 
 type DrawingName = NonNullable<CaseStudyContent["drawing"]>["name"];
 
-// The drawings from the home page's project cards, and the Portfolio drawing.
+// The drawings from the home page's project cards.
 const drawings: Record<DrawingName, ComponentType<{ state: PlayState }>> = {
   jwt: JwtChecks,
   draughts: DraughtsCapture,
   picktime: PicktimeBooking,
-  portfolio: PortfolioBuild,
 };
 
 const externalLink = { target: "_blank", rel: "noopener noreferrer" };

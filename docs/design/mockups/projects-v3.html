@@ -490,8 +490,8 @@
   .links a[aria-current="page"] { color: var(--ink); }
 
   /* The index: one tile per featured project, each with its own small mark. */
-  .index { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 40px; height: auto; align-items: stretch; }
-  @media (max-width: 860px) { .index { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .index { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin-top: 40px; height: auto; align-items: stretch; }
+  @media (max-width: 860px) { .index { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-flow: row; } }
   @media (max-width: 560px) { .index { grid-template-columns: minmax(0, 1fr); } }
   .index a { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); text-decoration: none; transition: border-color 150ms ease; }
   .index a:hover { border-color: var(--green); }
@@ -555,23 +555,6 @@
   .stack + .stack { margin-top: 14px; }
   .stack .button { height: 40px; font-size: 0.9rem; padding: 0 14px; border-radius: 10px; }
 
-  /* ---- The Portfolio drawing: where this site is in its own process ---- */
-  .track5 { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 10px; }
-  .track5 li { display: grid; grid-template-columns: 30px 1fr auto; align-items: center; gap: 12px; font-size: 0.95rem; color: var(--muted); }
-  .track5 .dot5 { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--line); background: var(--surface); color: var(--on-green); }
-  .track5 .dot5 svg { width: 14px; height: 14px; opacity: 0; }
-  .track5 .done .dot5 { border-color: var(--green); background: var(--green); }
-  .track5 .done .dot5 svg { opacity: 1; }
-  .track5 .done { color: var(--ink); }
-  .track5 .now { color: var(--ink); font-weight: 600; }
-  .track5 .now .dot5 { border-color: var(--green); }
-  .track5 .now .dot5::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--green); }
-  .track5 small { font-size: 0.78rem; color: var(--muted); font-weight: 400; }
-  @keyframes ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 45%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
-  .specimen.play .track5 .now .dot5 { animation: ring 1.4s 3 ease-out; }
-  .specimen.play .track5 .done .dot5 svg { animation: pop 0.4s both; }
-  .specimen.play .track5 li:nth-child(1) .dot5 svg { animation-delay: 0.2s; }
-
   /* ---- Smaller entries ---- */
   .earlier { padding-top: clamp(72px, 9vw, 128px); }
   .earlier > h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); letter-spacing: -0.035em; margin: 0 0 8px; }
@@ -610,7 +593,7 @@
   .card:hover .oldpage .modal, .card:focus-within .oldpage .modal { opacity: 1; transform: translate(-50%, -50%) scale(1); transition-delay: 0.7s; }
 
   @media (prefers-reduced-motion: reduce) {
-    .case.play .forkline .won, .specimen.play .track5 .now .dot5, .specimen.play .track5 .done .dot5 svg { animation: none; }
+    .case.play .forkline .won { animation: none; }
     .tree circle, .tree text, .oldpage .script, .oldpage .shade, .oldpage .modal { transition: none !important; }
   }
   /* ---- Version 2: "How it's built" replaces "What I built" and "Key decisions" ---- */
@@ -709,12 +692,11 @@
 <main class="wrap">
   <header class="page-head">
     <h1>Projects</h1>
-    <p>Four projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.</p>
+    <p>Three projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.</p>
     <nav class="index" aria-label="Projects on this page">
       <a href="#jwt"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="12" width="9" height="12" rx="2" fill="var(--green)"/><rect x="13.5" y="12" width="9" height="12" rx="2" fill="var(--ink)" opacity="0.8"/><rect x="25" y="12" width="9" height="12" rx="2" fill="var(--muted)" opacity="0.6"/></svg><div><strong>JWT Validator</strong><span>NuGet library and site</span></div></a>
       <a href="#draughts"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="6" fill="var(--green)" opacity="0.25"/><rect x="2" y="2" width="16" height="16" rx="0" fill="var(--green)"/><rect x="18" y="18" width="16" height="16" fill="var(--green)"/><circle cx="10" cy="26" r="5" fill="var(--ink)"/><circle cx="26" cy="10" r="5" fill="var(--surface)" stroke="var(--ink)" stroke-width="1.5"/></svg><div><strong>Draughts Game</strong><span>Web app and Azure Function</span></div></a>
       <a href="#picktime"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--green)" stroke-width="2" opacity="0.4"/><circle cx="18" cy="18" r="9" fill="none" stroke="var(--green)" stroke-width="2" opacity="0.7"/><circle cx="18" cy="18" r="3.5" fill="var(--green)"/></svg><div><strong>Picktime Automation</strong><span>Timer-triggered function</span></div></a>
-      <a href="#portfolio"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="2" width="32" height="32" rx="9" fill="var(--green)"/><text x="18" y="19" text-anchor="middle" dominant-baseline="central" font-family="Geist, sans-serif" font-weight="700" font-size="13" fill="var(--on-green)">OB</text></svg><div><strong>Portfolio</strong><span>This site</span></div></a>
     </nav>
   </header>
 
@@ -888,55 +870,6 @@
       <h3>Built with</h3>
       <div class="stack"><span class="tag">C#</span><span class="tag">.NET 10</span><span class="tag">Azure Functions</span><span class="tag">Application Insights</span><span class="tag">GitHub Actions</span></div>
       <div class="stack"><a class="button primary" href="https://github.com/OllieRumbol/PicktimeAutomation">Code on GitHub</a></div>
-    </div>
-  </section>
-
-  <section class="case" id="portfolio">
-    <aside class="specimen" aria-label="Drawing">
-        <div class="visual"><ol class="track5">
-          <li class="done"><span class="dot5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Specification<small>Approved 13 Nov</small></li>
-          <li class="now"><span class="dot5"></span>Plan<small>In progress</small></li>
-          <li><span class="dot5"></span>Tasks<small></small></li>
-          <li><span class="dot5"></span>Build<small></small></li>
-          <li><span class="dot5"></span>Release<small></small></li>
-        </ol></div>
-        <div class="spec-foot"><span>Where this site is in its own process</span><button type="button" class="replay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button></div>
-      </aside>
-    <div class="story">
-      <p class="kicker">This site</p>
-      <h2>Portfolio</h2>
-      <p class="sum">The site you are reading, rebuilt from a written specification.</p>
-
-      <h3>Problem</h3>
-      <p>[Placeholder. To be written when the site is built: why the old portfolio needed replacing.]</p>
-
-      <h3>How it’s built</h3>
-      <div class="hb-flow">
-        <div class="hb-node">
-          <h4>GitHub</h4>
-          <p>Every change reaches <span class="mono">main</span> through a pull request, and cannot merge until its checks pass.</p>
-          <div class="tags"><span class="tag">[Framework to be decided in the plan]</span><span class="tag">GitHub Actions</span></div>
-          <div class="hb-inner">
-            <h4>Every pull request</h4>
-            <ul class="hb-steps"><li><span class="hb-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Build</li><li><span class="hb-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Tests</li><li><span class="hb-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Accessibility check</li><li><span class="hb-tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Performance check</li></ul>
-          </div></div>
-        <div class="hb-wire" aria-hidden="true">
-          <div class="hb-lane hb-req"><span>on merge to main</span><i class="hb-packet"></i></div>
-          <div class="hb-lane hb-res"><span>the live site</span><i class="hb-packet"></i></div>
-        </div>
-        <div class="hb-node">
-          <h4>GitHub Pages</h4>
-          <p>Serves the site as static files. No server, no database and no cost.</p>
-          <div class="tags"><span class="tag">Static site</span><span class="tag">Free</span></div>
-          <span class="hb-where">Deploys without a personal access token.</span></div>
-      </div>
-
-      <h3>Result</h3>
-      <p>[Placeholder. The result is written when the site is released.]</p>
-
-      <h3>Built with</h3>
-      <div class="stack"><span class="tag">[To be decided in the plan]</span><span class="tag">GitHub Pages</span><span class="tag">GitHub Actions</span></div>
-      <div class="stack"><a class="button primary" href="https://github.com/OllieRumbol/portfolio">Code on GitHub</a></div>
     </div>
   </section>
 

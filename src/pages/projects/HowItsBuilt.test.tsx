@@ -62,12 +62,15 @@ describe("HowItsBuilt", () => {
     );
   });
 
-  // The design review of T16 found the Portfolio part showing its backticks.
+  // The design review of T16 found a part showing its backticks.
   it("shows code in what a part does as code, without its backticks", () => {
-    const portfolio = caseStudies.find((study) => study.id === "portfolio");
-    if (!portfolio) throw new Error("No Portfolio case study");
+    const [first, second] = jwt.parts;
+    const withCode = {
+      ...first,
+      text: "Every change reaches `main` through a pull request.",
+    };
 
-    render(<HowItsBuilt parts={portfolio.parts} lanes={portfolio.lanes} />);
+    render(<HowItsBuilt parts={[withCode, second]} lanes={jwt.lanes} />);
 
     expect(screen.getByText("main").tagName).toBe("CODE");
     expect(screen.queryByText(/`/)).toBeNull();

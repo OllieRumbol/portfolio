@@ -17,6 +17,7 @@ describe("Footer", () => {
       "https://www.linkedin.com/in/oliver-bourne-a17aa91a3/",
     ],
     ["GitHub", "https://github.com/OllieRumbol"],
+    ["Site source", "https://github.com/OllieRumbol/portfolio"],
   ])("links to %s in a new tab", (name, href) => {
     render(<Footer />);
 

@@ -1,8 +1,10 @@
-/* From .index in docs/design/mockups/projects-v3.html: four tiles in a row, two on a
-   tablet and one on a phone. */
+/* From .index in docs/design/mockups/projects-v3.html: every tile in one row, two on a
+   tablet and one on a phone. The row takes one column for each project, so a project
+   added with content only does not leave a gap (spec section 6.1.5, item 5). */
 .index {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
   align-items: stretch;
   gap: 12px;
   margin-top: 40px;
@@ -11,6 +13,7 @@
 @media (max-width: 860px) {
   .index {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
   }
 }
 
@@ -74,10 +77,4 @@
 .ring {
   fill: none;
   stroke: var(--green);
-}
-
-.letters {
-  fill: var(--on-green);
-  font-size: 13px;
-  font-weight: 700;
 }

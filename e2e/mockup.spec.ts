@@ -456,7 +456,7 @@ test("the Experience page's PageSuite, AXA PPP, skills and education match exper
   expect(differences).toEqual([]);
 });
 
-// T15 and T16: the Projects page title, the index, the four case studies, the earlier
+// T15 and T16: the Projects page title, the index, the three case studies, the earlier
 // projects and the closing contact. The page's parts are found by their structure, as the
 // class names are hashed.
 test("the Projects page matches projects-v3.html (test 12)", async ({
@@ -482,7 +482,7 @@ test("the Projects page matches projects-v3.html (test 12)", async ({
       page: 'nav[aria-label="Projects on this page"] a',
     },
   ];
-  for (const id of ["jwt", "draughts", "picktime", "portfolio"]) {
+  for (const id of ["jwt", "draughts", "picktime"]) {
     projectParts.push(
       {
         measure: "grid columns",
@@ -520,16 +520,13 @@ test("the Projects page matches projects-v3.html (test 12)", async ({
         mockup: `#${id} .hb-node`,
         page: `#${id} div:has(> h4)`,
       },
+      {
+        measure: "grid columns",
+        name: `${id} results`,
+        mockup: `#${id} .stats`,
+        page: `#${id} h3:nth-of-type(3) + div`,
+      },
     );
-  }
-  // The Portfolio result is written when the site is released, so it has no numbers yet.
-  for (const id of ["jwt", "draughts", "picktime"]) {
-    projectParts.push({
-      measure: "grid columns",
-      name: `${id} results`,
-      mockup: `#${id} .stats`,
-      page: `#${id} h3:nth-of-type(3) + div`,
-    });
   }
   projectParts.push(
     {

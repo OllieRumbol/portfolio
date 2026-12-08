@@ -73,7 +73,7 @@ src/
     not-found/                NotFoundPage
   components/
     site/                     TopBar, ThemeToggle, Footer, ContactCta, ClosingContact
-    drawings/                 JwtChecks, DraughtsCapture, PicktimeBooking, PortfolioBuild, ExpressionTree, VueModal, BullseyeTarget
+    drawings/                 JwtChecks, DraughtsCapture, PicktimeBooking, ExpressionTree, VueModal, BullseyeTarget
     ui/                       Card, Tag, Stat, Chip, Section
   content/                    Typed content: site, profile, experience, projects, skills, education, testimonials, claude
   lib/                        Plain functions: dates and months, timeline layout, skill places, draughts rules check, theme
@@ -113,7 +113,7 @@ export type Link = { label: string; href: string };
 export type Place =
   | "Logistics UK" | "PageSuite" | "AXA PPP" | "University of Kent"
   | "JWT Validator" | "Draughts Game" | "Picktime Automation"
-  | "Portfolio" | "Tree Calculator" | "Dynamic Vue Modal";
+  | "Tree Calculator" | "Dynamic Vue Modal";
 
 export type Skill = {
   name: string;
@@ -166,7 +166,7 @@ export type CaseStudy = {
   results: Stat[]; countedOn: string;          // up to four numbers (spec section 6.1.5, item 2)
   technology: string[]; links: Link[];
   drawing?: {                                  // none: the project still looks complete (spec section 6.1.5, item 3)
-    name: "jwt" | "draughts" | "picktime" | "portfolio";   // the drawing, and the project's mark in the index
+    name: "jwt" | "draughts" | "picktime";   // the drawing, and the project's mark in the index
     label: string;                             // what the drawing shows, for a reader who cannot see it
     caption: string;                           // the line under the drawing: "The four checks pass in turn"
   };
@@ -231,12 +231,12 @@ There is no database. All content is in `src/content/`, as typed constants, chec
 
 | File | Holds | Source |
 | --- | --- | --- |
-| `site.ts` | Site address, page titles and descriptions, LinkedIn and GitHub addresses | Spec section 5.2 |
+| `site.ts` | Site address, page titles and descriptions, LinkedIn and GitHub addresses, the "Site source" link | Spec sections 5.2 and 6.1.9 |
 | `profile.ts` | Name, job title, summary | Spec sections 6.1.1 and 6.1.2 |
 | `experience.ts` | Career blocks, Logistics UK years and projects, PageSuite roles, AXA PPP teams | Spec sections 6.1.3 and 6.1.3a, and the old About page |
 | `skills.ts` | Skills, groups, where each was used | Spec section 6.1.4, the owner (2026-12-07) and the projects' repositories |
 | `education.ts` | Degree, grades by year, modules, school | The old About page |
-| `projects.ts` | Four case studies and two earlier projects | Spec section 6.1.5 and each project's repository |
+| `projects.ts` | Three case studies and two earlier projects | Spec section 6.1.5 and each project's repository |
 | `claude.ts` | Summary, loop steps, setup parts, extracts, results, dates | Spec section 6.1.6, the owner's setup and the Draughts Game Function |
 | `testimonials.ts` | Six testimonials | The old testimonial files, with spec section 6.1.2, rule 5 |
 
