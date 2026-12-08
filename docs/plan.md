@@ -227,7 +227,7 @@ There is no database. All content is in `src/content/`, as typed constants, chec
 | `site.ts` | Site address, page titles and descriptions, LinkedIn and GitHub addresses | Spec section 5.2 |
 | `profile.ts` | Name, job title, summary | Spec sections 6.1.1 and 6.1.2 |
 | `experience.ts` | Career blocks, Logistics UK years and projects, PageSuite roles, AXA PPP teams | Spec sections 6.1.3 and 6.1.3a, and the old About page |
-| `skills.ts` | Skills, groups, where each was used | Spec section 6.1.4, and the skill map in the approved design |
+| `skills.ts` | Skills, groups, where each was used | Spec section 6.1.4, the owner (2026-12-07) and the projects' repositories |
 | `education.ts` | Degree, grades by year, modules, school | The old About page |
 | `projects.ts` | Four case studies and two earlier projects | Spec section 6.1.5 and each project's repository |
 | `claude.ts` | Summary, loop steps, setup parts, extracts, results, dates | Spec section 6.1.6, the owner's setup and the Draughts Game Function |

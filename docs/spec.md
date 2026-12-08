@@ -225,19 +225,20 @@ The PageSuite entry SHALL show the owner's progression inside the business. The 
 
 1. The section shows the skills the owner uses now, ahead of older ones.
 2. Version-specific entries that date the page, such as ".NET 5", are removed or made general.
-3. The list is the one below, which the owner agreed on 2026-11-11. The grouping and order are design decisions.
+3. Where each skill was used comes from the owner, who went through each job and the University of Kent on 2026-12-07. For the projects it comes from their repositories. Each job's technology list names only skills used at that job.
+4. The list is the one below, which the owner agreed on 2026-11-11. On 2026-12-07 the owner added AngularJS, Expo, Vite, Vitest, Dapper and jQuery. The grouping and order are design decisions.
 
 | Group | Skills |
 | --- | --- |
 | Languages | C#, TypeScript, JavaScript, HTML, CSS, SQL, Java, Python |
-| Libraries and frameworks | React, React Native, Angular, Vue, .NET, ASP.NET Core, .NET Framework (MVC and Web Forms), Entity Framework, Bootstrap |
-| Automated testing | MS Test, xUnit, NUnit, Selenium, SpecFlow, Playwright |
-| Data | SQL Server, MongoDB |
+| Libraries and frameworks | React, React Native, Expo, Vite, Angular, AngularJS, Vue, jQuery, .NET, ASP.NET Core, .NET Framework (MVC and Web Forms), Entity Framework, Bootstrap |
+| Automated testing | MS Test, xUnit, NUnit, Selenium, SpecFlow, Playwright, Vitest |
+| Data | SQL Server, Dapper, MongoDB |
 | Cloud and deployment | Azure, Azure Functions, AWS, YAML pipelines, GitHub Actions, GitHub Pages, IIS |
 | Architecture | Microservices |
 | Tools | Visual Studio, VS Code, Git, Fork, Postman, LINQPad, Chocolatey, Claude Code |
 
-Removed from the current list: Go, Erlang, NetBeans, IntelliJ, LINQ, Newtonsoft and the version-specific ".NET 5".
+Removed from the current list: Go, Erlang, NetBeans, IntelliJ, LINQ, Newtonsoft and the version-specific ".NET 5". On 2026-12-07 the owner also left out Create React App and C++.
 
 #### 6.1.5 Projects
 
