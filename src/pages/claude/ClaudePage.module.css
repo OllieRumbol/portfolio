@@ -1,0 +1,104 @@
+/* From .cl-head, .cl-meta, .cl-band, .cl-parts and .cl-pace in
+   docs/design/mockups/claude.html. */
+.head {
+  display: grid;
+  align-items: end;
+  gap: 24px 64px;
+  padding: clamp(48px, 7vw, 96px) 0 clamp(28px, 4vw, 44px);
+}
+
+@media (min-width: 980px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+.summary {
+  max-width: 54ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  line-height: 1.45;
+}
+
+/* The setup in three facts. */
+.facts {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+}
+
+/* The parts of the setup. */
+.band {
+  padding-top: clamp(64px, 9vw, 120px);
+}
+
+.band > h2 {
+  margin: 0 0 8px;
+  font-size: var(--text-section-title);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.band > p {
+  max-width: 60ch;
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+}
+
+@media (max-width: 1000px) {
+  .parts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .parts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Pace: the closing statement. */
+.pace {
+  padding: clamp(64px, 9vw, 120px) 0 0;
+  text-align: center;
+}
+
+.pace p {
+  max-width: 30ch;
+  margin: 0 auto;
+  font-size: clamp(1.5rem, 3.4vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.pace small {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+}
