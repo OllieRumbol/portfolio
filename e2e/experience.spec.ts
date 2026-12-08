@@ -261,6 +261,29 @@ test.describe("the skill map", () => {
     expect(placesBottom).toBeLessThanOrEqual(keyTop);
   });
 
+  // ".NET Framework (MVC and Web Forms)" ran past its card at 320 to 325 px, with one
+  // column, and at 601 to 627 px, with two. A long name wraps instead.
+  for (const width of [320, 612]) {
+    test(`every skill stays inside its card at ${width} px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto(address);
+      const groups = page.locator("#skills h3").locator("..");
+      await expect(groups.first()).toBeVisible();
+
+      const outside = await groups.evaluateAll((cards) =>
+        cards.flatMap((card) => {
+          const edge = card.getBoundingClientRect().right;
+          return [...card.querySelectorAll("button, span")]
+            .filter((skill) => skill.getBoundingClientRect().right > edge)
+            .map((skill) => skill.textContent);
+        }),
+      );
+      expect(outside).toEqual([]);
+    });
+  }
+
   // Test 3 opens the links the first skill lights. These are the rest.
   test("every place links to a part of the site that exists", async ({
     page,

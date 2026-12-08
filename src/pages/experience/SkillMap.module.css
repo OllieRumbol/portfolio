@@ -89,7 +89,9 @@
   border-radius: 10px;
   font: inherit;
   font-size: 0.85rem;
-  white-space: nowrap;
+  /* A name too long for its card, such as ".NET Framework (MVC and Web Forms)", wraps
+     onto two even lines (owner, 2026-12-08). A shorter name stays on one line. */
+  text-wrap: balance;
 }
 
 .skills button {
