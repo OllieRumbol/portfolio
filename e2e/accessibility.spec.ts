@@ -201,6 +201,21 @@ for (const theme of themes) {
         });
       }
 
+      test.describe("with reduced motion", () => {
+        // A drawing that plays on view waits unseen until it is scrolled to, and axe skips
+        // text it cannot see. With reduced motion each drawing shows its finished state.
+        test.use({ reducedMotion: "reduce" });
+
+        test("/portfolio/claude/: axe finds no serious or critical issue in the finished drawings (test 9)", async ({
+          page,
+        }) => {
+          await page.goto("claude/");
+          await page.waitForLoadState("networkidle");
+
+          expect(await seriousIssues(page)).toEqual([]);
+        });
+      });
+
       test("the keyboard can use the theme toggle and follow a link", async ({
         page,
       }) => {
