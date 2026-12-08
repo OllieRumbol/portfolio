@@ -12,8 +12,9 @@ module.exports = {
       // Every page, as in e2e/everyPage.ts. A new page is added in both places.
       // Lighthouse uses its mobile profile unless told otherwise.
       url: [base, `${base}experience/`, `${base}projects/`, `${base}claude/`],
-      // One run can be slow by chance, so the score is the median of 3 runs.
-      numberOfRuns: 3,
+      // The CI runner's speed varies, so a run can be slow by chance. The score is the
+      // median of 5 runs, so 3 slow runs are needed to fail a page (owner, 2026-12-08).
+      numberOfRuns: 5,
     },
     assert: {
       assertions: {
