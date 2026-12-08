@@ -24,6 +24,9 @@
 
 .dock > article {
   grid-column: auto;
+  /* The drawing's 16 px corner, plus the card's 28 px padding and 1 px border, so the
+     band round the drawing is as wide at the corner as along the sides (owner, 2026-12-08). */
+  border-radius: 45px;
 }
 
 /* Every drawing has the same height, so the titles line up. */

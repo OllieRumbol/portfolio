@@ -1,9 +1,13 @@
 /* From .ex-time, .ex-bar and .ex-ticks in docs/design/mockups/experience.html. Each block
    is as wide as the time it lasted. */
 .time {
-  padding: clamp(16px, 2.6vw, 28px);
+  --time-padding: clamp(16px, 2.6vw, 28px);
+
+  padding: var(--time-padding);
   border: 1px solid var(--line);
-  border-radius: var(--radius-large);
+  /* A block's 16 px corner, plus the padding and the 1 px border, so the band round the
+     blocks is as wide at the corner as along the sides at every width (owner, 2026-12-08). */
+  border-radius: calc(16px + var(--time-padding) + 1px);
   background: var(--surface);
   box-shadow: var(--shadow);
 }

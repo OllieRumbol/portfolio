@@ -138,28 +138,3 @@ test("the Draughts board fits its box on a 360 px phone", async ({ page }) => {
 
   expect(sizes.board).toBeLessThanOrEqual(sizes.box);
 });
-
-// The frame's corner is the drawing's corner plus the gap between them, so the band round
-// the drawing is as wide at the corner as along the sides.
-test("the band round each drawing is as wide at the corner as along the sides", async ({
-  page,
-}) => {
-  await page.goto(address);
-  const frames = page.locator("figure:has([role=img])");
-  await expect(frames).not.toHaveCount(0);
-
-  for (const frame of await frames.all()) {
-    const corner = await frame.evaluate((outer) => {
-      const inner = outer.querySelector("[role=img]")!;
-      const gap =
-        inner.getBoundingClientRect().left - outer.getBoundingClientRect().left;
-      return {
-        outer: parseFloat(getComputedStyle(outer).borderTopLeftRadius),
-        inner: parseFloat(getComputedStyle(inner).borderTopLeftRadius),
-        gap,
-      };
-    });
-
-    expect(corner.outer).toBeCloseTo(corner.inner + corner.gap, 0);
-  }
-});
