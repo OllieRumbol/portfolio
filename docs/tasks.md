@@ -304,7 +304,7 @@ Base branch: release/redesign
     - Do not release between T15 and T16: the index shows two tiles, and the intro says "Four projects". Pull request #33 removed the Experience page's extra 72 px scroll offset.
     - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 
-- [ ] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**
+- [x] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**
   - Refs: spec 6.1.5; plan 3.1 (`EarlierProjects`, `PortfolioBuild`, `ExpressionTree`, `VueModal`), plan 3.4 (`projects.ts`, missing content)
   - Depends on: T15
   - Done when:
@@ -315,11 +315,11 @@ Base branch: release/redesign
     - The pull request has the wording table, and lists each placeholder still waiting for the owner.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
-    - Owner, 2026-12-08, option A: plan 3.3 `CaseStudy.id` is a `string`, `drawing`, `drawingLabel` and `caption` are one optional `drawing`, and `EarlierProject` is new. The index mark follows `drawing.name`; a project with no drawing gets a plain mark.
-    - Facts checked against the repositories on 8 December 2026 changed the mock-up's wording: 107 test methods (not 122), "October to March" (not "all winter"), MSTest added, and the earlier projects' text. Each change is in the pull request's wording table. The earlier projects have links, as the spec says; the mock-up has none.
-    - Deviations from the mock-up: the earlier cards have a 45 px corner (the mock-up is updated), and their tags sit at the foot. The Picktime case drawing has no "Runs at 00:05" hint. The Portfolio ticks are staggered. A result value shrinks in a cell too narrow for 2rem, which fixes the "00:05" overflow at 1024 px from T17's notes.
-    - Outside the Done when list: `ClosingContact` is shared by the home page and the Projects page. A part's text shows `backticks` as code. Owner, 2026-12-08: plan 3.1 (`ClosingContact`) and plan 3.3 (`Part.text`) changed to match.
-    - For later tasks: move `portfolioDrawing.current` in `projects.ts` on as the site moves on. Placeholders for the owner: the Portfolio problem and result, the Picktime £0 against the Azure bill, and the Dynamic Vue third tag.
+    - Evidence: pull request #39. Owner, 2026-12-08: plan 3.3 option A (`CaseStudy.id` a `string`, one optional `drawing`, new `EarlierProject`), plan 3.1 `ClosingContact`, and plan 3.3 `Part.text` shows `backticks` as code.
+    - The wording changes from the mock-up after the fact checks (107 test methods, "October to March", the earlier projects' text) are in the pull request's wording table.
+    - Mock-up differences: the earlier cards have a 45 px corner (mock-up updated) with tags at the foot; no "Runs at 00:05" hint; a result value shrinks in a narrow cell.
+    - For later tasks: move `portfolioDrawing.current` on as the site moves on, and decide how the drawing shows the site released (code review finding 3).
+    - Placeholders for the owner: the Portfolio problem and result, the Picktime £0 against the Azure bill, and the Dynamic Vue third tag.
 
 - [ ] **T17 — Build the Claude page loop and setup parts**
   - Refs: spec 6.1.6, spec 6.2, spec 6.5 item 6; plan 3.1 (claude), plan 3.3 (`SetupPart`), plan 3.4 (`claude.ts`), plan 3.6 (terminal colours)
