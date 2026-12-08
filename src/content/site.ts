@@ -17,7 +17,8 @@ export const linkedIn: Link = {
 // The contact action on every page (spec section 6.1.9, item 1).
 export const contactLabel = "Message me on LinkedIn";
 
-// The last section of the home page, above the contact actions (d-modern-v3.html, .cta).
+// The last section of the home page and the Projects page, above the contact actions
+// (.cta in d-modern-v3.html and projects-v3.html).
 export const closingContact = {
   heading: "Want to talk?",
   text: "LinkedIn is the best place to reach me.",

@@ -22,6 +22,12 @@ const frames = [
     frame: "figure:has([role=img])",
     inner: "[role=img]",
   },
+  {
+    name: "each earlier project card",
+    address: "projects/",
+    frame: "#earlier article",
+    inner: "[role=img]",
+  },
 ];
 
 // The timeline's padding grows with the screen from 16 px to 28 px, so its corner is

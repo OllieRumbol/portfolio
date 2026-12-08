@@ -1,12 +1,12 @@
-import { useId } from "react";
 import { Link as RouterLink } from "react-router";
+import { ClosingContact } from "@/components/site/ClosingContact";
 import { ContactCta } from "@/components/site/ContactCta";
 import { Chip } from "@/components/ui/Chip";
 import { claudeTeaser } from "@/content/claude";
 import { careerBlocks, pageSuiteRoles } from "@/content/experience";
 import { profile } from "@/content/profile";
 import { projectCards, projectsInvite } from "@/content/projects";
-import { closingContact, pages } from "@/content/site";
+import { pages } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import { pageMeta } from "@/lib/pageMeta";
 import { Bullseye } from "@/pages/home/Bullseye";
@@ -22,7 +22,6 @@ export const meta = () => pageMeta(pages.home);
 const current = careerBlocks.find((block) => block.end === "now");
 
 export default function HomePage() {
-  const closingHeadingId = useId();
   const [lede, ...rest] = profile.summary;
   const jobLine = current
     ? `${profile.jobTitle} at ${current.place}`
@@ -60,13 +59,7 @@ export default function HomePage() {
 
       <Testimonials testimonials={testimonials} />
 
-      <section className={styles.closing} aria-labelledby={closingHeadingId}>
-        <h2 id={closingHeadingId} className={styles.closingHeading}>
-          {closingContact.heading}
-        </h2>
-        <p className={styles.closingText}>{closingContact.text}</p>
-        <ContactCta />
-      </section>
+      <ClosingContact />
     </main>
   );
 }

@@ -3,12 +3,13 @@ import styles from "@/pages/projects/ProjectIndex.module.css";
 
 type ProjectIndexProps = { studies: CaseStudy[] };
 
-type ProjectMarkProps = { id: CaseStudy["id"] };
+type ProjectMarkProps = { drawing: CaseStudy["drawing"] };
 
 // Each project's small mark, from .index in projects-v3.html: the three parts of a token,
-// a capture on two squares, a target, and the OB mark of this site.
-function ProjectMark({ id }: ProjectMarkProps) {
-  switch (id) {
+// a capture on two squares, a target, and the OB mark of this site. The mark follows the
+// project's drawing, so a project added with content only gets the plain mark.
+function ProjectMark({ drawing }: ProjectMarkProps) {
+  switch (drawing?.name) {
     case "jwt":
       return (
         <svg viewBox="0 0 36 36" aria-hidden="true">
@@ -108,6 +109,20 @@ function ProjectMark({ id }: ProjectMarkProps) {
           </text>
         </svg>
       );
+    default:
+      return (
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <rect
+            className={styles.green}
+            x="2"
+            y="2"
+            width="32"
+            height="32"
+            rx="9"
+            opacity="0.25"
+          />
+        </svg>
+      );
   }
 }
 
@@ -119,7 +134,7 @@ export function ProjectIndex({ studies }: ProjectIndexProps) {
     <nav className={styles.index} aria-label="Projects on this page">
       {studies.map((study) => (
         <a key={study.id} href={`#${study.id}`}>
-          <ProjectMark id={study.id} />
+          <ProjectMark drawing={study.drawing} />
           <div>
             <strong>{study.name}</strong>
             <span>{study.kicker}</span>

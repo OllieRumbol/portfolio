@@ -43,3 +43,5 @@ words:
   - Vite
   # A test framework, from the skill map (src/content/skills.ts).
   - Vitest
+  # The order of operations, from the Tree Calculator (src/content/projects.ts).
+  - BIDMAS

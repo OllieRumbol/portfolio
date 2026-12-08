@@ -1,4 +1,9 @@
-import type { CaseStudy, DraughtsPosition, ProjectCard } from "@/types/content";
+import type {
+  CaseStudy,
+  DraughtsPosition,
+  EarlierProject,
+  ProjectCard,
+} from "@/types/content";
 
 // The line under the Projects page title, from projects-v3.html.
 export const projectsIntro =
@@ -82,10 +87,12 @@ export const caseStudies: CaseStudy[] = [
         href: "https://github.com/OllieRumbol/JWTValidator",
       },
     ],
-    drawing: "jwt",
-    drawingLabel:
-      "A token passes the library's four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
-    caption: "The four checks pass in turn",
+    drawing: {
+      name: "jwt",
+      label:
+        "A token passes the library's four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
+      caption: "The four checks pass in turn",
+    },
   },
   {
     id: "draughts",
@@ -167,12 +174,191 @@ export const caseStudies: CaseStudy[] = [
         href: "https://github.com/OllieRumbol/draughtsgame",
       },
     ],
-    drawing: "draughts",
-    drawingLabel:
-      "A light man jumps a dark man and takes it, a legal capture under the house rules.",
-    caption: "A legal capture under the house rules",
+    drawing: {
+      name: "draughts",
+      label:
+        "A light man jumps a dark man and takes it, a legal capture under the house rules.",
+      caption: "A legal capture under the house rules",
+    },
+  },
+  {
+    id: "picktime",
+    name: "Picktime Automation",
+    kicker: "Timer-triggered Azure Function",
+    summary:
+      "Books my archery club's indoor targets the moment they open, so I never book by hand.",
+    problem:
+      "The club books its indoor targets on Picktime, where each slot opens exactly 7 days ahead, at midnight, and is first come, first served. Booking by hand meant being awake at midnight three times a week, from October to March.",
+    // From the PicktimeAutomation README and plan: the schedule, the season, the order of
+    // the bookings, and the retry rule for a booking (its plan section 4.1).
+    parts: [
+      {
+        title: "Azure Function",
+        text: "A timer starts it at 00:05 London time on Tuesday, Thursday and Friday, in the indoor season.",
+        tags: ["C#", ".NET 10", "Timer trigger", "Application Insights"],
+        inner: {
+          title: "Each run",
+          steps: [
+            "Read the free slots, 7 days ahead",
+            "Book 17:00, 18:00 and 19:00, in order",
+            "Where 2b is taken, book 3a",
+            "Log what was booked",
+          ],
+        },
+      },
+      {
+        title: "Picktime",
+        text: "The club's booking system, where each slot opens exactly 7 days ahead, at midnight.",
+        tags: ["External API"],
+        where:
+          "A booking is never resent blindly, because it is not safe to repeat.",
+      },
+    ],
+    lanes: { request: "slots, then bookings", response: "the result" },
+    // Test methods: [TestMethod] in the repository on master. Tasks: the ticked tasks in
+    // its docs/tasks.md, 25 of 25.
+    results: [
+      {
+        value: "00:05",
+        label: "every Tuesday, Thursday and Friday, October to March",
+      },
+      { value: "107", label: "test methods" },
+      { value: "25", label: "planned tasks completed" },
+      { value: "£0", label: "a month to run, inside the Azure free grant" },
+    ],
+    countedOn:
+      "Counted from the repository on 8 December 2026. [PLACEHOLDER: check the £0 against the Azure bill before release]",
+    technology: [
+      "C#",
+      ".NET 10",
+      "Azure Functions",
+      "Application Insights",
+      "MSTest",
+      "GitHub Actions",
+    ],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/OllieRumbol/PicktimeAutomation",
+      },
+    ],
+    drawing: {
+      name: "picktime",
+      label:
+        "At 00:05 London time it books target 2b at 17:00, 18:00 and 19:00, seven days ahead. At 18:00, where 2b is taken, it books 3a.",
+      caption: "Where 2b is taken, 3a is booked",
+    },
+  },
+  {
+    id: "portfolio",
+    name: "Portfolio",
+    kicker: "This site",
+    summary: "The site you are reading, rebuilt from a written specification.",
+    problem:
+      "[PLACEHOLDER: why the old portfolio needed replacing, in one or two sentences]",
+    // From .github/workflows in this repository and the branch rules on GitHub: the checks
+    // job, the e2e job with its axe checks, and the Lighthouse job.
+    parts: [
+      {
+        title: "GitHub",
+        text: "Every change reaches `main` through a pull request, and cannot merge until its checks pass.",
+        tags: ["React Router", "TypeScript", "GitHub Actions"],
+        inner: {
+          title: "Every pull request",
+          steps: ["Build", "Tests", "Accessibility check", "Performance check"],
+        },
+      },
+      {
+        title: "GitHub Pages",
+        text: "Serves the site as static files, with no server, no database and no cost.",
+        tags: ["Static site", "Free"],
+        where: "Deploys without a personal access token.",
+      },
+    ],
+    lanes: { request: "on merge to main", response: "the live site" },
+    results: [],
+    countedOn:
+      "[PLACEHOLDER: the Portfolio result, written when the site is released]",
+    technology: [
+      "React",
+      "React Router",
+      "TypeScript",
+      "Vite",
+      "Playwright",
+      "GitHub Pages",
+      "GitHub Actions",
+    ],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/OllieRumbol/portfolio",
+      },
+    ],
+    drawing: {
+      name: "portfolio",
+      label:
+        "The site's own process: the specification, plan and tasks are approved, and the build is in progress. The release is still to come.",
+      caption: "Where this site is in its own process",
+    },
   },
 ];
+
+// The line under "Earlier projects", from projects-v3.html.
+export const earlierIntro =
+  "Two smaller projects from before I worked this way.";
+
+// The smaller entries, in the order of spec section 6.1.5. The wording starts from
+// projects-v3.html. The facts were checked against each repository on 8 December 2026:
+// TreeCalculator on master (.NET Core 3.1, MSTest), and Dynamic-Vue (dynamic.js).
+export const earlierProjects: EarlierProject[] = [
+  {
+    name: "Tree Calculator",
+    text: "Solves an equation by turning it into a tree, then solving the tree from the bottom up. It follows BIDMAS, so 5 + 3 × 4 gives 17, not 32.",
+    tags: ["C#", ".NET Core", "MSTest"],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/OllieRumbol/TreeCalculator",
+      },
+    ],
+    drawing: {
+      name: "tree",
+      label:
+        "The equation (3 + 4) × 2 as a tree. The tree is solved from the bottom up: 3 + 4 gives 7, then 7 × 2 gives 14.",
+    },
+  },
+  {
+    name: "Dynamic Vue Modal",
+    text: "Adds a login modal to an old page with one script tag, without touching the page's own code. It loads Vue only when the modal is needed, and removes it again when the modal closes.",
+    tags: ["JavaScript", "Vue", "[PLACEHOLDER: AWS S3, or no third tag]"],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/OllieRumbol/Dynamic-Vue",
+      },
+    ],
+    drawing: {
+      name: "vue-modal",
+      label:
+        "An old page stays as it is. A script loads Vue, and a login modal opens over the page.",
+    },
+  },
+];
+
+// The Portfolio drawing: where this site is in its own process. A stage before `current`
+// is done, and a stage after it is still to come. The dates are when each document was
+// approved: the specification's first commit, marked approved, and the plan's status line,
+// which also gives the tasks' approval. Move `current` on as the site moves on.
+export const portfolioDrawing = {
+  stages: [
+    { name: "Specification", note: "Approved 13 Nov" },
+    { name: "Plan", note: "Approved 18 Nov" },
+    { name: "Tasks", note: "Approved 19 Nov" },
+    { name: "Build", note: "In progress" },
+    { name: "Release", note: "" },
+  ],
+  current: "Build",
+};
 
 // The line above the home page's project cards, from d-modern-v3.html.
 export const projectsInvite =

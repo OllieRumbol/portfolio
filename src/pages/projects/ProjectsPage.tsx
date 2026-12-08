@@ -1,19 +1,18 @@
-import { caseStudies, projectsIntro } from "@/content/projects";
+import { ClosingContact } from "@/components/site/ClosingContact";
+import {
+  caseStudies,
+  earlierIntro,
+  earlierProjects,
+  projectsIntro,
+} from "@/content/projects";
 import { pages } from "@/content/site";
 import { pageMeta } from "@/lib/pageMeta";
 import { CaseStudy } from "@/pages/projects/CaseStudy";
+import { EarlierProjects } from "@/pages/projects/EarlierProjects";
 import { ProjectIndex } from "@/pages/projects/ProjectIndex";
 import styles from "@/pages/projects/ProjectsPage.module.css";
 
 export const meta = () => pageMeta(pages.projects);
-
-// The sections that T16 builds. The Experience page's skill map links to them, so they
-// stay until then (owner, 2026-12-07).
-const laterSections = [
-  { id: "picktime", name: "Picktime Automation" },
-  { id: "portfolio", name: "Portfolio" },
-  { id: "earlier", name: "Earlier projects" },
-];
 
 export default function ProjectsPage() {
   return (
@@ -28,12 +27,9 @@ export default function ProjectsPage() {
         <CaseStudy key={study.id} study={study} />
       ))}
 
-      {laterSections.map((section) => (
-        <section key={section.id} id={section.id} className={styles.later}>
-          <h2>{section.name}</h2>
-          <p>{`[PLACEHOLDER: ${section.name}, T16]`}</p>
-        </section>
-      ))}
+      <EarlierProjects intro={earlierIntro} projects={earlierProjects} />
+
+      <ClosingContact />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 /* From .stat in docs/design/mockups/projects-v3.html. */
 .stat {
+  container-type: inline-size;
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -9,7 +10,9 @@
 .value {
   display: block;
   color: var(--ink);
-  font-size: 2rem;
+  /* 2rem, but smaller in a cell too narrow for it: "00:05" is 2.82em wide, and its cell
+     is 87 px at 1024 px (the layout check found a 3 px overflow). */
+  font-size: min(2rem, 100cqi / 2.9);
   font-weight: 600;
   letter-spacing: -0.04em;
   line-height: 1;

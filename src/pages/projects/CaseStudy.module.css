@@ -37,13 +37,16 @@
   }
 }
 
-/* The drawings are bigger here than on the home page's cards. The board's squares shrink
-   so the board fits a 360 px screen. The JWT drawing plays to its finished pose on load, so
-   its token keeps full opacity to meet colour contrast (test 9). */
+/* The drawings are bigger here than on the home page's cards, as .specimen .faces and
+   .specimen .cell in projects-v3.html. The board's squares shrink so the board fits a
+   360 px screen. The JWT drawing plays to its finished pose on load, so its token keeps
+   full opacity to meet colour contrast (test 9). */
 .visual {
   --check-size: 0.85rem;
   --board-cell: min(32px, 100cqi / 8);
   --token-opacity: 1;
+  --faces-size: 0.8rem;
+  --slot-height: 32px;
 
   display: grid;
   place-items: center;

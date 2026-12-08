@@ -61,4 +61,15 @@ describe("HowItsBuilt", () => {
       "CODE",
     );
   });
+
+  // The design review of T16 found the Portfolio part showing its backticks.
+  it("shows code in what a part does as code, without its backticks", () => {
+    const portfolio = caseStudies.find((study) => study.id === "portfolio");
+    if (!portfolio) throw new Error("No Portfolio case study");
+
+    render(<HowItsBuilt parts={portfolio.parts} lanes={portfolio.lanes} />);
+
+    expect(screen.getByText("main").tagName).toBe("CODE");
+    expect(screen.queryByText(/`/)).toBeNull();
+  });
 });

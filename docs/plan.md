@@ -156,7 +156,7 @@ export type YearProject = {
 export type Year = { year: "2026" | "2025" | "2024" | "earlier"; heading: string; aside: string; projects: YearProject[] };
 
 export type CaseStudy = {
-  id: "jwt" | "draughts" | "picktime" | "portfolio";
+  id: string;                                  // the section's anchor: a project is added with content only (spec section 6.1.5, item 5; owner, 2026-12-08)
   name: string; kicker: string; summary: string;
   problem: string;                             // one or two sentences; text in `backticks` shows as code
   note?: { text: string; link: Link };         // the Draughts sentence about the owner's grandad, and the About page link (spec section 6.1.5)
@@ -165,9 +165,16 @@ export type CaseStudy = {
   also?: Highlight;                            // a related project under the diagram: "Also: the documentation site."
   results: Stat[]; countedOn: string;          // up to four numbers (spec section 6.1.5, item 2)
   technology: string[]; links: Link[];
-  drawing: "jwt" | "draughts" | "picktime" | "portfolio";
-  drawingLabel: string;                        // what the drawing shows, for a reader who cannot see it
-  caption: string;                             // the line under the drawing: "The four checks pass in turn"
+  drawing?: {                                  // none: the project still looks complete (spec section 6.1.5, item 3)
+    name: "jwt" | "draughts" | "picktime" | "portfolio";   // the drawing, and the project's mark in the index
+    label: string;                             // what the drawing shows, for a reader who cannot see it
+    caption: string;                           // the line under the drawing: "The four checks pass in turn"
+  };
+};
+
+export type EarlierProject = {                 // a smaller entry (spec section 6.1.5, items 1 and 2; owner, 2026-12-08)
+  name: string; text: string; tags: string[]; links: Link[];
+  drawing?: { name: "tree" | "vue-modal"; label: string };   // plays on hover, focus or tap, as on the home page's cards
 };
 
 export type ProjectCard = {

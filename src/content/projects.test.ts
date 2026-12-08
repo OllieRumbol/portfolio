@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import {
   caseStudies,
   draughtsCapture,
+  earlierProjects,
   jwtDrawing,
   picktimeDrawing,
+  portfolioDrawing,
   projectCards,
+  projectsIntro,
 } from "@/content/projects";
 import { captureFaults } from "@/lib/draughts";
 
@@ -106,8 +109,28 @@ describe("the case studies", () => {
   const sentences = (text: string) =>
     text.split(/(?<=[.!?])\s+/).filter((sentence) => sentence.length > 0);
 
-  it("show the JWT Validator and Draughts Game, in the spec's order", () => {
-    expect(caseStudies.map((study) => study.id)).toEqual(["jwt", "draughts"]);
+  it("show the four case studies, in the spec's order", () => {
+    expect(caseStudies.map((study) => study.id)).toEqual([
+      "jwt",
+      "draughts",
+      "picktime",
+      "portfolio",
+    ]);
+  });
+
+  // Each id is a section's anchor, so two the same would break the index's links.
+  it("give each case study its own id", () => {
+    const ids = caseStudies.map((study) => study.id);
+
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("are counted right in the page's introduction", () => {
+    expect(projectsIntro).toMatch(
+      /^Four projects .* and two from earlier on\./,
+    );
+    expect(caseStudies).toHaveLength(4);
+    expect(earlierProjects).toHaveLength(2);
   });
 
   it.each(caseStudies)(
@@ -129,7 +152,7 @@ describe("the case studies", () => {
   it.each(caseStudies)("$name closes every backtick it opens", (study) => {
     const texts = [
       study.problem,
-      ...study.parts.map((part) => part.where ?? ""),
+      ...study.parts.flatMap((part) => [part.text, part.where ?? ""]),
     ];
 
     for (const text of texts) {
@@ -137,17 +160,27 @@ describe("the case studies", () => {
     }
   });
 
-  it.each(caseStudies)("$name shows at most four results", (study) => {
-    expect(study.results.length).toBeGreaterThan(0);
-    expect(study.results.length).toBeLessThanOrEqual(4);
-  });
+  // A result still to be written is a placeholder, which the release check finds.
+  it.each(caseStudies)(
+    "$name shows one to four results, or a placeholder",
+    (study) => {
+      if (study.results.length === 0) {
+        expect(study.countedOn).toContain("[PLACEHOLDER:");
+        return;
+      }
+      expect(study.results.length).toBeLessThanOrEqual(4);
+    },
+  );
 
   // Spec section 6.1.5: each number says what was counted and when.
-  it.each(caseStudies)("$name says when the results were counted", (study) => {
-    expect(study.countedOn).toMatch(
-      /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/,
-    );
-  });
+  it.each(caseStudies.filter((study) => study.results.length > 0))(
+    "$name says when the results were counted",
+    (study) => {
+      expect(study.countedOn).toMatch(
+        /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December) \d{4}\b/,
+      );
+    },
+  );
 
   it.each(caseStudies)(
     "$name links to the technology and the code",
@@ -169,6 +202,18 @@ describe("the case studies", () => {
     );
   });
 
+  // The figures from the PicktimeAutomation repository, counted on 8 December 2026.
+  it("Picktime Automation shows the counted figures", () => {
+    const picktime = caseStudies.find((study) => study.id === "picktime");
+
+    expect(picktime?.results.map((stat) => stat.value)).toEqual([
+      "00:05",
+      "107",
+      "25",
+      "£0",
+    ]);
+  });
+
   // The figures from the DraughtsGameFunction repository (spec section 6.1.5).
   it("Draughts Game shows the measured figures", () => {
     const draughts = caseStudies.find((study) => study.id === "draughts");
@@ -179,5 +224,48 @@ describe("the case studies", () => {
       "92%",
       "3×",
     ]);
+  });
+});
+
+// Spec section 6.1.5, items 1 and 2: the smaller entries under the case studies.
+describe("the earlier projects", () => {
+  it("show the Tree Calculator and Dynamic Vue Modal, in the spec's order", () => {
+    expect(earlierProjects.map((project) => project.name)).toEqual([
+      "Tree Calculator",
+      "Dynamic Vue Modal",
+    ]);
+  });
+
+  it.each(earlierProjects)(
+    "$name has its text, technology and a link to the code",
+    (project) => {
+      expect(project.text.length).toBeGreaterThan(0);
+      expect(project.tags.length).toBeGreaterThan(0);
+      expect(project.links.length).toBeGreaterThan(0);
+      for (const link of project.links) {
+        expect(link.href, link.label).toMatch(/^https:\/\//);
+      }
+    },
+  );
+});
+
+// The Portfolio drawing: where this site is in its own process.
+describe("the Portfolio drawing", () => {
+  it("has the current stage among its stages", () => {
+    expect(portfolioDrawing.stages.map((stage) => stage.name)).toContain(
+      portfolioDrawing.current,
+    );
+  });
+
+  it("dates each approved stage", () => {
+    const current = portfolioDrawing.stages.findIndex(
+      (stage) => stage.name === portfolioDrawing.current,
+    );
+
+    for (const stage of portfolioDrawing.stages.slice(0, current)) {
+      expect(stage.note, stage.name).toMatch(
+        /^Approved \d{1,2} [A-Z][a-z]{2}$/,
+      );
+    }
   });
 });

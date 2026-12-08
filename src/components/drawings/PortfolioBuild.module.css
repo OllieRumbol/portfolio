@@ -1,0 +1,110 @@
+/* From .track5 in docs/design/mockups/projects-v3.html. The plain style is the finished
+   drawing: done stages ticked, and the current stage marked. */
+.track {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track li {
+  display: grid;
+  grid-template-columns: 30px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--on-green);
+}
+
+.dot svg {
+  width: 14px;
+  height: 14px;
+}
+
+.track small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 400;
+}
+
+.track .done {
+  color: var(--ink);
+}
+
+.done .dot {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.track .now {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.now .dot {
+  border-color: var(--green);
+}
+
+.now .dot::after {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  content: "";
+}
+
+/* Only on screen: a printed page shows the drawing finished (usePlayOnView). */
+@media screen {
+  .track[data-play="waiting"] .done .dot svg {
+    opacity: 0;
+  }
+}
+
+/* Each done stage ticks in turn, then the current stage rings. */
+.track[data-play="playing"] .done .dot svg {
+  animation: pop 0.4s var(--at) both;
+}
+
+.track[data-play="playing"] .now .dot {
+  animation: ring 1.4s var(--at) 3 ease-out;
+}
+
+@keyframes pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  70% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ring {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 45%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 12px transparent;
+  }
+}
