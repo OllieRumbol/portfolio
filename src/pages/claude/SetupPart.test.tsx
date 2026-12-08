@@ -108,6 +108,17 @@ describe("SetupPart", () => {
       expect(terminal?.textContent).toBe(
         lines.map((line) => line.text).join("\n"),
       );
+
+      // Plan section 3.6: red marks only the failed build line, green only the fix.
+      const spans = [...(terminal?.querySelectorAll("span") ?? [])];
+      const marked = (kind: string) =>
+        spans
+          .filter((span) => span.className.includes(kind))
+          .map((span) => span.textContent?.trim());
+      expect(marked("error")).toEqual([
+        "error CS0103: The name 'board' does not exist in the current context",
+      ]);
+      expect(marked("ok")).toEqual(["> Fixed. Build succeeded. Turn ends."]);
     });
 
     it("lists every retrospective with its date", () => {

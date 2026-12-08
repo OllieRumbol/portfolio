@@ -62,12 +62,12 @@ export const claudeTeaser: ClaudeTeaserContent = {
 export const claudeHead = {
   heading: "How I work with Claude",
   summary:
-    "I use Claude Code to build, inside a setup I wrote myself. Every project goes through the same six steps, and nothing starts until the step before it is approved. Independent reviewers check every change. After each project, what went wrong becomes a change to the setup, so the next project starts from a better place.",
-  // The setup repository's first commit, its commits since, and the retrospective commits.
+    "I use Claude Code to build, inside a setup I wrote myself. Every project goes through the same six steps, and nothing starts until the step before it is approved. Independent reviewers check every change to behaviour. After each project, what went wrong becomes a change to the setup, so the next project starts from a better place.",
+  // The setup repository's first commit, the commits after it, and the retrospective commits.
   // The Picktime retrospective is two commits on one day.
   facts: [
     { term: "Setup started", detail: "14 October 2026" },
-    { term: "Changes since", detail: "32" },
+    { term: "Changes since", detail: "31" },
     { term: "Retrospectives", detail: "7, across 5 projects" },
   ],
 };
@@ -182,7 +182,7 @@ export const setupParts: SetupPart[] = [
     title: "Reviewers",
     meta: "2 agents and /code-review",
     decision:
-      "Each task is checked by a review agent that never sees the working conversation.",
+      "Each task that changes behaviour is checked by a review agent that never sees the working conversation.",
     reason:
       "A reviewer that has followed the reasoning tends to accept it. A fresh one sees only the result, so it judges the work and not the story. A code review then looks for bugs, and a design review checks each page that changed.",
     drawing: "sees",
@@ -227,7 +227,7 @@ export const setupParts: SetupPart[] = [
     title: "Cost rule",
     meta: "In CLAUDE.md",
     decision:
-      "Everything runs inside free tiers. A cost needs my approval first.",
+      "Everything runs inside free tiers where it can. Any cost needs my approval first.",
     reason:
       "Each Azure project has a budget alert on its resource group, and its plan lists every resource with its free allowance and expected use.",
     drawing: "budgets",

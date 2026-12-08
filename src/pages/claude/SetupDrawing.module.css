@@ -218,6 +218,8 @@
 
 .retros small {
   color: var(--muted);
+  /* A date range wraps as one, so "4 Nov" stays together. */
+  white-space: nowrap;
 }
 
 /* Plugins: one tag each. */
