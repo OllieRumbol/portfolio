@@ -61,4 +61,18 @@ describe("HowItsBuilt", () => {
       "CODE",
     );
   });
+
+  // The design review of T16 found a part showing its backticks.
+  it("shows code in what a part does as code, without its backticks", () => {
+    const [first, second] = jwt.parts;
+    const withCode = {
+      ...first,
+      text: "Every change reaches `main` through a pull request.",
+    };
+
+    render(<HowItsBuilt parts={[withCode, second]} lanes={jwt.lanes} />);
+
+    expect(screen.getByText("main").tagName).toBe("CODE");
+    expect(screen.queryByText(/`/)).toBeNull();
+  });
 });

@@ -16,7 +16,9 @@ function PartNode({ part }: PartNodeProps) {
   return (
     <div className={styles.node}>
       <h4>{part.title}</h4>
-      <p>{part.text}</p>
+      <p>
+        <CodeText text={part.text} />
+      </p>
       <div className={styles.tags}>
         {part.tags.map((tag) => (
           <Tag key={tag} name={tag} />

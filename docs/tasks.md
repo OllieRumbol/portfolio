@@ -304,17 +304,22 @@ Base branch: release/redesign
     - Do not release between T15 and T16: the index shows two tiles, and the intro says "Four projects". Pull request #33 removed the Experience page's extra 72 px scroll offset.
     - For T16: add the Portfolio drawing to `drawings` in `CaseStudy.tsx`, replace the `laterSections` placeholders in `ProjectsPage.tsx`, add the closing contact ("Want to talk?"), and size the Picktime drawing (the mock-up uses `.faces` 0.8rem and `.cell` 32px).
 
-- [ ] **T16 — Add the Picktime and Portfolio case studies and the earlier projects**
-  - Refs: spec 6.1.5; plan 3.1 (`EarlierProjects`, `PortfolioBuild`, `ExpressionTree`, `VueModal`), plan 3.4 (`projects.ts`, missing content)
+- [x] **T16 — Add the Picktime case study, the earlier projects and the Site source link**
+  - Refs: spec 6.1.5, spec 6.1.9 item 3; plan 3.1 (`EarlierProjects`, `ExpressionTree`, `VueModal`), plan 3.3 (`CaseStudy`, `Place`), plan 3.4 (`projects.ts`, missing content)
   - Depends on: T15
   - Done when:
-    - The Picktime Automation and Portfolio case studies are complete, as in `projects-v3.html`, with the Portfolio drawing.
+    - The Picktime Automation case study is complete, as in `projects-v3.html`. The footer of every page links to the site's source (spec section 6.1.9, item 3).
     - The Tree Calculator and Dynamic Vue Modal show as earlier projects, with their drawings.
     - Adding a project needs content only (spec section 6.1.5, item 5). A component test shows it.
     - The page checks pass for the whole page.
     - The pull request has the wording table, and lists each placeholder still waiting for the owner.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Evidence: pull request #39. Owner, 2026-12-08: plan 3.3 option A (`CaseStudy.id` a `string`, one optional `drawing`, new `EarlierProject`), plan 3.1 `ClosingContact`, and plan 3.3 `Part.text` shows `backticks` as code.
+    - The wording changes from the mock-up after the fact checks (107 test methods, "October to March", the earlier projects' text) are in the pull request's wording table.
+    - Mock-up differences: the earlier cards have a 45 px corner (mock-up updated) with tags at the foot; no "Runs at 00:05" hint; a result value shrinks in a narrow cell.
+    - Owner, 2026-12-08: the Portfolio case study, its drawing and its skill-map place are removed, and the footer has a "Site source" link (spec 6.1.5, 6.1.9 item 3). The index row has one column per project (option A); revisit it at five projects.
+    - Owner, 2026-12-08: Picktime cost 8p on the Azure bill for November 2026, not £0. The Dynamic Vue third tag is AWS S3. No placeholder is left on the Projects page except its page description.
 
 - [ ] **T17 — Build the Claude page loop and setup parts**
   - Refs: spec 6.1.6, spec 6.2, spec 6.5 item 6; plan 3.1 (claude), plan 3.3 (`SetupPart`), plan 3.4 (`claude.ts`), plan 3.6 (terminal colours)

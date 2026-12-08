@@ -168,10 +168,12 @@
   border-right-color: var(--line);
 }
 
+/* A label uses the whole 128 px column, not only the lane inside it. On CI's Linux fonts
+   "slots, then bookings" is 110 px, 2 px wider than the lane (test 8, run 48055513561). */
 .lane span {
   position: absolute;
-  right: 0;
-  left: 0;
+  right: -10px;
+  left: -10px;
   color: var(--muted);
   font-size: 0.72rem;
   text-align: center;

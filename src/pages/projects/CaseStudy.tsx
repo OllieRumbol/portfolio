@@ -12,10 +12,10 @@ import styles from "@/pages/projects/CaseStudy.module.css";
 
 type CaseStudyProps = { study: CaseStudyContent };
 
-// The drawings from the home page's project cards. T16 adds the Portfolio drawing.
-const drawings: Partial<
-  Record<CaseStudyContent["drawing"], ComponentType<{ state: PlayState }>>
-> = {
+type DrawingName = NonNullable<CaseStudyContent["drawing"]>["name"];
+
+// The drawings from the home page's project cards.
+const drawings: Record<DrawingName, ComponentType<{ state: PlayState }>> = {
   jwt: JwtChecks,
   draughts: DraughtsCapture,
   picktime: PicktimeBooking,
@@ -28,23 +28,24 @@ const externalLink = { target: "_blank", rel: "noopener noreferrer" };
 // The drawing plays when it comes on screen, and stays beside the story on a wide screen.
 export function CaseStudy({ study }: CaseStudyProps) {
   const { ref, state, replay } = usePlayOnView<HTMLDivElement>();
-  const Drawing = drawings[study.drawing];
+  const drawing = study.drawing;
+  const Drawing = drawing && drawings[drawing.name];
   const headingId = `${study.id}-heading`;
 
   return (
     <section id={study.id} className={styles.case} aria-labelledby={headingId}>
-      {Drawing && (
+      {drawing && Drawing && (
         <figure className={styles.specimen}>
           <div
             ref={ref}
             className={styles.visual}
             role="img"
-            aria-label={study.drawingLabel}
+            aria-label={drawing.label}
           >
             <Drawing state={state} />
           </div>
           <figcaption className={styles.caption}>
-            <span>{study.caption}</span>
+            <span>{drawing.caption}</span>
             {/* Only when the drawing can play: not without JavaScript, and not with
                 reduced motion, where it always shows finished. */}
             {state !== "finished" && (
@@ -102,11 +103,13 @@ export function CaseStudy({ study }: CaseStudyProps) {
         )}
 
         <h3>Result</h3>
-        <div className={styles.stats}>
-          {study.results.map((stat) => (
-            <Stat key={stat.label} stat={stat} />
-          ))}
-        </div>
+        {study.results.length > 0 && (
+          <div className={styles.stats}>
+            {study.results.map((stat) => (
+              <Stat key={stat.label} stat={stat} />
+            ))}
+          </div>
+        )}
         <p className={styles.counted}>{study.countedOn}</p>
 
         <h3>Built with</h3>

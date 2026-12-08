@@ -456,9 +456,10 @@ test("the Experience page's PageSuite, AXA PPP, skills and education match exper
   expect(differences).toEqual([]);
 });
 
-// T15: the Projects page title, the index, and the JWT Validator and Draughts Game case
-// studies. The page's parts are found by their structure, as the class names are hashed.
-test("the Projects page's index and first two case studies match projects-v3.html (test 12)", async ({
+// T15 and T16: the Projects page title, the index, the three case studies, the earlier
+// projects and the closing contact. The page's parts are found by their structure, as the
+// class names are hashed.
+test("the Projects page matches projects-v3.html (test 12)", async ({
   page,
 }) => {
   const projectParts: Part[] = [
@@ -481,7 +482,7 @@ test("the Projects page's index and first two case studies match projects-v3.htm
       page: 'nav[aria-label="Projects on this page"] a',
     },
   ];
-  for (const id of ["jwt", "draughts"]) {
+  for (const id of ["jwt", "draughts", "picktime"]) {
     projectParts.push(
       {
         measure: "grid columns",
@@ -527,6 +528,39 @@ test("the Projects page's index and first two case studies match projects-v3.htm
       },
     );
   }
+  projectParts.push(
+    {
+      measure: "title size",
+      name: "Earlier projects",
+      mockup: ".earlier > h2",
+      page: "#earlier > h2",
+    },
+    {
+      measure: "grid columns",
+      name: "Earlier projects",
+      mockup: ".pair",
+      page: "#earlier > div",
+    },
+    {
+      measure: "card radius",
+      name: "Earlier project",
+      mockup: ".pair .card",
+      page: "#earlier article",
+    },
+    {
+      measure: "content width",
+      name: "Earlier project drawing",
+      mockup: ".pair .visual",
+      page: "#earlier [role=img]",
+    },
+    {
+      measure: "title size",
+      name: "Closing contact",
+      mockup: ".cta h2",
+      // The only section on this page without an id, wherever it sits.
+      page: "main > section:not([id]) h2",
+    },
+  );
 
   const differences = await differencesFromMockup(
     page,

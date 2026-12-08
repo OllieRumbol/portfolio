@@ -11,7 +11,6 @@ export type Place =
   | "JWT Validator"
   | "Draughts Game"
   | "Picktime Automation"
-  | "Portfolio"
   | "Tree Calculator"
   | "Dynamic Vue Modal";
 
@@ -105,7 +104,9 @@ export type Year = {
 };
 
 export type CaseStudy = {
-  id: "jwt" | "draughts" | "picktime" | "portfolio";
+  // The section's anchor, for example "jwt". A project is added with content only (spec
+  // section 6.1.5, item 5; owner, 2026-12-08).
+  id: string;
   name: string;
   kicker: string;
   summary: string;
@@ -124,11 +125,30 @@ export type CaseStudy = {
   countedOn: string;
   technology: string[];
   links: Link[];
-  drawing: "jwt" | "draughts" | "picktime" | "portfolio";
-  // What the drawing shows, for a reader who cannot see it.
-  drawingLabel: string;
-  // The line under the drawing, for example "The four checks pass in turn".
-  caption: string;
+  // A project without a drawing still looks complete (spec section 6.1.5, item 3).
+  drawing?: {
+    // Which drawing, and so the project's mark in the index.
+    name: "jwt" | "draughts" | "picktime";
+    // What the drawing shows, for a reader who cannot see it.
+    label: string;
+    // The line under the drawing, for example "The four checks pass in turn".
+    caption: string;
+  };
+};
+
+// A smaller entry under "Earlier projects" (spec section 6.1.5, items 1 and 2): its name,
+// a short description, the technology and its links.
+export type EarlierProject = {
+  name: string;
+  text: string;
+  tags: string[];
+  links: Link[];
+  // Plays when the reader points at the card, focuses it or taps it.
+  drawing?: {
+    name: "tree" | "vue-modal";
+    // What the drawing shows, for a reader who cannot see it.
+    label: string;
+  };
 };
 
 // A featured project's card on the home page. Its tags are shorter than the case study's
@@ -155,7 +175,8 @@ export type DraughtsPosition = {
   move: { from: Square; over: Square; to: Square };
 };
 
-// A part of a "How it's built" diagram. Text in `backticks` in `where` shows as code.
+// A part of a "How it's built" diagram. Text in `backticks` in `text` and `where` shows as
+// code.
 export type Part = {
   title: string;
   text: string;

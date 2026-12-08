@@ -57,9 +57,10 @@ test.describe("print (test 30)", () => {
 
     await page.emulateMedia({ media: "print" });
 
+    // In print the address joins the link's name, so "Site source" matches "GitHub" too.
     const gitHub = page
       .getByRole("contentinfo")
-      .getByRole("link", { name: "GitHub" });
+      .getByRole("link", { name: /^GitHub/ });
     const href = await gitHub.getAttribute("href");
     const after = await gitHub.evaluate(
       (link) => getComputedStyle(link, "::after").content,

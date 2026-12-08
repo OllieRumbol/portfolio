@@ -1,13 +1,18 @@
-import type { CaseStudy, DraughtsPosition, ProjectCard } from "@/types/content";
+import type {
+  CaseStudy,
+  DraughtsPosition,
+  EarlierProject,
+  ProjectCard,
+} from "@/types/content";
 
 // The line under the Projects page title, from projects-v3.html.
 export const projectsIntro =
-  "Four projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.";
+  "Three projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.";
 
 // The featured projects' case studies on the Projects page, in the order of spec section
 // 6.1.5. The wording starts from projects-v3.html. The facts come from each project's own
 // repository, and the numbers were counted again on the date each one gives. T16 adds the
-// Picktime Automation and Portfolio case studies.
+// Picktime Automation case study.
 export const caseStudies: CaseStudy[] = [
   {
     id: "jwt",
@@ -82,10 +87,12 @@ export const caseStudies: CaseStudy[] = [
         href: "https://github.com/OllieRumbol/JWTValidator",
       },
     ],
-    drawing: "jwt",
-    drawingLabel:
-      "A token passes the library's four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
-    caption: "The four checks pass in turn",
+    drawing: {
+      name: "jwt",
+      label:
+        "A token passes the library's four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
+      caption: "The four checks pass in turn",
+    },
   },
   {
     id: "draughts",
@@ -167,10 +174,125 @@ export const caseStudies: CaseStudy[] = [
         href: "https://github.com/OllieRumbol/draughtsgame",
       },
     ],
-    drawing: "draughts",
-    drawingLabel:
-      "A light man jumps a dark man and takes it, a legal capture under the house rules.",
-    caption: "A legal capture under the house rules",
+    drawing: {
+      name: "draughts",
+      label:
+        "A light man jumps a dark man and takes it, a legal capture under the house rules.",
+      caption: "A legal capture under the house rules",
+    },
+  },
+  {
+    id: "picktime",
+    name: "Picktime Automation",
+    kicker: "Timer-triggered Azure Function",
+    summary:
+      "Books my archery club's indoor targets the moment they open, so I never book by hand.",
+    problem:
+      "The club books its indoor targets on Picktime, where each slot opens exactly 7 days ahead, at midnight, and is first come, first served. Booking by hand meant being awake at midnight three times a week, from October to March.",
+    // From the PicktimeAutomation README and plan: the schedule, the season, the order of
+    // the bookings, and the retry rule for a booking (its plan section 4.1).
+    parts: [
+      {
+        title: "Azure Function",
+        text: "A timer starts it at 00:05 London time on Tuesday, Thursday and Friday, in the indoor season.",
+        tags: ["C#", ".NET 10", "Timer trigger", "Application Insights"],
+        inner: {
+          title: "Each run",
+          steps: [
+            "Read the free slots, 7 days ahead",
+            "Book 17:00, 18:00 and 19:00, in order",
+            "Where 2b is taken, book 3a",
+            "Log what was booked",
+          ],
+        },
+      },
+      {
+        title: "Picktime",
+        text: "The club's booking system, where each slot opens exactly 7 days ahead, at midnight.",
+        tags: ["External API"],
+        where:
+          "A booking is never resent blindly, because it is not safe to repeat.",
+      },
+    ],
+    lanes: { request: "slots, then bookings", response: "the result" },
+    // Test methods: [TestMethod] in the repository on master. Tasks: the ticked tasks in
+    // its docs/tasks.md, 25 of 25. Cost: the Azure bill for November 2026, from the owner
+    // on 2026-12-08.
+    results: [
+      {
+        value: "00:05",
+        label: "every Tuesday, Thursday and Friday, October to March",
+      },
+      { value: "107", label: "test methods" },
+      { value: "25", label: "planned tasks completed" },
+      { value: "8p", label: "a month to run on Azure" },
+    ],
+    countedOn:
+      "Counted from the repository on 8 December 2026. The cost is from the Azure bill for November 2026.",
+    technology: [
+      "C#",
+      ".NET 10",
+      "Azure Functions",
+      "Application Insights",
+      "MSTest",
+      "GitHub Actions",
+    ],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/OllieRumbol/PicktimeAutomation",
+      },
+    ],
+    drawing: {
+      name: "picktime",
+      label:
+        "At 00:05 London time it books target 2b at 17:00, 18:00 and 19:00, seven days ahead. At 18:00, where 2b is taken, it books 3a.",
+      caption: "Where 2b is taken, 3a is booked",
+    },
+  },
+];
+
+// The line under "Earlier projects", from projects-v3.html.
+export const earlierIntro =
+  "Two smaller projects from before I worked this way.";
+
+// The smaller entries, in the order of spec section 6.1.5. The wording starts from
+// projects-v3.html. The facts were checked against each repository on 8 December 2026:
+// TreeCalculator on master (.NET Core 3.1, MSTest), and Dynamic-Vue (dynamic.js).
+export const earlierProjects: EarlierProject[] = [
+  {
+    name: "Tree Calculator",
+    // Non-breaking spaces keep the sum "5 + 3 × 4" on one line (design review of T16).
+    text: "Solves an equation by turning it into a tree, then solving the tree from the bottom up. It follows BIDMAS, so 5 + 3 × 4 gives 17, not 32.",
+    tags: ["C#", ".NET Core", "MSTest"],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/OllieRumbol/TreeCalculator",
+      },
+    ],
+    drawing: {
+      name: "tree",
+      label:
+        "The equation (3 + 4) × 2 as a tree. The tree is solved from the bottom up: 3 + 4 gives 7, then 7 × 2 gives 14.",
+    },
+  },
+  {
+    name: "Dynamic Vue Modal",
+    text: "Adds a login modal to an old page with one script tag, without touching the page's own code. It loads Vue only when the modal is needed, and removes it again when the modal closes.",
+    // The page loaded its scripts from AWS S3 (owner, 2026-12-08).
+    tags: ["JavaScript", "Vue", "AWS S3"],
+    links: [
+      {
+        label: "Code on GitHub",
+        href: "https://github.com/OllieRumbol/Dynamic-Vue",
+      },
+    ],
+    drawing: {
+      name: "vue-modal",
+      label:
+        "An old page stays as it is. A script loads Vue, and a login modal opens over the page.",
+    },
   },
 ];
 

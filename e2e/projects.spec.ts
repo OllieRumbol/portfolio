@@ -1,4 +1,4 @@
-// The Projects page's index and its JWT Validator and Draughts Game case studies (T15;
+// The Projects page: its index, case studies and earlier projects (T15 and T16;
 // spec section 6.1.5; plan section 3.6).
 import { expect, test } from "@playwright/test";
 import { caseStudies } from "../src/content/projects.ts";
@@ -137,4 +137,21 @@ test("the Draughts board fits its box on a 360 px phone", async ({ page }) => {
   });
 
   expect(sizes.board).toBeLessThanOrEqual(sizes.box);
+});
+
+// T16: the earlier projects' drawings play as the home page's project cards do.
+test("an earlier project's drawing plays when the pointer is over its card", async ({
+  page,
+}) => {
+  await page.goto(address);
+  const card = page.locator("#earlier article").filter({
+    has: page.getByRole("heading", { name: "Dynamic Vue Modal" }),
+  });
+  const drawing = card.locator("[data-play]");
+
+  await card.scrollIntoViewIfNeeded();
+  await expect(drawing).toHaveAttribute("data-play", "waiting");
+  await card.hover();
+
+  await expect(drawing).toHaveAttribute("data-play", "playing");
 });

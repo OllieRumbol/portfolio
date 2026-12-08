@@ -8,6 +8,7 @@ import {
   fakeMatchMedia,
   removeBrowserFakes,
 } from "@/test/browserFakes";
+import type { CaseStudy as CaseStudyContent } from "@/types/content";
 
 const [jwt, draughts] = caseStudies;
 
@@ -95,9 +96,11 @@ describe("CaseStudy", () => {
     const figure = screen.getByRole("figure");
 
     expect(
-      within(figure).getByRole("img", { name: draughts.drawingLabel }),
+      within(figure).getByRole("img", { name: draughts.drawing?.label }),
     ).toBeInTheDocument();
-    expect(within(figure).getByText(draughts.caption)).toBeInTheDocument();
+    expect(
+      within(figure).getByText(draughts.drawing?.caption ?? ""),
+    ).toBeInTheDocument();
   });
 
   it("has no Replay button when the drawing cannot play", () => {
@@ -114,7 +117,7 @@ describe("CaseStudy", () => {
     // Only a little of it is on screen, so it waits.
     fakeIntersectionObserver(0.1);
     render(<CaseStudy study={jwt} />);
-    const drawing = screen.getByRole("img", { name: jwt.drawingLabel });
+    const drawing = screen.getByRole("img", { name: jwt.drawing?.label });
     expect(drawing.firstElementChild).toHaveAttribute("data-play", "waiting");
 
     await user.click(
@@ -122,5 +125,46 @@ describe("CaseStudy", () => {
     );
 
     expect(drawing.firstElementChild).toHaveAttribute("data-play", "playing");
+  });
+
+  it("shows no results row until the results are written", () => {
+    const unreleased: CaseStudyContent = {
+      ...jwt,
+      results: [],
+      countedOn: "[PLACEHOLDER: the result, written at the release]",
+    };
+
+    const { container } = render(<CaseStudy study={unreleased} />);
+
+    expect(screen.getByText(unreleased.countedOn)).toBeInTheDocument();
+    expect(container.querySelector("[class*='stats']")).toBeNull();
+  });
+
+  // Spec section 6.1.5, item 5: a project is added with content only.
+  it("shows a case study added with content only, even one with no drawing", () => {
+    const added: CaseStudyContent = {
+      id: "made-up",
+      name: "Made-up Project",
+      kicker: "A test",
+      summary: "A made-up project.",
+      problem: "A made-up problem for this test.",
+      parts: [
+        { title: "First part", text: "It asks.", tags: [] },
+        { title: "Second part", text: "It answers.", tags: [] },
+      ],
+      lanes: { request: "the question", response: "the answer" },
+      results: [{ value: "1", label: "made-up result" }],
+      countedOn: "Counted on 8 December 2026.",
+      technology: ["TypeScript"],
+      links: [{ label: "Code on GitHub", href: "https://example.com/code" }],
+    };
+
+    render(<CaseStudy study={added} />);
+
+    expect(
+      screen.getByRole("region", { name: "Made-up Project" }),
+    ).toHaveAttribute("id", "made-up");
+    expect(screen.queryByRole("figure")).toBeNull();
+    expect(screen.getByText("made-up result")).toBeInTheDocument();
   });
 });

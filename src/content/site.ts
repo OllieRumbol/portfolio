@@ -9,6 +9,13 @@ export const gitHub: Link = {
   href: "https://github.com/OllieRumbol",
 };
 
+// This site's own code. The owner chose the footer link and its text on 2026-12-08, when
+// the Portfolio case study was removed (spec section 6.1.9, item 3).
+export const siteSource: Link = {
+  label: "Site source",
+  href: "https://github.com/OllieRumbol/portfolio",
+};
+
 export const linkedIn: Link = {
   label: "LinkedIn",
   href: "https://www.linkedin.com/in/oliver-bourne-a17aa91a3/",
@@ -17,7 +24,8 @@ export const linkedIn: Link = {
 // The contact action on every page (spec section 6.1.9, item 1).
 export const contactLabel = "Message me on LinkedIn";
 
-// The last section of the home page, above the contact actions (d-modern-v3.html, .cta).
+// The last section of the home page and the Projects page, above the contact actions
+// (.cta in d-modern-v3.html and projects-v3.html).
 export const closingContact = {
   heading: "Want to talk?",
   text: "LinkedIn is the best place to reach me.",
