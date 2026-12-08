@@ -1,0 +1,261 @@
+/* The setup parts' drawings, from .cl-trim, .cl-flow, .cl-sees, .cl-term, .cl-retros,
+   .cl-plugin-tags and .cl-budgets in docs/design/mockups/claude.html.
+
+   A drawing that plays has its finished state as its plain style. "waiting" is the start,
+   on screen only, so a printed page shows it finished (plan section 3.5). */
+
+/* Global instructions: the file got shorter, and lost no rule. */
+.trim {
+  display: grid;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.trim > div {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 8px;
+}
+
+.trim i {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.today i {
+  transform-origin: left;
+  background: var(--green);
+}
+
+@media screen {
+  .trim[data-play="waiting"] .today i {
+    transform: scaleX(var(--start-scale));
+  }
+}
+
+.trim[data-play="playing"] .today i {
+  animation: shrink 900ms 300ms ease-in-out both;
+}
+
+@keyframes shrink {
+  from {
+    transform: scaleX(var(--start-scale));
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Planning and the task skill: a row of steps, ending in the result. */
+.flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.78rem;
+}
+
+.flowStep {
+  display: contents;
+}
+
+.flowStep > span {
+  padding: 5px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.flowStep > span.done {
+  border-color: transparent;
+  background: var(--green-soft);
+  color: var(--green-on-soft);
+  font-weight: 600;
+}
+
+.flow i {
+  color: var(--muted);
+  font-style: normal;
+}
+
+/* Reviewers: what a reviewer sees, and what it never sees. */
+.sees {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  font-size: 0.82rem;
+}
+
+.sees p {
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+}
+
+.sees b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.sees .never {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.sees .never b {
+  color: var(--muted);
+}
+
+/* Hooks: a turn cannot end on code that does not build. */
+.caption {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.terminal {
+  min-height: 6.4em;
+  margin: 0;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--term-bg);
+  color: var(--term-ink);
+  font-size: 0.76rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.error {
+  color: var(--term-error);
+}
+
+.ok {
+  color: var(--term-ok);
+}
+
+@media screen {
+  .terminal[data-play="waiting"] span {
+    opacity: 0;
+  }
+}
+
+.terminal[data-play="playing"] span {
+  animation: type 1ms both;
+}
+
+.terminal[data-play="playing"] span:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.terminal[data-play="playing"] span:nth-child(2) {
+  animation-delay: 0.7s;
+}
+
+.terminal[data-play="playing"] span:nth-child(3) {
+  animation-delay: 1.3s;
+}
+
+.terminal[data-play="playing"] span:nth-child(4) {
+  animation-delay: 1.9s;
+}
+
+.terminal[data-play="playing"] span:nth-child(5) {
+  animation-delay: 2.6s;
+}
+
+@keyframes type {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Retrospectives: every one is real, dated and named. */
+.retros {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0 0 0 14px;
+  border-left: 2px solid var(--line);
+  font-size: 0.82rem;
+  list-style: none;
+}
+
+.retros li {
+  position: relative;
+  color: var(--ink);
+  line-height: 1.3;
+}
+
+.retros li::before {
+  position: absolute;
+  top: 4px;
+  left: -20px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px var(--surface);
+  content: "";
+}
+
+.retros small {
+  color: var(--muted);
+}
+
+/* Plugins: one tag each. */
+.plugins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+}
+
+.plugins > span {
+  font-size: 0.75rem;
+}
+
+/* Cost rule: the budget on each Azure project. */
+.budgets {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.82rem;
+}
+
+.budgets div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+}
+
+.budgets dt {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.budgets dd {
+  margin: 0;
+  color: var(--muted);
+}

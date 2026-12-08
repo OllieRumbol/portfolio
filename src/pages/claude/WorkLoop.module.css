@@ -1,0 +1,333 @@
+/* From .cl-loop in docs/design/mockups/claude.html.
+
+   The plain style is the finished drawing: every step lit and the loop closed. "waiting" is
+   the start, on screen only, so a printed page shows it finished. "playing" moves from one
+   to the other (plan section 3.5). */
+.loop {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.setup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: var(--green-soft);
+}
+
+.setup strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.setup span {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+/* A line from the setup down into each step. */
+.feeds {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: 26px;
+}
+
+.feeds i {
+  justify-self: center;
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(var(--green), transparent);
+  opacity: 0.5;
+}
+
+.steps {
+  display: grid;
+  position: relative;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  position: relative;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1.5px solid var(--green);
+  border-radius: 14px;
+  background: var(--green-soft);
+}
+
+.step b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.step small {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+.number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* A short line joins each step to the next. */
+.step:not(:last-child)::after {
+  position: absolute;
+  top: 26px;
+  right: -9px;
+  width: 8px;
+  height: 2px;
+  background: var(--line);
+  content: "";
+}
+
+.reviewers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.reviewers span {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.7rem;
+  white-space: nowrap;
+}
+
+/* The retrospective's line back to the setup. */
+.return {
+  display: block;
+  width: 100%;
+  height: 44px;
+  overflow: visible;
+}
+
+.return path {
+  fill: none;
+  stroke: var(--green);
+  stroke-dasharray: 6 6;
+  stroke-width: 2;
+}
+
+.closing {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.closing b {
+  margin-right: 6px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Below 1140 px the steps wrap onto rows, so the lines from the setup and back to it have
+   nowhere to go. The closing line becomes a dashed box instead. */
+@media (max-width: 1139px) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .feeds,
+  .return,
+  .step:not(:last-child)::after {
+    display: none;
+  }
+
+  .setup {
+    margin-bottom: 12px;
+  }
+
+  .closing {
+    justify-content: flex-start;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1.5px dashed var(--green);
+    border-radius: 12px;
+    text-align: left;
+  }
+}
+
+@media (max-width: 760px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The start of the drawing: no step lit, no reviewer and no line back. */
+@media screen {
+  .loop:not([data-play="finished"]) .step {
+    border-color: var(--line);
+    background: var(--raised);
+  }
+
+  .loop:not([data-play="finished"]) .number {
+    background: var(--line);
+    color: var(--ink);
+  }
+
+  .loop[data-play="waiting"] .reviewers span {
+    opacity: 0;
+  }
+
+  .loop[data-play="waiting"] .return {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+/* Each step lights in turn, the reviewers appear, then the retrospective feeds the setup. */
+.loop[data-play="playing"] .step {
+  animation: light 300ms both;
+}
+
+.loop[data-play="playing"] .number {
+  animation: lightNumber 300ms both;
+}
+
+.loop[data-play="playing"] .step:nth-child(1),
+.loop[data-play="playing"] .step:nth-child(1) .number {
+  animation-delay: 0.2s;
+}
+
+.loop[data-play="playing"] .step:nth-child(2),
+.loop[data-play="playing"] .step:nth-child(2) .number {
+  animation-delay: 0.6s;
+}
+
+.loop[data-play="playing"] .step:nth-child(3),
+.loop[data-play="playing"] .step:nth-child(3) .number {
+  animation-delay: 1s;
+}
+
+.loop[data-play="playing"] .step:nth-child(4),
+.loop[data-play="playing"] .step:nth-child(4) .number {
+  animation-delay: 1.4s;
+}
+
+.loop[data-play="playing"] .step:nth-child(5),
+.loop[data-play="playing"] .step:nth-child(5) .number {
+  animation-delay: 1.8s;
+}
+
+.loop[data-play="playing"] .step:nth-child(6),
+.loop[data-play="playing"] .step:nth-child(6) .number {
+  animation-delay: 2.6s;
+}
+
+.loop[data-play="playing"] .reviewers span {
+  animation: pop 0.35s both;
+}
+
+.loop[data-play="playing"] .reviewers span:nth-child(1) {
+  animation-delay: 1.95s;
+}
+
+.loop[data-play="playing"] .reviewers span:nth-child(2) {
+  animation-delay: 2.1s;
+}
+
+.loop[data-play="playing"] .reviewers span:nth-child(3) {
+  animation-delay: 2.25s;
+}
+
+.loop[data-play="playing"] .return {
+  animation: reveal 900ms 2.9s ease-out both;
+}
+
+.loop[data-play="playing"] .setup {
+  animation: glow 900ms 3.8s ease-out;
+}
+
+@keyframes light {
+  to {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+}
+
+@keyframes lightNumber {
+  to {
+    background: var(--green);
+    color: var(--on-green);
+  }
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--green) 55%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 14px transparent;
+  }
+}

@@ -45,3 +45,7 @@ words:
   - Vitest
   # The order of operations, from the Tree Calculator (src/content/projects.ts).
   - BIDMAS
+  # The Claude page: a drawing's name in the SetupPart type (plan section 3.3), and a plugin
+  # name from the owner's Claude settings (src/content/claude.ts).
+  - retros
+  - aspnetcore

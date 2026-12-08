@@ -332,6 +332,11 @@ Base branch: release/redesign
     - The pull request has the wording table, and lists each extract for the owner to check.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Facts checked against the setup repository on 2026-12-08 and changed from the mock-up: CLAUDE.md 272 lines (334 at the start), 3 rules of 528 lines, 2 hooks, 8 plugins, 32 changes, 7 retrospectives across 5 projects (a fifth entry, "Draughts Game web app"). The wording table is in the pull request.
+    - Reviewer wording is changed to match the setup: two review agents and `/code-review`. The terminal shows the full CS0103 message. The rule chooser also speaks "<file> loads <rule>." in a hidden live region. The head facts are a `dl`. `e2e/everyPage.ts` has the new heading.
+    - Outside the `Done when` list: the pace statement and `ClosingContact` close the page now, so T18 adds only its part.
+    - For T18: the results and "Last updated" go between the setup parts and the pace. Count the head facts and the part metas again. The plugins reason is a placeholder for the owner.
+    - Owner, 2026-12-08: spec 6.1.6 "Agents" row corrected (the code review runs in the session), and the "Hooks" part also covers the git guard hook (spec "Hooks" row). The home teaser (T12) still says "five steps" and that every review never sees the conversation: a question in the pull request.
 
 - [ ] **T18 — Count and add the Claude results**
   - Refs: spec 6.1.6 items 3, 4 and 6; plan 3.4 (how the Claude results are counted), plan 7.2 test 19, plan 8.2
