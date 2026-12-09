@@ -1,5 +1,6 @@
-/* The setup parts' drawings, from .cl-trim, .cl-flow, .cl-sees, .cl-term, .cl-retros,
-   .cl-plugin-tags and .cl-budgets in docs/design/mockups/claude.html.
+/* The setup parts' drawings, from .cl-trim, .cl-flow, .cl-sees, .cl-frames, .cl-meter,
+   .cl-term, .cl-checks, .cl-retros, .cl-plugin-tags and .cl-budgets in
+   docs/design/mockups/claude.html.
 
    A drawing that plays has its finished state as its plain style. "waiting" is the start,
    on screen only, so a printed page shows it finished (plan section 3.5). */
@@ -85,7 +86,7 @@
   font-style: normal;
 }
 
-/* Reviewers: what a reviewer sees, and what it never sees. */
+/* Reviewers and project safety rules: what is in, and what is never in. */
 .sees {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -117,6 +118,168 @@
 
 .sees .never b {
   color: var(--muted);
+}
+
+/* Design rules: both widths are approved before any code, and missing content stays
+   visible, from .cl-frames and .cl-hold. */
+.frames {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.frames figure {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.phone,
+.desktop {
+  height: 60px;
+  border: 2px solid var(--green);
+  background: var(--raised);
+}
+
+.phone {
+  width: 34px;
+  border-radius: 7px;
+}
+
+.desktop {
+  width: 104px;
+  border-radius: 6px;
+}
+
+.approved {
+  align-self: center;
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--green-soft);
+  color: var(--green-on-soft);
+  font-weight: 600;
+}
+
+.missing {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 5px 9px;
+  border: 1px dashed var(--muted);
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 0.75rem;
+}
+
+@media screen {
+  [data-play="waiting"] .phone,
+  [data-play="waiting"] .desktop {
+    border-color: var(--line);
+  }
+
+  [data-play="waiting"] .approved {
+    opacity: 0;
+  }
+}
+
+[data-play="playing"] .phone {
+  animation: approve 500ms 200ms ease-out both;
+}
+
+[data-play="playing"] .desktop {
+  animation: approve 500ms 600ms ease-out both;
+}
+
+[data-play="playing"] .approved {
+  animation: type 1ms 1.1s both;
+}
+
+@keyframes approve {
+  from {
+    border-color: var(--line);
+  }
+
+  to {
+    border-color: var(--green);
+  }
+}
+
+/* Session limits: a long session is compacted at the marker, and each task starts clean,
+   from .cl-meter. --share is where the marker sits. */
+.meter {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.bar {
+  position: relative;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.bar i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--share);
+  border-radius: 999px;
+  background: var(--green);
+  transform-origin: left;
+}
+
+.bar b {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: var(--share);
+  width: 2px;
+  background: var(--ink);
+}
+
+.scale {
+  position: relative;
+  height: 1.3em;
+}
+
+.scale span {
+  position: absolute;
+  top: 0;
+}
+
+.scale span:nth-child(2) {
+  left: var(--share);
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.scale span:nth-child(3) {
+  right: 0;
+}
+
+@media screen {
+  .meter[data-play="waiting"] .bar i {
+    transform: scaleX(0);
+  }
+}
+
+.meter[data-play="playing"] .bar i {
+  animation: fill 1200ms 200ms ease-in both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
 }
 
 /* Hooks: a turn cannot end on code that does not build. */
@@ -187,6 +350,89 @@
   }
 }
 
+/* GitHub policy: this site's required checks pass before a merge, and nobody bypasses
+   them, from .cl-checks. */
+.checks {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8rem;
+  list-style: none;
+}
+
+.checks li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.checks li::before {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--on-green);
+  content: "✓" / "";
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.checks li.merge {
+  border-color: transparent;
+  background: var(--green-soft);
+  color: var(--green-on-soft);
+  font-weight: 600;
+}
+
+.checks li.merge::before {
+  content: "→" / "";
+}
+
+.checks small {
+  margin-left: auto;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+@media screen {
+  .checks[data-play="waiting"] li {
+    opacity: 0;
+  }
+}
+
+.checks[data-play="playing"] li {
+  animation: type 1ms both;
+}
+
+.checks[data-play="playing"] li:nth-child(1) {
+  animation-delay: 0.2s;
+}
+
+.checks[data-play="playing"] li:nth-child(2) {
+  animation-delay: 0.6s;
+}
+
+.checks[data-play="playing"] li:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.checks[data-play="playing"] li:nth-child(4) {
+  animation-delay: 1.4s;
+}
+
+.checks[data-play="playing"] li:nth-child(5) {
+  animation-delay: 1.9s;
+}
+
 /* Retrospectives: every one is real, dated and named. */
 .retros {
   display: grid;
@@ -231,6 +477,12 @@
 }
 
 .plugins > span {
+  font-size: 0.75rem;
+}
+
+/* frontend-design is turned on only in React projects. */
+.reactOnly > span {
+  border-style: dashed;
   font-size: 0.75rem;
 }
 

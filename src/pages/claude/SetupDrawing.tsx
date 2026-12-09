@@ -53,21 +53,106 @@ function Flow({ steps }: { steps: readonly string[] }) {
   );
 }
 
-// What a reviewer sees, and what it never sees.
-function Sees() {
-  const { sees, neverSees } = setupDrawings.sees;
+// Two boxes: what is in, and what is never in, with the second struck through. The
+// reviewers show what a reviewer sees, and the safety rules what a test may call.
+type YesNo = {
+  yes: { name: string; text: string };
+  no: { name: string; text: string };
+};
+
+function Sees({ drawing }: { drawing: YesNo }) {
+  const { yes, no } = drawing;
 
   return (
     <div className={styles.sees}>
       <p>
-        <b>{sees.name}</b>
-        {sees.text}
+        <b>{yes.name}</b>
+        {yes.text}
       </p>
       <p className={styles.never}>
-        <b>{neverSees.name}</b>
-        <s>{neverSees.text}</s>
+        <b>{no.name}</b>
+        <s>{no.text}</s>
       </p>
     </div>
+  );
+}
+
+// A design is approved at phone and desktop width, then built. Missing content shows as a
+// tag in the agreed form. The frames turn green, then "Approved" appears.
+function Frames() {
+  const { ref, state } = usePlayOnView<HTMLDivElement>();
+  const { widths, approved, missing } = setupDrawings.frames;
+  const [phone, desktop] = widths;
+
+  return (
+    <div ref={ref} data-play={state}>
+      <div className={styles.frames}>
+        <figure>
+          <div aria-hidden="true" className={styles.phone} />
+          <figcaption>{phone}</figcaption>
+        </figure>
+        <figure>
+          <div aria-hidden="true" className={styles.desktop} />
+          <figcaption>{desktop}</figcaption>
+        </figure>
+        <span className={styles.approved}>{approved}</span>
+      </div>
+      <span className={`${styles.missing} mono`}>{missing}</span>
+    </div>
+  );
+}
+
+// A long session is compacted at the marker, and each task starts clean. The bar fills to
+// the marker when it comes on screen.
+function Meter() {
+  const { ref, state } = usePlayOnView<HTMLDivElement>();
+  const { label, compactsAt, contextWindow, scale, flow } = setupDrawings.meter;
+  const share = {
+    "--share": `${(compactsAt / contextWindow) * 100}%`,
+  } as CSSProperties;
+
+  return (
+    <>
+      <div
+        ref={ref}
+        data-play={state}
+        role="img"
+        aria-label={label}
+        className={styles.meter}
+        style={share}
+      >
+        <div className={styles.bar}>
+          <i />
+          <b />
+        </div>
+        <div className={styles.scale}>
+          {scale.map((mark) => (
+            <span key={mark}>{mark}</span>
+          ))}
+        </div>
+      </div>
+      <Flow steps={flow} />
+    </>
+  );
+}
+
+// This site's required checks pass one by one, then the pull request can merge.
+function Checks() {
+  const { ref, state } = usePlayOnView<HTMLOListElement>();
+  const { caption, checks, merge, bypass } = setupDrawings.checks;
+
+  return (
+    <>
+      <p className={styles.caption}>{caption}</p>
+      <ol ref={ref} data-play={state} className={`${styles.checks} mono`}>
+        {checks.map((check) => (
+          <li key={check}>{check}</li>
+        ))}
+        <li className={styles.merge}>
+          {merge} <small>{bypass}</small>
+        </li>
+      </ol>
+    </>
   );
 }
 
@@ -110,6 +195,9 @@ function Plugins() {
       {setupDrawings.plugins.map((plugin) => (
         <Tag key={plugin} name={plugin} />
       ))}
+      <span className={styles.reactOnly}>
+        <Tag name={setupDrawings.reactOnlyPlugin} />
+      </span>
     </p>
   );
 }
@@ -141,9 +229,17 @@ export function SetupDrawing({ name }: { name: DrawingName }) {
     case "flow-task":
       return <Flow steps={setupDrawings["flow-task"]} />;
     case "sees":
-      return <Sees />;
+      return <Sees drawing={setupDrawings.sees} />;
+    case "safety":
+      return <Sees drawing={setupDrawings.safety} />;
+    case "frames":
+      return <Frames />;
+    case "meter":
+      return <Meter />;
     case "terminal":
       return <Terminal />;
+    case "checks":
+      return <Checks />;
     case "retros":
       return <Retros />;
     case "plugins":

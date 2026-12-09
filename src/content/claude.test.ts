@@ -27,16 +27,22 @@ describe("the Claude page content", () => {
   it("covers every part of the setup", () => {
     expect(setupParts.map((part) => part.title)).toEqual([
       "Global instructions",
+      "Project safety rules",
       "Rules for each technology",
       "Planning skills",
+      "Design rules",
       "Task skill",
+      "Session limits",
       "Reviewers",
       "Hooks",
+      "GitHub policy",
       "Retrospectives",
       "Plugins",
       "Cost rule",
     ]);
-    expect(setupParts[2]?.decision).toContain("templates");
+    expect(
+      setupParts.find((part) => part.title === "Planning skills")?.decision,
+    ).toContain("templates");
   });
 
   // Spec section 6.1.6, item 2: each part is a decision with its reason, not a file.
@@ -103,6 +109,15 @@ describe("the Claude page content", () => {
       expect(part("Plugins")?.meta).toBe(
         `${setupDrawings.plugins.length} enabled`,
       );
+    });
+
+    it("compacts a session where its heading says", () => {
+      const { compactsAt, scale } = setupDrawings.meter;
+
+      expect(part("Session limits")?.meta).toMatch(
+        new RegExp(`^Compacts at ${compactsAt / 1000}K,`),
+      );
+      expect(scale).toContain(`${compactsAt / 1000}K`);
     });
 
     // The JWT Validator site had a retrospective for each of its three phases.

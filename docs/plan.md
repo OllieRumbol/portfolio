@@ -204,7 +204,7 @@ export type Stat = { value: string; label: string };
 export type SetupPart = {
   title: string; meta: string; origin?: string;
   decision: string; reason: string;
-  drawing?: "trim" | "rules" | "flow-planning" | "flow-task" | "sees" | "terminal" | "retros" | "plugins" | "budgets";
+  drawing?: "trim" | "rules" | "flow-planning" | "flow-task" | "sees" | "safety" | "frames" | "meter" | "terminal" | "checks" | "retros" | "plugins" | "budgets";
   extract?: { text: string; source: string; approved: boolean };   // spec section 6.1.6, item 6
 };
 
@@ -380,7 +380,7 @@ There is nothing to observe at run time: no server and no analytics (spec sectio
 | 16 | Content: the 2026 projects have the approved approximate months, and the Logistics UK years match spec section 6.1.3 | 6.1.3 | A project in the wrong year or months |
 | 17 | Content: the Draughts card position is legal under the house rules: pieces on dark squares, light pieces at the bottom moving up, a light man jumping a dark man to an empty square | 6.5 item 6, 6.1.5 | An illegal move, as the first mock-up had |
 | 18 | Content: each testimonial matches its original text in `testimonials.original.ts` exactly, apart from the corrections in spec section 6.1.2, rule 5 | 6.1.2 rule 5 | An unapproved change to someone else's words |
-| 19 | Release check: no Claude extract is unapproved, no `[PLACEHOLDER` is left in the content, and the Claude page shows a "Last updated" date. Runs in `npm run release-check`, not in `npm test` (section 8.2). | 6.1.2 rule 4, 6.1.6 items 4 and 6 | Publishing an extract the owner has not approved, or a placeholder |
+| 19 | Release check: no Claude extract is unapproved, no `[PLACEHOLDER` is left in the content, and the Claude page shows a "Last updated" date. Runs in `npm run release-check`, not in `npm test` (section 8.2). The one text allowed is `[PLACEHOLDER: what is missing]` in `claude.ts`: the Design rules drawing shows it as an example (owner, 2026-12-09). | 6.1.2 rule 4, 6.1.6 items 4 and 6 | Publishing an extract the owner has not approved, or a placeholder |
 | 20 | Spell check, British English, on the content files | 6.1.2 rule 3 | American spelling or a typo |
 | 21 | Release check: every external link responds. Runs in `npm run release-check`. LinkedIn is checked by hand, because it blocks automated requests. | 6.1.5, 5.2 | A dead link, or a Draughts link that moved in its rebuild |
 | 22 | After release: each live address returns 200 with its own preview tags, and the old live address `#/projects` still works | 6.1.8 item 5, 6.1.7 | A deploy that does not match the build |

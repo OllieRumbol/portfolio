@@ -367,8 +367,10 @@ Base branch: release/redesign
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
     - Owner, 2026-12-09: spec 6.1.6 gains the four rows and the React-only plugin, and `claude.html` shows them. Both reach `main` with the release.
-    - The new drawings need new `SetupPart.drawing` values in plan 3.3. Project safety rules reuses `sees`. Ask the owner to approve the plan change in the task.
-    - Recheck each fact in the new parts against `~/.claude` and the project files before building, as T17 did.
+    - Owner, 2026-12-09: plan 3.3 gains the drawings `safety`, `frames`, `meter` and `checks`. `safety` reuses the Reviewers' boxes, so `setupDrawings.sees` now has `yes` and `no`.
+    - Owner, 2026-12-09: test 19 allows one text, `[PLACEHOLDER: what is missing]` in `claude.ts`, the Design rules example (plan 7.2). Any other still fails.
+    - Owner, 2026-12-09: GitHub policy shows main's four required checks, with `release-check`. The mock-up shows the release branch's three.
+    - The facts were checked again on 2026-12-09 against `~/.claude`, the Picktime Automation `CLAUDE.md` and this repository's rulesets.
 
 - [ ] **T19 — Build the not-found page**
   - Refs: spec 6.1.7 item 4, spec 6.5 items 5 and 6; plan 3.5 (unknown addresses), plan 3.6
