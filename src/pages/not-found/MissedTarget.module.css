@@ -1,0 +1,30 @@
+/* From .nf-code and .bull in docs/design/mockups/not-found.html. The space above the 404
+   is in em, so the arrow's fletchings clear the top bar by the same amount at every
+   width. */
+.code {
+  margin: 0.85em auto 8px;
+  color: var(--ink);
+  font-size: clamp(5.25rem, 22vw, 11rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+
+.zero {
+  position: relative;
+  display: inline-block;
+}
+
+/* The centre of the target sits on the centre of the 0, as Geist 600 draws it: 0.342 em
+   from the left of the digit's box and 0.455 em from its top. The mock-up measured the
+   digit in the browser, because it loaded its font from Google. The site hosts the font
+   itself, so the place is fixed, and e2e/not-found.spec.ts checks it. */
+.target {
+  position: absolute;
+  left: 0.342em;
+  top: 0.455em;
+  width: 3em;
+  height: 3em;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
