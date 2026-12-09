@@ -171,8 +171,9 @@ test.describe("the arrow", () => {
     });
     const firstShot = page.locator("[data-first-shot]");
 
-    const box = (await code.boundingBox())!;
-    await page.mouse.move(box.x - 40, box.y + box.height / 2);
+    // 40 px to the left of the first 4, on the same line.
+    const firstFour = (await code.locator("span").first().boundingBox())!;
+    await page.mouse.move(firstFour.x - 40, firstFour.y + firstFour.height / 2);
     await expect(firstShot).toHaveCount(1);
 
     // The 404 itself does shoot again, so the check above can see a new shot.
