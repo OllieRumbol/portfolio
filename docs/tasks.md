@@ -381,6 +381,11 @@ Base branch: release/redesign
     - Test 5 passes, and the page checks pass for this page.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Owner, 2026-12-09: plan 3.1 adds `MissedTarget`, the drawn 404, and plan 3.4's `site.ts` holds the not-found page's text.
+    - `BullseyeTarget` has a `landing` option: `centre` (the home title, the default) or `outerRing` (from `.bull` in `not-found.html`).
+    - The centre of the 0 is fixed at 0.342 em and 0.455 em, measured in Chromium with the self-hosted Geist 600, as the home title's "o" is. `e2e/not-found.spec.ts` checks it at six widths.
+    - The address is shown as the browser sends it, percent-encoded, as the mock-up's `location.pathname` does. Each page link has a space between its label and its text, so its accessible name does not run them together, as the mock-up does.
+    - Carried forward: the not-found page's description in `site.ts` is still a placeholder, with the other pages' descriptions, for T20. The page's wording is the mock-up's draft, for the owner's review in T21.
 
 - [ ] **T20 — Add the link-preview images**
   - Refs: spec 6.6 (search and sharing); plan 3.5 (link previews)
