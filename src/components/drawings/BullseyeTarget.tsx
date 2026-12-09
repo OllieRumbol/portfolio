@@ -1,20 +1,30 @@
 import type { PlayState } from "@/hooks/usePlayOnView";
 import styles from "@/components/drawings/BullseyeTarget.module.css";
 
+// Where the arrow lands. Its tip is at 0,0 in its own drawing, which is drawn pointing
+// left: each place moves the tip there and turns the shaft. The home title's arrow hits
+// the centre. The not-found page's arrow misses it, and lands in the outer ring, from
+// .bull in not-found.html.
+const landings = {
+  centre: "translate(150 150) rotate(-38) scale(1.9)",
+  outerRing: "translate(220 80) rotate(-15) scale(1.9)",
+};
+
 type BullseyeTargetProps = {
   // How the arrow shows: "playing" flies it in once, "finished" shows it landed.
   state: PlayState;
   // Each new number draws the arrow again, so a playing arrow flies again.
   shot: number;
+  landing?: keyof typeof landings;
   className?: string;
 };
 
-// A target of three rings, and an arrow that lands in its centre. From the title in
-// docs/design/mockups/d-modern-v3.html. The arrow is drawn pointing left, with its tip at
-// 0,0. The outer group turns it and puts the tip on the centre, 150,150.
+// A target of three rings, and an arrow that lands in it. From the title in
+// docs/design/mockups/d-modern-v3.html.
 export function BullseyeTarget({
   state,
   shot,
+  landing = "centre",
   className = "",
 }: BullseyeTargetProps) {
   return (
@@ -49,7 +59,7 @@ export function BullseyeTarget({
           />
           <circle className={styles.centre} cx="150" cy="150" r="7" />
         </g>
-        <g transform="translate(150 150) rotate(-38) scale(1.9)">
+        <g transform={landings[landing]}>
           <g className={styles.flight}>
             <line className={styles.shaft} x1="8" y1="0" x2="66" y2="0" />
             <path className={styles.point} d="M0 0 L11 -4.2 L9 0 L11 4.2 Z" />

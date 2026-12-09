@@ -372,7 +372,7 @@ Base branch: release/redesign
     - The four new extracts wait for the owner's approval in T21.
     - Owner, 2026-12-09: the whole page's wording was reviewed and changed; the opening quotes the results' counts, and a test keeps them equal. The table is in the pull request.
 
-- [ ] **T19 — Build the not-found page**
+- [x] **T19 — Build the not-found page**
   - Refs: spec 6.1.7 item 4, spec 6.5 items 5 and 6; plan 3.5 (unknown addresses), plan 3.6
   - Depends on: T10
   - Done when:
@@ -381,6 +381,11 @@ Base branch: release/redesign
     - Test 5 passes, and the page checks pass for this page.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Owner, 2026-12-09: plan 3.1 adds `MissedTarget`, and plan 3.4's `site.ts` holds the not-found page's text.
+    - `BullseyeTarget` has a `landing` option: `centre` (the home title, the default) or `outerRing`. The 0's centre is fixed at 0.342 em and 0.455 em for the self-hosted Geist 600; `e2e/not-found.spec.ts` checks it at six widths.
+    - The address is shown percent-encoded, as the browser sends it. Only the digits of the 404 shoot again on hover, as on the home title (the mock-up used the whole row).
+    - Carried forward: the not-found description placeholder to T20; the page's draft wording, including "Three projects", to the owner's review in T21.
+    - Evidence: pull request #45.
 
 - [ ] **T20 — Add the link-preview images**
   - Refs: spec 6.6 (search and sharing); plan 3.5 (link previews)

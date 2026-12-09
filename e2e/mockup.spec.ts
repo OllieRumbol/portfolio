@@ -677,3 +677,44 @@ test("the Claude page's loop, setup parts and results match claude.html (test 12
 
   expect(differences).toEqual([]);
 });
+
+// T19: the not-found page's 404, title and page links.
+test("the not-found page matches not-found.html (test 12)", async ({
+  page,
+}) => {
+  const notFoundParts: Part[] = [
+    {
+      measure: "title size",
+      name: "404",
+      mockup: ".nf-code",
+      page: "main > p[aria-hidden]",
+    },
+    {
+      measure: "title size",
+      name: "Page not found",
+      mockup: ".nf h1",
+      page: "h1",
+    },
+    {
+      measure: "grid columns",
+      name: "Page links",
+      mockup: ".nf-pages",
+      page: "main ul",
+    },
+    {
+      measure: "card radius",
+      name: "Page link",
+      mockup: ".nf-pages a",
+      page: "main ul a",
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "no-such-page",
+    mockupAddress("not-found.html"),
+    notFoundParts,
+  );
+
+  expect(differences).toEqual([]);
+});

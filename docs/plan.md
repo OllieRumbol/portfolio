@@ -70,7 +70,7 @@ src/
     experience/               ExperiencePage, CareerTimeline, YearView, YearChart, RoleSteps, SkillMap, GradeChart
     projects/                 ProjectsPage, ProjectIndex, CaseStudy, HowItsBuilt, EarlierProjects
     claude/                   ClaudePage, WorkLoop, SetupPart, ResultsGrid
-    not-found/                NotFoundPage
+    not-found/                NotFoundPage, MissedTarget
   components/
     site/                     TopBar, ThemeToggle, Footer, ContactCta, ClosingContact
     drawings/                 JwtChecks, DraughtsCapture, PicktimeBooking, ExpressionTree, VueModal, BullseyeTarget
@@ -231,7 +231,7 @@ There is no database. All content is in `src/content/`, as typed constants, chec
 
 | File | Holds | Source |
 | --- | --- | --- |
-| `site.ts` | Site address, page titles and descriptions, LinkedIn and GitHub addresses, the "Site source" link | Spec sections 5.2 and 6.1.9 |
+| `site.ts` | Site address, page titles and descriptions, LinkedIn and GitHub addresses, the "Site source" link, the not-found page's text | Spec sections 5.2 and 6.1.9 |
 | `profile.ts` | Name, job title, summary | Spec sections 6.1.1 and 6.1.2 |
 | `experience.ts` | Career blocks, Logistics UK years and projects, PageSuite roles, AXA PPP teams | Spec sections 6.1.3 and 6.1.3a, and the old About page |
 | `skills.ts` | Skills, groups, where each was used | Spec section 6.1.4, the owner (2026-12-07) and the projects' repositories |

@@ -38,6 +38,37 @@ export const pageLinks: Link[] = [
   { label: "Claude", href: "/claude/" },
 ];
 
+// The page for an unknown address (spec section 6.1.7, item 4), from .nf in
+// not-found.html. The pre-rendered page cannot know the address the reader asked for, so
+// it says "this address" until the page hydrates (plan section 3.5, "Unknown addresses").
+export const notFoundPage = {
+  heading: "Page not found",
+  missed: "That one missed.",
+  noPageAt: "There is no page at",
+  thisAddress: "this address",
+  reason: "It may be an old link, or a typo in the address.",
+  home: "Go to the home page",
+  more: "Or go straight to",
+  // The pages in the top bar, in the same order, each with what it holds.
+  pages: [
+    {
+      label: "Experience",
+      href: "/experience/",
+      text: "Where I have worked, and what I built there, year by year.",
+    },
+    {
+      label: "Projects",
+      href: "/projects/",
+      text: "Three projects, the problem each one solves and how it is built.",
+    },
+    {
+      label: "Claude",
+      href: "/claude/",
+      text: "How I build with Claude Code, and what it has produced.",
+    },
+  ],
+};
+
 export type PageText = { title: string; description: string };
 
 export const pages = {
