@@ -338,7 +338,7 @@ Base branch: release/redesign
     - For T18: put the results and "Last updated" between the parts and the pace, recount the facts and metas, and apply the owner's answers on the plugins reason and the home teaser ("five steps", reviews).
     - Not done: the head, loop and drawing content are typed in `claude.ts`, not as plan 3.3 types, and `WorkStep` gets `reviewers` inline, as T11 did.
 
-- [ ] **T18 — Count and add the Claude results**
+- [x] **T18 — Count and add the Claude results**
   - Refs: spec 6.1.6 items 3, 4 and 6; plan 3.4 (how the Claude results are counted), plan 7.2 test 19, plan 8.2
   - Depends on: T17
   - Done when:
@@ -348,10 +348,11 @@ Base branch: release/redesign
     - The page checks pass for the whole page.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`, and `npm run release-check` reports each unapproved extract.
   - Notes:
-    - Counted on 2026-12-09 with plan 3.4: 23 tasks, 35 pull requests, 253 tests, 182 findings (116 fixed, 66 declined), 16 probes, 0 direct pushes. The same as `claude.html`, because the repository has not changed since 2026-11-15. The setup facts, and the counts in the part headings, are unchanged since T17.
-    - Owner, 2026-12-09: the home teaser says "the same steps" and uses the page's Review note (option A). The plugins reason is the owner's own, drafted from the owner's words (draft 1).
-    - Wording against `claude.html`: the counted line says "The work from 2021 and 2022 … is left out", because pull request #9 and the one direct push are from before 2026-10-01, and #9 was merged in 2022.
-    - Not done here: the five page descriptions in `site.ts` are still placeholders. Test 19 lists them. Carried to T20, which writes each page's preview description. The results are typed in `claude.ts`, as the head and loop are (T17).
+    - Evidence: pull request #42. Counted on 2026-12-09 with plan 3.4: 23, 35, 253, 182 (116 fixed, 66 declined) and 16, the same as `claude.html`. The setup facts are unchanged since T17.
+    - Owner, 2026-12-09: the home teaser says "the same steps" with the page's Review note (option A). The plugins reason is draft 1, from the owner's words.
+    - The counted line says "The work from 2021 and 2022 … is left out", because #9 was merged in 2022. The results are typed in `claude.ts`: plan 3.3 has no Claude results type, and `Stat.value` is text.
+    - For the owner, in #42: probes 16 (plan 3.4, tables only) or 19, and the counted line's wording.
+    - Carried to T20: the five page descriptions in `site.ts` are placeholders. Test 19 lists them.
 
 - [ ] **T19 — Build the not-found page**
   - Refs: spec 6.1.7 item 4, spec 6.5 items 5 and 6; plan 3.5 (unknown addresses), plan 3.6
