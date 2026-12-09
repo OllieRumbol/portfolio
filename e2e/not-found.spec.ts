@@ -50,30 +50,23 @@ async function drawing(page: Page) {
       circle.getBoundingClientRect().width / 2;
     const dot = circles[3].getBoundingClientRect();
 
-    // The arrow's outline, in its own drawing: the tip at 0,0, the head, the shaft, the
-    // fletchings and the nock. Every part of the arrow shares one transform.
-    const outline = [
-      [0, 0],
-      [11, -4.2],
-      [11, 4.2],
-      ...Array.from({ length: 34 }, (_, step) => [step * 2, 0]),
-      [48, -1],
-      [54, -7],
-      [66, -7],
-      [60, -1],
-      [48, 1],
-      [54, 7],
-      [66, 7],
-      [60, 1],
-      [66, -2.4],
-      [66, 2.4],
-    ];
-    const head = zero.querySelector("svg path") as SVGGraphicsElement;
-    const toPage = head.getScreenCTM()!;
-    const arrow = outline.map(([x, y]) => {
-      const point = new DOMPoint(x, y).matrixTransform(toPage);
+    // Points along the outline of every part of the arrow, read from the drawing, so the
+    // check follows the arrow if its drawing changes. The tip, at 0,0 in the arrow's own
+    // drawing, comes first.
+    const head = zero.querySelector("svg path") as SVGGeometryElement;
+    const parts = [...head.parentElement!.children] as SVGGeometryElement[];
+    const toPage = (part: SVGGeometryElement, x: number, y: number) => {
+      const point = new DOMPoint(x, y).matrixTransform(part.getScreenCTM()!);
       return { x: point.x, y: point.y };
-    });
+    };
+    const arrow = [toPage(head, 0, 0)];
+    for (const part of parts) {
+      const length = part.getTotalLength();
+      for (let along = 0; along <= length; along += 1) {
+        const { x, y } = part.getPointAtLength(along);
+        arrow.push(toPage(part, x, y));
+      }
+    }
 
     return {
       zeroCentre: ink(zero, "0").centre,
@@ -163,6 +156,29 @@ test.describe("the arrow", () => {
 
     await expect.poll(() => flights(page)).toContain("running");
   });
+
+  test("does not fly again when the pointer passes beside the 404", async ({
+    page,
+  }) => {
+    await page.goto("no-such-page");
+    await expect.poll(() => flights(page)).toContain("running");
+    await expect.poll(() => flights(page)).not.toContain("running");
+
+    // Each new shot draws the arrow again, so a marked arrow shows there was none.
+    const code = page.locator("main > p[aria-hidden]");
+    await code.locator("svg > g").evaluate((shot) => {
+      shot.setAttribute("data-first-shot", "");
+    });
+    const firstShot = page.locator("[data-first-shot]");
+
+    const box = (await code.boundingBox())!;
+    await page.mouse.move(box.x - 40, box.y + box.height / 2);
+    await expect(firstShot).toHaveCount(1);
+
+    // The 404 itself does shoot again, so the check above can see a new shot.
+    await code.hover();
+    await expect(firstShot).toHaveCount(0);
+  });
 });
 
 test.describe("the address the reader asked for (plan section 3.5)", () => {
@@ -179,7 +195,9 @@ test.describe("the address the reader asked for (plan section 3.5)", () => {
   }
 
   // The address is shown as the browser sends it, percent-encoded, and as text.
-  test("markup in the address is shown as text", async ({ page }) => {
+  test("an address with encoded markup in it is shown as text", async ({
+    page,
+  }) => {
     await page.goto("%3Cimg%20src=x%3E");
 
     await expect(page.locator("main code")).toHaveText(

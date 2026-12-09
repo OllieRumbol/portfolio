@@ -1,7 +1,9 @@
 /* From .nf-code and .bull in docs/design/mockups/not-found.html. The space above the 404
    is in em, so the arrow's fletchings clear the top bar by the same amount at every
-   width. */
+   width. The box is as wide as the digits, so only the 404 itself shoots again, as the
+   home title's name does. */
 .code {
+  width: fit-content;
   margin: 0.85em auto 8px;
   color: var(--ink);
   font-size: clamp(5.25rem, 22vw, 11rem);

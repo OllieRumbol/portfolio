@@ -14,7 +14,7 @@ export const meta = () => pageMeta(pages.notFound);
 export default function NotFoundPage() {
   const hydrated = useHydrated();
   const { pathname } = useLocation();
-  // The address as the reader typed it, with the /portfolio/ basename.
+  // The address as the browser sends it, percent-encoded, with the /portfolio/ basename.
   const address = useHref(pathname);
   const { heading, missed, noPageAt, thisAddress, reason, home, more } =
     notFoundPage;

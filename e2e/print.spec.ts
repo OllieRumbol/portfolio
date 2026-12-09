@@ -4,7 +4,7 @@
 import { expect, test } from "@playwright/test";
 import { claudeTeaser } from "../src/content/claude.ts";
 import { testimonials } from "../src/content/testimonials.ts";
-import { sitePages } from "./everyPage.ts";
+import { everyAddress } from "./everyPage.ts";
 
 const lightBackground = "rgb(244, 246, 243)";
 const lightInk = "rgb(12, 20, 16)";
@@ -13,7 +13,7 @@ test.describe("print (test 30)", () => {
   // The width of an A4 page at 96 pixels an inch.
   test.use({ viewport: { width: 794, height: 1123 } });
 
-  for (const { address } of sitePages) {
+  for (const address of everyAddress) {
     test(`/portfolio/${address} prints light, without the top bar, within the page width`, async ({
       page,
     }) => {
