@@ -188,18 +188,26 @@ test.describe("the address the reader asked for (plan section 3.5)", () => {
     await expect(page.locator("main img")).toHaveCount(0);
   });
 
-  test("a long address wraps, with no sideways scroll at 360 px", async ({
+  // The page clips anything wider than the screen, so the page would not scroll. The
+  // address is checked instead: every line of it is inside the screen.
+  test("a long address with no break in it wraps inside the screen at 360 px", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 360, height: 800 });
-    await page.goto(`${"no-such-page-".repeat(20)}`);
+    await page.goto("a".repeat(200));
     await expect(page.locator("main code")).toBeVisible();
 
-    const scroll = await page.evaluate(() => ({
-      width: document.documentElement.scrollWidth,
-      viewport: document.documentElement.clientWidth,
+    const { lines, screen } = await page.evaluate(() => ({
+      lines: [...document.querySelector("main code")!.getClientRects()].map(
+        ({ left, right }) => ({ left, right }),
+      ),
+      screen: document.documentElement.clientWidth,
     }));
-    expect(scroll.width).toBeLessThanOrEqual(scroll.viewport);
+    expect(lines.length).toBeGreaterThan(1);
+    for (const { left, right } of lines) {
+      expect(left).toBeGreaterThanOrEqual(0);
+      expect(right).toBeLessThanOrEqual(screen);
+    }
   });
 
   test.describe("without JavaScript", () => {
