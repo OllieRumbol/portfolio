@@ -301,18 +301,22 @@ The section explains how the owner set up Claude for development work, and why.
 5. **Nothing confidential.** The section contains nothing from the owner's employer: no code, client names, internal systems, tickets or process documents. The owner checks the final text against this rule before release.
 6. **Selected extracts.** The section quotes a few short, real pieces of the setup, to support the decisions it describes. The setup repository stays private, and the site does not link to it or publish any file in full. The owner approves each extract, and checks each one against rule 5, before release.
 
-The details SHALL cover every part of the setup, so that the section shows the full extent of the owner's knowledge. Rule 2 still applies: each part appears as a decision with a reason, and with what it adds. A part is not listed only because it exists. The owner agreed this scope on 2026-11-11.
+The details SHALL cover every part of the setup, so that the section shows the full extent of the owner's knowledge. Rule 2 still applies: each part appears as a decision with a reason, and with what it adds. A part is not listed only because it exists. The owner agreed this scope on 2026-11-11, and added the project safety rules, design rules, session limits and GitHub policy on 2026-12-09.
 
 | Part of the setup | Decisions to explain |
 | --- | --- |
 | Global instructions | They are kept short and precise. What belongs there, and what is moved out. |
+| Project safety rules | Each project can add its own safety rules, and the task skill reads them before any work starts. For example, a project that makes real bookings never lets Claude call the real service. |
 | Rules for each technology | Separate rules for C#, React and GitHub. Each loads only when matching files are in use. |
 | Planning skills | Specification, plan and tasks are written and approved before code. A separate review checks the three documents together. |
+| Design rules | No page is built until its design is approved as a saved file, at phone and desktop width, with the phone navigation. Each page uses the owner's real content exactly. Anything missing shows as a visible placeholder. |
 | Task skill | One task at a time, each on its own branch and pull request. This skill came from a retrospective. |
+| Session limits | Each task starts in a clean session, and a long session is compacted early, because every call re-reads the whole conversation. This keeps usage within the plan's limits. |
 | Retrospective skill | The setup changes after each project, from evidence. This is the part that improved the process most. |
 | Agents | Independent reviews: a task review and a design review that do not see the working conversation, and a code review. |
 | Hooks | A build check for .NET, and a guard against lost work, that run automatically. |
-| Plugins | Which plugins are installed, and why each one was chosen. |
+| GitHub policy | Every change reaches the main branch through a pull request with passing checks. Nobody can bypass this, not even the owner. Merged branches are deleted. Dependabot keeps packages and actions up to date, and the owner reviews and merges each update. |
+| Plugins | Which plugins are installed, including one that is turned on only in React projects, and why each one was chosen. |
 | Templates | One fixed shape for the specification, the plan and the tasks. |
 | Cost rule | Free tiers only. |
 | Pace | With an approved specification, the build is not the slow part. The owner chooses to spend the time on the next specification. |
