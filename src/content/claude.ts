@@ -7,7 +7,7 @@ export const claudeTeaser: ClaudeTeaserContent = {
   kicker: "How I work with Claude",
   heading: "Agreed in writing before any code",
   about:
-    "Every project follows the same five steps. Nothing starts until the step before it is approved, and what goes wrong changes the setup for the next project.",
+    "Every project follows the same steps. Nothing starts until the step before it is approved, and what goes wrong changes the setup for the next project.",
   steps: [
     {
       name: "Specification",
@@ -17,7 +17,7 @@ export const claudeTeaser: ClaudeTeaserContent = {
     { name: "Tasks", note: "Small steps. One task, one pull request." },
     {
       name: "Review",
-      note: "Independent reviews that never see the working conversation.",
+      note: "Three reviews. Two come from agents that never see the conversation.",
     },
     {
       name: "Retrospective",
@@ -54,8 +54,8 @@ export const claudeTeaser: ClaudeTeaserContent = {
 };
 
 // The Claude page. Each fact about the setup was checked against the owner's setup
-// repository on 2026-12-08: its git history, settings.json and the files themselves. The
-// facts that change as the setup changes are counted again with the results (T18).
+// repository on 2026-12-08, and counted again with the results on 2026-12-09: its git
+// history, settings.json and the files themselves.
 
 // The top of the page: a reader who stops here understands the approach (spec section
 // 6.1.6, item 1). The summary is under 100 words (spec section 6.2).
@@ -63,12 +63,14 @@ export const claudeHead = {
   heading: "How I work with Claude",
   summary:
     "I use Claude Code to build, inside a setup I wrote myself. Every project goes through the same six steps, and nothing starts until the step before it is approved. Independent reviewers check every change to behaviour. After each project, what went wrong becomes a change to the setup, so the next project starts from a better place.",
-  // The setup repository's first commit, the commits after it, and the retrospective commits.
-  // The Picktime retrospective is two commits on one day.
+  // The setup repository's first commit, the commits after it, and the retrospective commits,
+  // counted again on 2026-12-09. The Picktime retrospective is two commits on one day.
+  // "Last updated" changes only when the Claude content changes (spec section 6.1.6, item 4).
   facts: [
     { term: "Setup started", detail: "14 October 2026" },
     { term: "Changes since", detail: "31" },
     { term: "Retrospectives", detail: "7, across 5 projects" },
+    { term: "Last updated", detail: "9 December 2026" },
   ],
 };
 
@@ -220,7 +222,8 @@ export const setupParts: SetupPart[] = [
     meta: "8 enabled",
     decision:
       "A few plugins that bring in first-party knowledge, so Claude checks a source instead of guessing.",
-    reason: "[PLACEHOLDER: the owner's reason for choosing these plugins]",
+    reason:
+      "I work mostly in .NET, with React and TypeScript. So I chose plugins that help Claude understand error messages, and follow .NET guidance and structure, with real documentation behind it.",
     drawing: "plugins",
   },
   {
@@ -313,6 +316,61 @@ export const setupDrawings = {
     },
   ],
 } as const;
+
+// The results from the Draughts Game Function (spec section 6.1.6, item 3), from .cl-stats
+// in claude.html. Counted on 2026-12-09 with the method in plan section 3.4, from its
+// repository and its pull requests merged since 2026-10-01. The pull request for T18 shows
+// each count and the command that produced it.
+export const results: {
+  heading: string;
+  text: string;
+  stats: {
+    count: number;
+    label: string;
+    // The review findings: how many were fixed, and how many declined with a reason.
+    split?: {
+      fixed: number;
+      declined: number;
+      fixedLabel: string;
+      declinedLabel: string;
+    };
+  }[];
+  counted: string;
+} = {
+  heading: "Results from one project",
+  text: "The Draughts Game Function was built entirely this way. These numbers show control and quality, not speed.",
+  stats: [
+    // Ticked tasks in docs/tasks.md.
+    { count: 23, label: "tasks, each with checks that are true or false" },
+    // Merged pull requests. No commit on master's first-parent history skips one.
+    {
+      count: 35,
+      label:
+        "pull requests. Not one commit pushed straight to the main branch.",
+    },
+    // The "passed" count in the last merged pull request, #44.
+    { count: 253, label: "tests passing at the last merge" },
+    // The rows of the "Finding" and "Outcome" tables under each "Reviews" heading.
+    {
+      count: 182,
+      label: "review findings, every one recorded with its outcome",
+      split: {
+        fixed: 116,
+        declined: 66,
+        fixedLabel: "fixed",
+        declinedLabel: "declined, each with a reason",
+      },
+    },
+    // The rows of the "Mutation probes" tables.
+    {
+      count: 16,
+      label:
+        "mutation probes: a rule broken on purpose, to prove its test fails",
+    },
+  ],
+  counted:
+    "Counted from the project’s repository and its pull requests on 9 December 2026. The work from 2021 and 2022, before this way of working, is left out.",
+};
 
 // The closing statement (spec section 6.1.6, "Pace").
 export const pace = {

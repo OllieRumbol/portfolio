@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   claudeHead,
+  claudeTeaser,
+  results,
   setupDrawings,
   setupParts,
   workLoop,
@@ -116,6 +118,52 @@ describe("the Claude page content", () => {
         project: "JWT Validator site, phases 1 to 3",
         when: "28 Oct to 4 Nov",
       });
+    });
+  });
+
+  // Spec section 6.1.6, item 4. The release check (test 19) also looks for it on the page.
+  it("gives the date the page last changed", () => {
+    const lastUpdated = claudeHead.facts.find(
+      (fact) => fact.term === "Last updated",
+    );
+
+    expect(lastUpdated?.detail).toMatch(/^\d{1,2} [A-Z][a-z]+ \d{4}$/);
+  });
+
+  // The home page teaser sums up the loop, so it must not contradict it.
+  it("says on the home page what the loop says about the reviews", () => {
+    const review = (steps: { name: string; note: string }[]) =>
+      steps.find((step) => step.name === "Review")?.note;
+
+    expect(review(claudeTeaser.steps)).toBe(review(workLoop.steps));
+    expect(claudeTeaser.about).not.toMatch(/five steps/);
+  });
+
+  // Spec section 6.1.6, item 3.
+  describe("the results", () => {
+    it("says what was counted and when", () => {
+      expect(results.counted).toMatch(
+        /^Counted from the project’s repository and its pull requests on \d{1,2} [A-Z][a-z]+ \d{4}\./,
+      );
+    });
+
+    it("splits every review finding into fixed or declined", () => {
+      const findings = results.stats.find((stat) => stat.split);
+
+      expect(findings?.split).toBeDefined();
+      expect(findings!.split!.fixed + findings!.split!.declined).toBe(
+        findings!.count,
+      );
+    });
+
+    // The section SHALL NOT measure speed: no days, weeks or hours.
+    it("measures no speed", () => {
+      const speed = /\b(day|week|hour|month)s?\b/i;
+
+      expect(results.text).not.toMatch(speed);
+      for (const stat of results.stats) {
+        expect(stat.label).not.toMatch(speed);
+      }
     });
   });
 });
