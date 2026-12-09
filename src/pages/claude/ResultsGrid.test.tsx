@@ -16,6 +16,7 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   removeBrowserFakes();
 });
 
@@ -102,6 +103,24 @@ describe("ResultsGrid", () => {
       vi.advanceTimersByTime(1000);
     });
     expect(shownNumbers()).toEqual(realNumbers);
+  });
+
+  // A browser can stamp the first frame a little before the count starts.
+  it("never counts below zero", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => {
+      frames.push(frame);
+      return frames.length;
+    });
+    vi.stubGlobal("cancelAnimationFrame", () => undefined);
+    fakeIntersectionObserver(0);
+    render(<ResultsGrid results={results} />);
+    scrollTo(1);
+
+    act(() => {
+      frames[0]?.(performance.now() - 20);
+    });
+    expect(shownNumbers()).toEqual(realNumbers.map(() => "0"));
   });
 
   // Spec section 6.5, item 9.

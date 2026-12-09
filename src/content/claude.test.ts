@@ -158,8 +158,11 @@ describe("the Claude page content", () => {
 
     // The section SHALL NOT measure speed: no days, weeks or hours.
     it("measures no speed", () => {
+      const speed = /\b(day|week|hour|month)s?\b/i;
+
+      expect(results.text).not.toMatch(speed);
       for (const stat of results.stats) {
-        expect(stat.label).not.toMatch(/\b(day|week|hour|month)s?\b/i);
+        expect(stat.label).not.toMatch(speed);
       }
     });
   });

@@ -87,6 +87,7 @@
 }
 
 .counted {
+  max-width: 60ch;
   margin: 12px 0 0;
   color: var(--muted);
   font-size: 0.85rem;

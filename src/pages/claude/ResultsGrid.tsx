@@ -21,7 +21,8 @@ function useCountProgress(state: PlayState) {
     let frame = 0;
     const started = performance.now();
     function step(now: number) {
-      const done = Math.min((now - started) / countTime, 1);
+      // A frame's time can be a little before `started`, so the count never goes below 0.
+      const done = Math.min(Math.max((now - started) / countTime, 0), 1);
       setProgress(done);
       if (done < 1) frame = requestAnimationFrame(step);
     }
@@ -69,10 +70,12 @@ export function ResultsGrid({ results }: ResultsGridProps) {
                 </span>
                 <span className={styles.key}>
                   <span>
-                    <b>{stat.split.fixed}</b> {stat.split.fixedLabel}
+                    <b>{numberFormat.format(stat.split.fixed)}</b>{" "}
+                    {stat.split.fixedLabel}
                   </span>
                   <span>
-                    <b>{stat.split.declined}</b> {stat.split.declinedLabel}
+                    <b>{numberFormat.format(stat.split.declined)}</b>{" "}
+                    {stat.split.declinedLabel}
                   </span>
                 </span>
               </>
