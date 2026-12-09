@@ -398,7 +398,8 @@ Base branch: release/redesign
   - Notes:
     - Owner, 2026-12-09: plan 3.4's `site.ts` row adds link previews.
     - Owner, 2026-12-09: approved the five page descriptions in `site.ts`. Each comes from text its page shows. This replaces the description placeholders carried from T19.
-    - `site.ts` gives each of the four pages a `preview`: its address, its image and the heading the image shows. The not-found page has none, because nobody shares it.
+    - Owner, 2026-12-09: plan 3.5 adds `og:type`, `og:image:width`, `og:image:height`, `og:image:alt` and `twitter:card`. The owner accepts that a square crop cuts the image's words.
+    - `site.ts` gives each of the four pages a `preview`: its address, its image and the heading the image shows. The not-found page has none: plan 7.2's test 1 covers the four pages only.
     - The images are made by `scripts/og-images.mjs` into `public/og/`, from the site's light theme, the Geist files in `node_modules` and the home title's target. A second run gives the same bytes.
     - Each image shows the OB mark, the name and the page's heading, not the description, because the card under the image shows the title and description. The home image's heading is the job title, because the name is already above it.
 

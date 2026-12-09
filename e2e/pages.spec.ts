@@ -1,8 +1,28 @@
 // The pre-rendered pages, served with GitHub Pages' rules: plan section 7.2, tests 1, 5
 // and 25, and plan section 9, risk 2.
 import { expect, test } from "@playwright/test";
+import { profile } from "../src/content/profile.ts";
 import { pages, siteAddress } from "../src/content/site.ts";
 import { everyAddress, sitePages, themes } from "./everyPage.ts";
+
+// Test 1, the preview images. The theme does not change a file, so these run once in each
+// browser. The image address is the live site's. The same file is in the built site here.
+test.describe("each page has its own preview image (test 1)", () => {
+  for (const { address, text } of sitePages) {
+    test(`/portfolio/${address} has its own 1200 by 630 PNG preview image`, async ({
+      request,
+    }) => {
+      const response = await request.get(text.preview.image);
+
+      expect(response.status()).toBe(200);
+      expect(response.headers()["content-type"]).toBe("image/png");
+      // A PNG's width and height are in its first chunk, at bytes 16 and 20.
+      const png = await response.body();
+      expect(png.readUInt32BE(16)).toBe(1200);
+      expect(png.readUInt32BE(20)).toBe(630);
+    });
+  }
+});
 
 // Test 27: these run in both themes, in Chromium, Firefox and WebKit (plan section 7.2).
 for (const theme of themes) {
@@ -54,6 +74,10 @@ for (const theme of themes) {
               "content",
               text.description,
             );
+            await expect(preview("og:type")).toHaveAttribute(
+              "content",
+              "website",
+            );
             await expect(preview("og:url")).toHaveAttribute(
               "content",
               `${siteAddress}${address}`,
@@ -62,25 +86,24 @@ for (const theme of themes) {
               "content",
               `${siteAddress}${text.preview.image}`,
             );
+            await expect(preview("og:image:width")).toHaveAttribute(
+              "content",
+              "1200",
+            );
+            await expect(preview("og:image:height")).toHaveAttribute(
+              "content",
+              "630",
+            );
+            await expect(preview("og:image:alt")).toHaveAttribute(
+              "content",
+              `${profile.name}: ${text.preview.heading}`,
+            );
+            await expect(
+              page.locator('head meta[name="twitter:card"]'),
+            ).toHaveAttribute("content", "summary_large_image");
           });
         }
       });
-
-      // The image address is the live site's. The same file is in the built site here.
-      for (const { address, text } of sitePages) {
-        test(`/portfolio/${address} has its own 1200 by 630 PNG preview image`, async ({
-          request,
-        }) => {
-          const response = await request.get(text.preview.image);
-
-          expect(response.status()).toBe(200);
-          expect(response.headers()["content-type"]).toBe("image/png");
-          // A PNG's width and height are in its first chunk, at bytes 16 and 20.
-          const png = await response.body();
-          expect(png.readUInt32BE(16)).toBe(1200);
-          expect(png.readUInt32BE(20)).toBe(630);
-        });
-      }
 
       test("no two pages share a title, a description or a preview image", () => {
         const titles = sitePages.map((page) => page.text.title);
