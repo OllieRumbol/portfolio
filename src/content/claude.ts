@@ -59,11 +59,12 @@ export const claudeTeaser: ClaudeTeaserContent = {
 // history, settings.json and the files themselves.
 
 // The top of the page: a reader who stops here understands the approach (spec section
-// 6.1.6, item 1). The summary is under 100 words (spec section 6.2).
+// 6.1.6, item 1). The summary is under 100 words (spec section 6.2). Its counts are the
+// results' counts, and a test keeps them equal (owner's wording, 2026-12-09).
 export const claudeHead = {
   heading: "How I work with Claude",
   summary:
-    "I use Claude Code to build, inside a setup I wrote myself. Every project goes through the same six steps, and nothing starts until the step before it is approved. Independent reviewers check every change to behaviour. After each project, what went wrong becomes a change to the setup, so the next project starts from a better place.",
+    "Claude Code writes the code. I decide what it builds, how it builds it, and when it is done. Every project goes through the same six steps, and nothing starts until I approve the step before it. On my last project, that meant 23 tasks, 35 pull requests and 182 review findings, every one recorded with its outcome. After each project, what went wrong becomes a change to the setup.",
   // The setup repository's first commit, the commits after it, and the retrospective commits,
   // counted again on 2026-12-09. The Picktime retrospective is two commits on one day.
   // "Last updated" changes only when the Claude content changes (spec section 6.1.6, item 4).
@@ -98,7 +99,7 @@ export const workLoop: {
     },
     {
       name: "Tasks",
-      note: "Small steps, each with checks that are true or false.",
+      note: "Small steps, each with a clear definition of done.",
     },
     {
       name: "Build",
@@ -146,7 +147,7 @@ export const setupParts: SetupPart[] = [
   },
   {
     title: "Project safety rules",
-    meta: "In each project's own CLAUDE.md",
+    meta: "In each project’s own CLAUDE.md",
     decision:
       "Each project adds its own safety rules, and the task skill reads them before any work starts.",
     reason:
@@ -186,7 +187,7 @@ export const setupParts: SetupPart[] = [
     decision:
       "No page is built until its design is approved as a saved file, at phone and desktop width.",
     reason:
-      "In an early test, a review of the rendered page still found a phone bug and changed content. So every design shows the phone width and its menu, and every page uses my real content exactly. Anything missing stays visible.",
+      "In an early test, a review of the rendered page still found a phone bug and content that differed from what I wrote. So every design shows the phone width and its menu, and every page uses my real content exactly. Anything missing stays visible.",
     drawing: "frames",
     extract: {
       text: "Do not invent or reword what a page says",
@@ -215,7 +216,7 @@ export const setupParts: SetupPart[] = [
     decision:
       "Each task starts in a clean session, and a long session is compacted early.",
     reason:
-      "Every call re-reads the whole conversation, so a session that carries earlier tasks uses the plan's limit much faster. The report after each task reminds me to clear the session once it is merged.",
+      "Every call re-reads the whole conversation, so a session that carries earlier tasks uses up my usage limit much faster. The report after each task reminds me to clear the session once it is merged.",
     drawing: "meter",
     extract: {
       text: "Every call re-reads the whole conversation",
@@ -238,7 +239,7 @@ export const setupParts: SetupPart[] = [
     decision:
       "Claude cannot finish a turn while C# code it changed does not build.",
     reason:
-      "A broken build is caught in the same turn, not later in CI. It builds only my own repositories, because a build can run commands from the project files. A second hook blocks a git command that could drop uncommitted work.",
+      "A broken build is caught in the same turn, not later in CI. The hook builds only my own repositories, because a build can run commands from the project files. A second hook blocks a git command that could drop uncommitted work.",
     drawing: "terminal",
     extract: {
       text: "Stop hook: do not end a turn with C# code that does not build.",
@@ -280,7 +281,7 @@ export const setupParts: SetupPart[] = [
     decision:
       "A few plugins that bring in first-party knowledge, so Claude checks a source instead of guessing.",
     reason:
-      "I work mostly in .NET, with React and TypeScript. So I chose plugins that help Claude understand error messages, and follow .NET guidance and structure, with real documentation behind it.",
+      "I work mostly in .NET, with React and TypeScript. So I chose plugins that give Claude real documentation and .NET guidance, and help it understand error messages.",
     drawing: "plugins",
   },
   {
@@ -372,7 +373,7 @@ export const setupDrawings = {
   },
   // The required checks in this site's ruleset for its main branch, which has no bypass.
   checks: {
-    caption: "This site's pull requests into main",
+    caption: "This site’s pull requests into main",
     checks: ["checks", "e2e", "release-check", "lighthouse"],
     merge: "Merge",
     bypass: "bypass: none",
@@ -432,7 +433,7 @@ export const results: {
   text: "The Draughts Game Function was built entirely this way. These numbers show control and quality, not speed.",
   stats: [
     // Ticked tasks in docs/tasks.md.
-    { count: 23, label: "tasks, each with checks that are true or false" },
+    { count: 23, label: "tasks, each with a clear definition of done" },
     // Merged pull requests. No commit on master's first-parent history skips one.
     {
       count: 35,
@@ -465,6 +466,6 @@ export const results: {
 
 // The closing statement (spec section 6.1.6, "Pace").
 export const pace = {
-  text: "With an approved specification, building is not the slow part. So I spend the time on getting the next one right.",
+  text: "With an approved specification, building is not the slow part. So I spend my time getting the specification right.",
   note: "Why I do not measure speed",
 };

@@ -22,6 +22,13 @@ describe("the Claude page content", () => {
     expect(claudeHead.summary).toContain("six steps");
   });
 
+  it("quotes the results' own counts in its summary", () => {
+    const [tasks, pullRequests, , findings] = results.stats;
+    expect(claudeHead.summary).toContain(
+      `${tasks.count} tasks, ${pullRequests.count} pull requests and ${findings.count} review findings`,
+    );
+  });
+
   // Every part of the setup that spec section 6.1.6 lists, apart from the templates, which
   // the planning skills cover, and the pace, which closes the page.
   it("covers every part of the setup", () => {
