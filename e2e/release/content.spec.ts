@@ -25,7 +25,7 @@ test("the owner has approved every Claude extract (test 19)", () => {
 });
 
 // The Design rules drawing shows the agreed form as an example. It is not missing content,
-// so this one text in this one file is allowed (the owner's choice on 2026-12-09).
+// so this one text, once, in this one file is allowed (the owner's choice on 2026-12-09).
 const example = {
   file: path.join("src", "content", "claude.ts"),
   text: "[PLACEHOLDER: what is missing]",
@@ -33,15 +33,18 @@ const example = {
 
 test("no placeholder is left in the content (test 19)", () => {
   const placeholders: string[] = [];
+  let examplesAllowed = 1;
   for (const file of contentFiles) {
     const lines = readFileSync(path.join(root, file), "utf8").split(/\r?\n/);
     lines.forEach((line, index) => {
       for (const [placeholder] of line.matchAll(/\[PLACEHOLDER[^\]\n]*\]?/g)) {
         const isExample =
           path.normalize(file) === example.file && placeholder === example.text;
-        if (!isExample) {
-          placeholders.push(`${file}:${index + 1}: ${placeholder}`);
+        if (isExample && examplesAllowed > 0) {
+          examplesAllowed -= 1;
+          continue;
         }
+        placeholders.push(`${file}:${index + 1}: ${placeholder}`);
       }
     });
   }

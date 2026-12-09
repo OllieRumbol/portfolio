@@ -240,7 +240,7 @@ There is no database. All content is in `src/content/`, as typed constants, chec
 | `claude.ts` | Summary, loop steps, setup parts, extracts, results, dates | Spec section 6.1.6, the owner's setup and the Draughts Game Function |
 | `testimonials.ts` | Six testimonials | The old testimonial files, with spec section 6.1.2, rule 5 |
 
-**Missing content.** Content that the owner has not supplied yet is written as `[PLACEHOLDER: what is missing]`. The page shows it as it is, so it is visible in a draft (spec section 6.1.2, rule 4). A release check fails while any placeholder is left (section 7.2, test 19).
+**Missing content.** Content that the owner has not supplied yet is written as `[PLACEHOLDER: what is missing]`. The page shows it as it is, so it is visible in a draft (spec section 6.1.2, rule 4). A release check fails while any placeholder is left, apart from the one example that test 19 allows (section 7.2, test 19).
 
 **How the Claude results are counted**, so they can be counted again later (spec section 6.1.6, item 3). From the Draughts Game Function repository and GitHub, on the date shown on the page:
 

@@ -107,17 +107,20 @@ describe("the Claude page content", () => {
 
     it("shows each plugin its heading counts", () => {
       expect(part("Plugins")?.meta).toBe(
-        `${setupDrawings.plugins.length} enabled`,
+        `${setupDrawings.plugins.length} enabled, and 1 in React projects`,
       );
     });
 
     it("compacts a session where its heading says", () => {
-      const { compactsAt, scale } = setupDrawings.meter;
+      const { compactsAt, contextWindow, label, scale } = setupDrawings.meter;
 
       expect(part("Session limits")?.meta).toMatch(
         new RegExp(`^Compacts at ${compactsAt / 1000}K,`),
       );
       expect(scale).toContain(`${compactsAt / 1000}K`);
+      expect(label).toBe(
+        `A session is compacted at ${compactsAt / 1000}K of its ${contextWindow / 1_000_000}M context`,
+      );
     });
 
     // The JWT Validator site had a retrospective for each of its three phases.

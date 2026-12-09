@@ -370,6 +370,7 @@ Base branch: release/redesign
     - Owner, 2026-12-09: plan 3.3 gains the drawings `safety`, `frames`, `meter` and `checks`. `safety` reuses the Reviewers' boxes, so `setupDrawings.sees` now has `yes` and `no`.
     - Owner, 2026-12-09: test 19 allows one text, `[PLACEHOLDER: what is missing]` in `claude.ts`, the Design rules example (plan 7.2). Any other still fails.
     - Owner, 2026-12-09: GitHub policy shows main's four required checks, with `release-check`. The mock-up shows the release branch's three.
+    - Owner, 2026-12-09, after the reviews: the Plugins meta, the GitHub policy meta and checks caption, and a caption on the Design rules tag differ from the mock-up. The wording table is in the pull request.
     - The facts were checked again on 2026-12-09 against `~/.claude`, the Picktime Automation `CLAUDE.md` and this repository's rulesets.
 
 - [ ] **T19 — Build the not-found page**

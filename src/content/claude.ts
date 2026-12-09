@@ -248,7 +248,7 @@ export const setupParts: SetupPart[] = [
   },
   {
     title: "GitHub policy",
-    meta: "github.md, and a ruleset on each public repository",
+    meta: "github.md, and a ruleset on each public repository with CI",
     decision:
       "Every change reaches the main branch through a pull request, and only after its required checks pass.",
     reason:
@@ -276,7 +276,7 @@ export const setupParts: SetupPart[] = [
   },
   {
     title: "Plugins",
-    meta: "8 enabled",
+    meta: "8 enabled, and 1 in React projects",
     decision:
       "A few plugins that bring in first-party knowledge, so Claude checks a source instead of guessing.",
     reason:
@@ -345,6 +345,7 @@ export const setupDrawings = {
   frames: {
     widths: ["375 px", "1280 px"],
     approved: "Approved",
+    caption: "Example of missing content",
     missing: "[PLACEHOLDER: what is missing]",
   },
   // autoCompactWindow in settings.json, in a 1M context window.
@@ -371,7 +372,7 @@ export const setupDrawings = {
   },
   // The required checks in this site's ruleset for its main branch, which has no bypass.
   checks: {
-    caption: "This site's pull requests",
+    caption: "This site's pull requests into main",
     checks: ["checks", "e2e", "release-check", "lighthouse"],
     merge: "Merge",
     bypass: "bypass: none",

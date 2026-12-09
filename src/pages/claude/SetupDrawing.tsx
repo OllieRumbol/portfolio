@@ -81,7 +81,7 @@ function Sees({ drawing }: { drawing: YesNo }) {
 // tag in the agreed form. The frames turn green, then "Approved" appears.
 function Frames() {
   const { ref, state } = usePlayOnView<HTMLDivElement>();
-  const { widths, approved, missing } = setupDrawings.frames;
+  const { widths, approved, caption, missing } = setupDrawings.frames;
   const [phone, desktop] = widths;
 
   return (
@@ -97,6 +97,7 @@ function Frames() {
         </figure>
         <span className={styles.approved}>{approved}</span>
       </div>
+      <p className={`${styles.caption} ${styles.missingCaption}`}>{caption}</p>
       <span className={`${styles.missing} mono`}>{missing}</span>
     </div>
   );

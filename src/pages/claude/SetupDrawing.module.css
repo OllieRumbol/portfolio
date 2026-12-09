@@ -163,9 +163,12 @@
   font-weight: 600;
 }
 
+.missingCaption {
+  margin-top: 10px;
+}
+
 .missing {
   display: inline-block;
-  margin-top: 8px;
   padding: 5px 9px;
   border: 1px dashed var(--muted);
   border-radius: 8px;
@@ -381,6 +384,8 @@
   border-radius: 50%;
   background: var(--green);
   color: var(--on-green);
+  /* A browser without alternative text in content keeps the plain mark. */
+  content: "✓";
   content: "✓" / "";
   font-size: 0.65rem;
   font-weight: 700;
@@ -394,6 +399,7 @@
 }
 
 .checks li.merge::before {
+  content: "→";
   content: "→" / "";
 }
 

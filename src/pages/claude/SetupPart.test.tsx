@@ -113,11 +113,15 @@ describe("SetupPart", () => {
     it("shows a design approved at both widths, and missing content kept visible", () => {
       render(<SetupPart part={part("Design rules")} />);
 
-      const { widths, approved, missing } = setupDrawings.frames;
+      const { widths, approved, caption, missing } = setupDrawings.frames;
       for (const width of widths) {
         expect(screen.getByText(width).tagName).toBe("FIGCAPTION");
       }
-      expect(screen.getByText(approved)).toBeInTheDocument();
+      expect(screen.getByText(approved).closest("[data-play]")).toHaveAttribute(
+        "data-play",
+        "playing",
+      );
+      expect(screen.getByText(caption)).toBeInTheDocument();
       expect(screen.getByText(missing)).toBeInTheDocument();
     });
 
@@ -126,6 +130,7 @@ describe("SetupPart", () => {
 
       const { label, compactsAt, contextWindow, flow } = setupDrawings.meter;
       const meter = screen.getByRole("img", { name: label });
+      expect(meter).toHaveAttribute("data-play", "playing");
       expect(meter.style.getPropertyValue("--share")).toBe(
         `${(compactsAt / contextWindow) * 100}%`,
       );
@@ -138,6 +143,7 @@ describe("SetupPart", () => {
       render(<SetupPart part={part("GitHub policy")} />);
 
       const { checks, merge, bypass } = setupDrawings.checks;
+      expect(screen.getByRole("list")).toHaveAttribute("data-play", "playing");
       expect(
         screen.getAllByRole("listitem").map((item) => item.textContent),
       ).toEqual([...checks, `${merge} ${bypass}`]);
