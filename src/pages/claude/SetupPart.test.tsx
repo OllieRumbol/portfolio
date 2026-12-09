@@ -95,9 +95,58 @@ describe("SetupPart", () => {
     it("shows what a reviewer sees and never sees", () => {
       render(<SetupPart part={part("Reviewers")} />);
 
-      const { sees, neverSees } = setupDrawings.sees;
-      expect(screen.getByText(sees.text, { exact: false })).toBeInTheDocument();
-      expect(screen.getByText(neverSees.text).tagName).toBe("S");
+      const { yes, no } = setupDrawings.sees;
+      expect(screen.getByText(yes.text, { exact: false })).toBeInTheDocument();
+      expect(screen.getByText(no.text).tagName).toBe("S");
+    });
+
+    it("shows what a project's tests may call, and what they never call", () => {
+      render(<SetupPart part={part("Project safety rules")} />);
+
+      const { yes, no } = setupDrawings.safety;
+      expect(screen.getByText(yes.name)).toBeInTheDocument();
+      expect(screen.getByText(yes.text, { exact: false })).toBeInTheDocument();
+      expect(screen.getByText(no.name)).toBeInTheDocument();
+      expect(screen.getByText(no.text).tagName).toBe("S");
+    });
+
+    it("shows a design approved at both widths, and missing content kept visible", () => {
+      render(<SetupPart part={part("Design rules")} />);
+
+      const { widths, approved, caption, missing } = setupDrawings.frames;
+      for (const width of widths) {
+        expect(screen.getByText(width).tagName).toBe("FIGCAPTION");
+      }
+      expect(screen.getByText(approved).closest("[data-play]")).toHaveAttribute(
+        "data-play",
+        "playing",
+      );
+      expect(screen.getByText(caption)).toBeInTheDocument();
+      expect(screen.getByText(missing)).toBeInTheDocument();
+    });
+
+    it("marks where a session is compacted, to scale, then a clean session", () => {
+      render(<SetupPart part={part("Session limits")} />);
+
+      const { label, compactsAt, contextWindow, flow } = setupDrawings.meter;
+      const meter = screen.getByRole("img", { name: label });
+      expect(meter).toHaveAttribute("data-play", "playing");
+      expect(meter.style.getPropertyValue("--share")).toBe(
+        `${(compactsAt / contextWindow) * 100}%`,
+      );
+      expect(screen.getByText(flow[0]).closest("p")).toHaveTextContent(
+        flow.join("→"),
+      );
+    });
+
+    it("lists each required check before the merge, with no bypass", () => {
+      render(<SetupPart part={part("GitHub policy")} />);
+
+      const { checks, merge, bypass } = setupDrawings.checks;
+      expect(screen.getByRole("list")).toHaveAttribute("data-play", "playing");
+      expect(
+        screen.getAllByRole("listitem").map((item) => item.textContent),
+      ).toEqual([...checks, `${merge} ${bypass}`]);
     });
 
     it("shows a blocked turn, with the failed build line marked", () => {
@@ -140,6 +189,9 @@ describe("SetupPart", () => {
       for (const plugin of setupDrawings.plugins) {
         expect(screen.getByText(plugin)).toBeInTheDocument();
       }
+      expect(
+        screen.getByText(setupDrawings.reactOnlyPlugin),
+      ).toBeInTheDocument();
     });
 
     it("gives each Azure project's budget", () => {

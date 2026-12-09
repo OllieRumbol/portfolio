@@ -1,6 +1,7 @@
 // How the owner works with Claude (spec section 6.1.6). T12 adds the home page teaser, from
 // the .split section of d-modern-v3.html. T17 adds the Claude page's top, its loop and the
 // setup parts, from claude.html. T18 adds the counted results and the "Last updated" date.
+// T18b adds the project safety rules, design rules, session limits and GitHub policy.
 import type { ClaudeTeaserContent, SetupPart, WorkStep } from "@/types/content";
 
 export const claudeTeaser: ClaudeTeaserContent = {
@@ -58,11 +59,12 @@ export const claudeTeaser: ClaudeTeaserContent = {
 // history, settings.json and the files themselves.
 
 // The top of the page: a reader who stops here understands the approach (spec section
-// 6.1.6, item 1). The summary is under 100 words (spec section 6.2).
+// 6.1.6, item 1). The summary is under 100 words (spec section 6.2). Its counts are the
+// results' counts, and a test keeps them equal (owner's wording, 2026-12-09).
 export const claudeHead = {
   heading: "How I work with Claude",
   summary:
-    "I use Claude Code to build, inside a setup I wrote myself. Every project goes through the same six steps, and nothing starts until the step before it is approved. Independent reviewers check every change to behaviour. After each project, what went wrong becomes a change to the setup, so the next project starts from a better place.",
+    "Claude Code writes the code. I decide what it builds, how it builds it, and when it is done. Every project goes through the same six steps, and nothing starts until I approve the step before it. On my last project, that meant 23 tasks, 35 pull requests and 182 review findings, every one recorded with its outcome. After each project, what went wrong becomes a change to the setup.",
   // The setup repository's first commit, the commits after it, and the retrospective commits,
   // counted again on 2026-12-09. The Picktime retrospective is two commits on one day.
   // "Last updated" changes only when the Claude content changes (spec section 6.1.6, item 4).
@@ -97,7 +99,7 @@ export const workLoop: {
     },
     {
       name: "Tasks",
-      note: "Small steps, each with checks that are true or false.",
+      note: "Small steps, each with a clear definition of done.",
     },
     {
       name: "Build",
@@ -144,6 +146,20 @@ export const setupParts: SetupPart[] = [
     },
   },
   {
+    title: "Project safety rules",
+    meta: "In each project’s own CLAUDE.md",
+    decision:
+      "Each project adds its own safety rules, and the task skill reads them before any work starts.",
+    reason:
+      "Some projects touch real systems. Picktime Automation makes real bookings, so its tests call a stub, and Claude never sends a request to the real service.",
+    drawing: "safety",
+    extract: {
+      text: "Booking requests are real.",
+      source: "Picktime Automation, CLAUDE.md",
+      approved: false,
+    },
+  },
+  {
     title: "Rules for each technology",
     meta: "3 rules, 528 lines",
     decision: "A rule loads only when Claude works on the files it covers.",
@@ -166,6 +182,20 @@ export const setupParts: SetupPart[] = [
     },
   },
   {
+    title: "Design rules",
+    meta: "In CLAUDE.md and react.md",
+    decision:
+      "No page is built until its design is approved as a saved file, at phone and desktop width.",
+    reason:
+      "In an early test, a review of the rendered page still found a phone bug and content that differed from what I wrote. So every design shows the phone width and its menu, and every page uses my real content exactly. Anything missing stays visible.",
+    drawing: "frames",
+    extract: {
+      text: "Do not invent or reword what a page says",
+      source: "CLAUDE.md",
+      approved: false,
+    },
+  },
+  {
     title: "Task skill",
     meta: "do-task, added 20 October 2026",
     origin: "From the Picktime retrospective",
@@ -177,6 +207,20 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Calling this skill is the explicit request to commit and push. Do not merge.",
       source: "do-task",
+      approved: false,
+    },
+  },
+  {
+    title: "Session limits",
+    meta: "Compacts at 300K, and /clear after each task",
+    decision:
+      "Each task starts in a clean session, and a long session is compacted early.",
+    reason:
+      "Every call re-reads the whole conversation, so a session that carries earlier tasks uses up my usage limit much faster. The report after each task reminds me to clear the session once it is merged.",
+    drawing: "meter",
+    extract: {
+      text: "Every call re-reads the whole conversation",
+      source: "CLAUDE.md",
       approved: false,
     },
   },
@@ -195,11 +239,25 @@ export const setupParts: SetupPart[] = [
     decision:
       "Claude cannot finish a turn while C# code it changed does not build.",
     reason:
-      "A broken build is caught in the same turn, not later in CI. It builds only my own repositories, because a build can run commands from the project files. A second hook blocks a git command that could drop uncommitted work.",
+      "A broken build is caught in the same turn, not later in CI. The hook builds only my own repositories, because a build can run commands from the project files. A second hook blocks a git command that could drop uncommitted work.",
     drawing: "terminal",
     extract: {
       text: "Stop hook: do not end a turn with C# code that does not build.",
       source: "dotnet_build_check.py",
+      approved: false,
+    },
+  },
+  {
+    title: "GitHub policy",
+    meta: "github.md, and a ruleset on each public repository with CI",
+    decision:
+      "Every change reaches the main branch through a pull request, and only after its required checks pass.",
+    reason:
+      "A ruleset enforces it with no bypass, so it holds for me too. Merged branches are deleted. Dependabot keeps packages and actions up to date, and I review and merge each update myself, because a merge can deploy.",
+    drawing: "checks",
+    extract: {
+      text: "Every change reaches the default branch through a pull request.",
+      source: "github.md",
       approved: false,
     },
   },
@@ -219,11 +277,11 @@ export const setupParts: SetupPart[] = [
   },
   {
     title: "Plugins",
-    meta: "8 enabled",
+    meta: "8 enabled, and 1 in React projects",
     decision:
       "A few plugins that bring in first-party knowledge, so Claude checks a source instead of guessing.",
     reason:
-      "I work mostly in .NET, with React and TypeScript. So I chose plugins that help Claude understand error messages, and follow .NET guidance and structure, with real documentation behind it.",
+      "I work mostly in .NET, with React and TypeScript. So I chose plugins that give Claude real documentation and .NET guidance, and help it understand error messages.",
     drawing: "plugins",
   },
   {
@@ -265,14 +323,39 @@ export const setupDrawings = {
   // Draughts Game Function pull request #34, as in the home page's teaser.
   "flow-task": ["task/t16-computer-player", "Pull request 34", "Merged"],
   sees: {
-    sees: {
+    yes: {
       name: "Sees",
       text: "The diff, the task, the specification and the plan",
     },
-    neverSees: {
+    no: {
       name: "Never sees",
       text: "The conversation that wrote the code",
     },
+  },
+  // From the Picktime Automation CLAUDE.md: its tests use stub handlers at this address.
+  safety: {
+    yes: {
+      name: "Allowed",
+      text: "Tests with stub handlers, at picktime.invalid",
+    },
+    no: { name: "Never", text: "A request to the real Picktime API" },
+  },
+  // A design is approved at both widths before any code. The tag is an example of the
+  // agreed form for missing content, not missing content, so the release check (test 19)
+  // allows exactly this one in this file.
+  frames: {
+    widths: ["375 px", "1280 px"],
+    approved: "Approved",
+    caption: "Example of missing content",
+    missing: "[PLACEHOLDER: what is missing]",
+  },
+  // autoCompactWindow in settings.json, in a 1M context window.
+  meter: {
+    label: "A session is compacted at 300K of its 1M context",
+    compactsAt: 300_000,
+    contextWindow: 1_000_000,
+    scale: ["0", "300K", "1M"],
+    flow: ["Task merged", "/clear", "Next task, clean"],
   },
   // An example, not a log: CS0103 is the compiler's real error for an unknown name.
   terminal: {
@@ -287,6 +370,13 @@ export const setupDrawings = {
       { text: "> Turn blocked. Errors passed back to Claude.", kind: "plain" },
       { text: "> Fixed. Build succeeded. Turn ends.", kind: "ok" },
     ],
+  },
+  // The required checks in this site's ruleset for its main branch, which has no bypass.
+  checks: {
+    caption: "This site’s pull requests into main",
+    checks: ["checks", "e2e", "release-check", "lighthouse"],
+    merge: "Merge",
+    bypass: "bypass: none",
   },
   // The retrospective commits in the setup repository.
   retros: [
@@ -307,6 +397,8 @@ export const setupDrawings = {
     "security-guidance",
     "eli5",
   ],
+  // Enabled at local scope in React projects only, by react.md.
+  reactOnlyPlugin: "frontend-design, React projects only",
   // From the Picktime Automation and Draughts Game Function plans.
   budgets: [
     { project: "Picktime Automation", text: "Email alert at £1 a month" },
@@ -341,7 +433,7 @@ export const results: {
   text: "The Draughts Game Function was built entirely this way. These numbers show control and quality, not speed.",
   stats: [
     // Ticked tasks in docs/tasks.md.
-    { count: 23, label: "tasks, each with checks that are true or false" },
+    { count: 23, label: "tasks, each with a clear definition of done" },
     // Merged pull requests. No commit on master's first-parent history skips one.
     {
       count: 35,
@@ -374,6 +466,6 @@ export const results: {
 
 // The closing statement (spec section 6.1.6, "Pace").
 export const pace = {
-  text: "With an approved specification, building is not the slow part. So I spend the time on getting the next one right.",
+  text: "With an approved specification, building is not the slow part. So I spend my time getting the specification right.",
   note: "Why I do not measure speed",
 };

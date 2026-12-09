@@ -22,21 +22,34 @@ describe("the Claude page content", () => {
     expect(claudeHead.summary).toContain("six steps");
   });
 
+  it("quotes the results' own counts in its summary", () => {
+    const [tasks, pullRequests, , findings] = results.stats;
+    expect(claudeHead.summary).toContain(
+      `${tasks.count} tasks, ${pullRequests.count} pull requests and ${findings.count} review findings`,
+    );
+  });
+
   // Every part of the setup that spec section 6.1.6 lists, apart from the templates, which
   // the planning skills cover, and the pace, which closes the page.
   it("covers every part of the setup", () => {
     expect(setupParts.map((part) => part.title)).toEqual([
       "Global instructions",
+      "Project safety rules",
       "Rules for each technology",
       "Planning skills",
+      "Design rules",
       "Task skill",
+      "Session limits",
       "Reviewers",
       "Hooks",
+      "GitHub policy",
       "Retrospectives",
       "Plugins",
       "Cost rule",
     ]);
-    expect(setupParts[2]?.decision).toContain("templates");
+    expect(
+      setupParts.find((part) => part.title === "Planning skills")?.decision,
+    ).toContain("templates");
   });
 
   // Spec section 6.1.6, item 2: each part is a decision with its reason, not a file.
@@ -101,7 +114,19 @@ describe("the Claude page content", () => {
 
     it("shows each plugin its heading counts", () => {
       expect(part("Plugins")?.meta).toBe(
-        `${setupDrawings.plugins.length} enabled`,
+        `${setupDrawings.plugins.length} enabled, and 1 in React projects`,
+      );
+    });
+
+    it("compacts a session where its heading says", () => {
+      const { compactsAt, contextWindow, label, scale } = setupDrawings.meter;
+
+      expect(part("Session limits")?.meta).toMatch(
+        new RegExp(`^Compacts at ${compactsAt / 1000}K,`),
+      );
+      expect(scale).toContain(`${compactsAt / 1000}K`);
+      expect(label).toBe(
+        `A session is compacted at ${compactsAt / 1000}K of its ${contextWindow / 1_000_000}M context`,
       );
     });
 

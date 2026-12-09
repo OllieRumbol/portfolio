@@ -207,7 +207,11 @@ export type SetupPart = {
     | "flow-planning"
     | "flow-task"
     | "sees"
+    | "safety"
+    | "frames"
+    | "meter"
     | "terminal"
+    | "checks"
     | "retros"
     | "plugins"
     | "budgets";
