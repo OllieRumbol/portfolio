@@ -354,7 +354,7 @@ Base branch: release/redesign
     - For the owner, in #42: probes 16 (plan 3.4, tables only) or 19, and the counted line's wording.
     - Carried to T20: the five page descriptions in `site.ts` are placeholders. Test 19 lists them.
 
-- [ ] **T18b — Add the four new Claude setup parts**
+- [x] **T18b — Add the four new Claude setup parts**
   - Refs: spec 6.1.6 (the setup table); plan 3.3 (`SetupPart`), plan 3.4 (`claude.ts`)
   - Depends on: T18
   - Done when:
@@ -366,12 +366,10 @@ Base branch: release/redesign
     - The pull request has the wording table, and lists each new extract for the owner to check.
   - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
-    - Owner, 2026-12-09: spec 6.1.6 gains the four rows and the React-only plugin, and `claude.html` shows them. Both reach `main` with the release.
-    - Owner, 2026-12-09: plan 3.3 gains the drawings `safety`, `frames`, `meter` and `checks`. `safety` reuses the Reviewers' boxes, so `setupDrawings.sees` now has `yes` and `no`.
-    - Owner, 2026-12-09: test 19 allows one text, `[PLACEHOLDER: what is missing]` in `claude.ts`, the Design rules example (plan 7.2). Any other still fails.
-    - Owner, 2026-12-09: GitHub policy shows main's four required checks, with `release-check`. The mock-up shows the release branch's three.
-    - Owner, 2026-12-09, after the reviews: the Plugins meta, the GitHub policy meta and checks caption, and a caption on the Design rules tag differ from the mock-up. The wording table is in the pull request.
-    - The facts were checked again on 2026-12-09 against `~/.claude`, the Picktime Automation `CLAUDE.md` and this repository's rulesets.
+    - Evidence: pull request #44. Owner, 2026-12-09: spec 6.1.6's four rows and the React-only plugin; plan 3.3 drawings `safety`, `frames`, `meter` and `checks` (`safety` reuses the Reviewers' boxes, so `setupDrawings.sees` has `yes` and `no`).
+    - Owner, 2026-12-09: test 19 allows `[PLACEHOLDER: what is missing]` once, in `claude.ts` only: the Design rules example (plan 3.4, plan 7.2).
+    - Owner, 2026-12-09: GitHub policy shows main's four required checks. Four wording changes after the reviews differ from the mock-up; the table is in the pull request.
+    - The four new extracts wait for the owner's approval in T21.
 
 - [ ] **T19 — Build the not-found page**
   - Refs: spec 6.1.7 item 4, spec 6.5 items 5 and 6; plan 3.5 (unknown addresses), plan 3.6
