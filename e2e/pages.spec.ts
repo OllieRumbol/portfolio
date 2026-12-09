@@ -1,7 +1,7 @@
 // The pre-rendered pages, served with GitHub Pages' rules: plan section 7.2, tests 1, 5
 // and 25, and plan section 9, risk 2.
 import { expect, test } from "@playwright/test";
-import { pages } from "../src/content/site.ts";
+import { pages, siteAddress } from "../src/content/site.ts";
 import { everyAddress, sitePages, themes } from "./everyPage.ts";
 
 // Test 27: these run in both themes, in Chromium, Firefox and WebKit (plan section 7.2).
@@ -9,7 +9,7 @@ for (const theme of themes) {
   test.describe(`in ${theme}`, () => {
     test.use({ colorScheme: theme });
 
-    // Test 1, title and description only (spec section 6.1.7, item 1).
+    // Test 1 (spec section 6.1.7, item 1, and section 6.6, "search and sharing").
     test.describe("each page is its own HTML file (test 1)", () => {
       for (const { address, heading, text } of sitePages) {
         test(`/portfolio/${address} has its own title and description`, async ({
@@ -28,13 +28,14 @@ for (const theme of themes) {
         });
       }
 
-      // Link-preview crawlers do not run scripts (spec section 6.6), so the title and the
-      // description must be in the HTML the server sends. That proves the page was built ahead of time.
+      // Link-preview crawlers do not run scripts (spec section 6.6), so the title, the
+      // description and the preview must be in the HTML the server sends. That proves the
+      // page was built ahead of time.
       test.describe("with scripts turned off", () => {
         test.use({ javaScriptEnabled: false });
 
         for (const { address, text } of sitePages) {
-          test(`/portfolio/${address} has its title and description in the HTML`, async ({
+          test(`/portfolio/${address} has its title, description and preview in the HTML`, async ({
             page,
           }) => {
             await page.goto(address);
@@ -43,16 +44,52 @@ for (const theme of themes) {
             await expect(
               page.locator('head meta[name="description"]'),
             ).toHaveAttribute("content", text.description);
+            const preview = (property: string) =>
+              page.locator(`head meta[property="${property}"]`);
+            await expect(preview("og:title")).toHaveAttribute(
+              "content",
+              text.title,
+            );
+            await expect(preview("og:description")).toHaveAttribute(
+              "content",
+              text.description,
+            );
+            await expect(preview("og:url")).toHaveAttribute(
+              "content",
+              `${siteAddress}${address}`,
+            );
+            await expect(preview("og:image")).toHaveAttribute(
+              "content",
+              `${siteAddress}${text.preview.image}`,
+            );
           });
         }
       });
 
-      test("no two pages share a title or a description", () => {
+      // The image address is the live site's. The same file is in the built site here.
+      for (const { address, text } of sitePages) {
+        test(`/portfolio/${address} has its own 1200 by 630 PNG preview image`, async ({
+          request,
+        }) => {
+          const response = await request.get(text.preview.image);
+
+          expect(response.status()).toBe(200);
+          expect(response.headers()["content-type"]).toBe("image/png");
+          // A PNG's width and height are in its first chunk, at bytes 16 and 20.
+          const png = await response.body();
+          expect(png.readUInt32BE(16)).toBe(1200);
+          expect(png.readUInt32BE(20)).toBe(630);
+        });
+      }
+
+      test("no two pages share a title, a description or a preview image", () => {
         const titles = sitePages.map((page) => page.text.title);
         const descriptions = sitePages.map((page) => page.text.description);
+        const images = sitePages.map((page) => page.text.preview.image);
 
         expect(new Set(titles).size).toBe(sitePages.length);
         expect(new Set(descriptions).size).toBe(sitePages.length);
+        expect(new Set(images).size).toBe(sitePages.length);
       });
 
       test("an address without its trailing slash moves to the page", async ({

@@ -69,27 +69,65 @@ export const notFoundPage = {
   ],
 };
 
-export type PageText = { title: string; description: string };
+// A page's link preview (spec section 6.6, "search and sharing"; plan section 3.5, "Link
+// previews"): its address and its image, both relative to the site address, and the
+// heading the image shows. scripts/og-images.mjs makes the images. Each heading is text its
+// page already shows. The card under the image shows the title and the description.
+export type Preview = { path: string; image: string; heading: string };
 
+export type PageText = {
+  title: string;
+  description: string;
+  preview?: Preview;
+};
+
+// Each page's title and description. The owner approved the descriptions on 2026-12-09.
+// Each one comes from text its page shows. The not-found page has no preview, because
+// nobody shares it.
 export const pages = {
   home: {
     title: "Oliver Bourne",
-    description: "[PLACEHOLDER: description of the home page]",
+    description:
+      "Full Stack Developer. I build business systems with .NET, React and Azure, in small teams, from the database to the pipeline.",
+    preview: {
+      path: "",
+      image: "og/home.png",
+      heading: "Full Stack Developer",
+    },
   },
   experience: {
     title: "Experience — Oliver Bourne",
-    description: "[PLACEHOLDER: description of the Experience page]",
+    description:
+      "Three companies since 2018: AXA PPP, PageSuite, and Logistics UK, where I have been a full stack developer since March 2023.",
+    preview: {
+      path: "experience/",
+      image: "og/experience.png",
+      heading: "Experience",
+    },
   },
   projects: {
     title: "Projects — Oliver Bourne",
-    description: "[PLACEHOLDER: description of the Projects page]",
+    description:
+      "Three projects I specified, built, tested and shipped on my own, and two from earlier on. Each one starts with the problem, then shows how it is built.",
+    preview: {
+      path: "projects/",
+      image: "og/projects.png",
+      heading: "Projects",
+    },
   },
   claude: {
     title: "Claude — Oliver Bourne",
-    description: "[PLACEHOLDER: description of the Claude page]",
+    description:
+      "Claude Code writes the code. I decide what it builds, how it builds it, and when it is done.",
+    preview: {
+      path: "claude/",
+      image: "og/claude.png",
+      heading: "How I work with Claude",
+    },
   },
   notFound: {
     title: "Page not found — Oliver Bourne",
-    description: "[PLACEHOLDER: description of the not-found page]",
+    description:
+      "There is no page at this address. It may be an old link, or a typo in the address.",
   },
 } satisfies Record<string, PageText>;

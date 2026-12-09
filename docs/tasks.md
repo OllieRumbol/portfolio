@@ -396,6 +396,10 @@ Base branch: release/redesign
     - Test 1 passes in full.
   - Verify: `node scripts/og-images.mjs && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
+    - Owner, 2026-12-09: approved the five page descriptions in `site.ts`. Each comes from text its page shows. This replaces the description placeholders carried from T19.
+    - `site.ts` gives each of the four pages a `preview`: its address, its image and the heading the image shows. The not-found page has none, because nobody shares it.
+    - The images are made by `scripts/og-images.mjs` into `public/og/`, from the site's light theme, the Geist files in `node_modules` and the home title's target. A second run gives the same bytes.
+    - Each image shows the OB mark, the name and the page's heading, not the description, because the card under the image shows the title and description. The home image's heading is the job title, because the name is already above it.
 
 ## Phase 4 — Release check
 
