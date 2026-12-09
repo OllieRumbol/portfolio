@@ -400,7 +400,7 @@ Base branch: release/redesign
     - `site.ts` gives each of the four pages a `preview`: its address, its image and the heading the image shows. The not-found page has none: plan 7.2's test 1 covers the four pages only.
     - `scripts/og-images.mjs` makes the images into `public/og/` from the light theme, the Geist files in `node_modules` and the home title's target. A second run gives the same bytes. Run it again when a heading changes: CI cannot compare the images, because Linux draws text differently.
     - Each image shows the OB mark, the name and the page's heading. The home heading is the job title, and a unit test keeps them equal.
-    - The owner signs off the images' look on pull request #46.
+    - Owner, 2026-12-09: signed off the images' look.
 
 ## Phase 4 — Release check
 
