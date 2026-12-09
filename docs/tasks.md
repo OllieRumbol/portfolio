@@ -2,7 +2,7 @@
 
 > **What this document is for:** It answers *what do we do next?* It splits the approved design into small, verifiable steps and tracks progress against them.
 
-Last updated: 2026-11-30
+Last updated: 2026-12-09
 
 Tests are numbered as in plan section 7.2. A task that adds a test makes it pass for the pages that exist at that point. Later tasks keep it passing.
 
@@ -354,6 +354,22 @@ Base branch: release/redesign
     - For the owner, in #42: probes 16 (plan 3.4, tables only) or 19, and the counted line's wording.
     - Carried to T20: the five page descriptions in `site.ts` are placeholders. Test 19 lists them.
 
+- [ ] **T18b — Add the four new Claude setup parts**
+  - Refs: spec 6.1.6 (the setup table); plan 3.3 (`SetupPart`), plan 3.4 (`claude.ts`)
+  - Depends on: T18
+  - Done when:
+    - The Claude page shows Project safety rules, Design rules, Session limits and GitHub policy in the spec's order, each with its decision, reason, drawing and extract, as in `claude.html`.
+    - The Plugins part shows frontend-design as turned on only in React projects.
+    - The four new extracts are marked `approved: false`.
+    - Each new drawing plays once on view, and shows its final state with reduced motion.
+    - The page checks pass for the whole page.
+    - The pull request has the wording table, and lists each new extract for the owner to check.
+  - Verify: `npm run typecheck && npm run lint && npm test && npm run build && npm run e2e && npm run lighthouse`
+  - Notes:
+    - Owner, 2026-12-09: spec 6.1.6 gains the four rows and the React-only plugin, and `claude.html` shows them. Both reach `main` with the release.
+    - The new drawings need new `SetupPart.drawing` values in plan 3.3. Project safety rules reuses `sees`. Ask the owner to approve the plan change in the task.
+    - Recheck each fact in the new parts against `~/.claude` and the project files before building, as T17 did.
+
 - [ ] **T19 — Build the not-found page**
   - Refs: spec 6.1.7 item 4, spec 6.5 items 5 and 6; plan 3.5 (unknown addresses), plan 3.6
   - Depends on: T10
@@ -381,7 +397,7 @@ Base branch: release/redesign
 
 - [ ] **T21 — Check the release**
   - Refs: spec 6.1.2 rule 4, spec 6.1.5 items 2 and 5, spec 6.1.6 items 3, 5 and 6, spec 6.1.8 item 7, spec 6.5 item 7, spec 9; plan 3.7, plan 6, plan 8.2, plan 8.4 steps 1 and 2
-  - Depends on: T4, T5, T19, T20
+  - Depends on: T4, T5, T18b, T19, T20
   - Done when:
     - Every package is on its current version, apart from TypeScript (plan 3.5), and `npm audit` finds no high or critical vulnerability.
     - The owner has signed off the look and the wording of every page, approved every extract, approved the case-study results and the Claude numbers with how each was counted, and confirmed that no page holds confidential employer information.
