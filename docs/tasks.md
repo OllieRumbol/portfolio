@@ -387,7 +387,7 @@ Base branch: release/redesign
     - Carried forward: the not-found description placeholder to T20; the page's draft wording, including "Three projects", to the owner's review in T21.
     - Evidence: pull request #45.
 
-- [ ] **T20 — Add the link-preview images**
+- [x] **T20 — Add the link-preview images**
   - Refs: spec 6.6 (search and sharing); plan 3.5 (link previews)
   - Depends on: T12, T14, T16, T18
   - Done when:
@@ -396,12 +396,11 @@ Base branch: release/redesign
     - Test 1 passes in full.
   - Verify: `node scripts/og-images.mjs && npm run build && npm run e2e && npm run lighthouse`
   - Notes:
-    - Owner, 2026-12-09: plan 3.4's `site.ts` row adds link previews.
-    - Owner, 2026-12-09: approved the five page descriptions in `site.ts`. Each comes from text its page shows. This replaces the description placeholders carried from T19.
-    - Owner, 2026-12-09: plan 3.5 adds `og:type`, `og:image:width`, `og:image:height`, `og:image:alt` and `twitter:card`. The owner accepts that a square crop cuts the image's words.
+    - Evidence: pull request #46. Owner, 2026-12-09: the five page descriptions; plan 3.4's `site.ts` row; plan 3.5 adds `og:type`, `og:image:width`, `og:image:height`, `og:image:alt` and `twitter:card`; a square crop that cuts the image's words is accepted.
     - `site.ts` gives each of the four pages a `preview`: its address, its image and the heading the image shows. The not-found page has none: plan 7.2's test 1 covers the four pages only.
-    - The images are made by `scripts/og-images.mjs` into `public/og/`, from the site's light theme, the Geist files in `node_modules` and the home title's target. A second run gives the same bytes.
-    - Each image shows the OB mark, the name and the page's heading, not the description, because the card under the image shows the title and description. The home image's heading is the job title, because the name is already above it.
+    - `scripts/og-images.mjs` makes the images into `public/og/` from the light theme, the Geist files in `node_modules` and the home title's target. A second run gives the same bytes. Run it again when a heading changes: CI cannot compare the images, because Linux draws text differently.
+    - Each image shows the OB mark, the name and the page's heading. The home heading is the job title, and a unit test keeps them equal.
+    - The owner signs off the images' look on pull request #46.
 
 ## Phase 4 — Release check
 
