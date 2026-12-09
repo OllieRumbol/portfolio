@@ -572,13 +572,14 @@ test("the Projects page matches projects-v3.html (test 12)", async ({
   expect(differences).toEqual([]);
 });
 
-// T17: the Claude page title, the loop, the setup parts, the pace and the closing contact.
-// T18 adds the results.
-test("the Claude page's loop and setup parts match claude.html (test 12)", async ({
+// The Claude page title, the loop, the setup parts (T17), the results (T18), the pace and
+// the closing contact.
+test("the Claude page's loop, setup parts and results match claude.html (test 12)", async ({
   page,
 }) => {
   const loop = 'section[aria-label="The way of working"]';
   const setup = "main section:has(article)";
+  const results = "main section:has(> div > ul)";
   const claudeParts: Part[] = [
     {
       measure: "title size",
@@ -628,6 +629,30 @@ test("the Claude page's loop and setup parts match claude.html (test 12)", async
       name: "Setup part",
       mockup: ".cl-part",
       page: `${setup} article`,
+    },
+    {
+      measure: "title size",
+      name: "Results from one project",
+      mockup: ".cl-band:has(.cl-stats) > h2",
+      page: `${results} > h2`,
+    },
+    {
+      measure: "grid columns",
+      name: "Results",
+      mockup: ".cl-stats",
+      page: `${results} ul`,
+    },
+    {
+      measure: "card radius",
+      name: "Result",
+      mockup: ".cl-stat",
+      page: `${results} li`,
+    },
+    {
+      measure: "title size",
+      name: "Result number",
+      mockup: ".cl-stat > b",
+      page: `${results} li > b`,
     },
     {
       measure: "title size",

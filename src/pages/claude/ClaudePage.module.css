@@ -21,7 +21,7 @@
   line-height: 1.45;
 }
 
-/* The setup in three facts. */
+/* The setup in three facts, and the date the page last changed. */
 .facts {
   display: grid;
   gap: 10px;
