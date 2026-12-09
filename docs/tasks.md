@@ -370,6 +370,7 @@ Base branch: release/redesign
     - Owner, 2026-12-09: test 19 allows `[PLACEHOLDER: what is missing]` once, in `claude.ts` only: the Design rules example (plan 3.4, plan 7.2).
     - Owner, 2026-12-09: GitHub policy shows main's four required checks. Four wording changes after the reviews differ from the mock-up; the table is in the pull request.
     - The four new extracts wait for the owner's approval in T21.
+    - Owner, 2026-12-09: the whole page's wording was reviewed and changed; the opening quotes the results' counts, and a test keeps them equal. The table is in the pull request.
 
 - [ ] **T19 — Build the not-found page**
   - Refs: spec 6.1.7 item 4, spec 6.5 items 5 and 6; plan 3.5 (unknown addresses), plan 3.6
