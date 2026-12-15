@@ -214,6 +214,7 @@ The PageSuite entry SHALL show the owner's progression inside the business. The 
 
 * PageSuite is one entry, June 2020 – March 2023. Inside it, the four roles appear in the order he held them: Junior Backend Developer, Backend Developer, Backend Technical Lead, Backend Team Lead.
 * Each role has a short description, rewritten from the existing site text.
+* Added by the owner on 2026-12-15: as Backend Technical Lead, the owner made the case to the business for the latest .NET: faster to build, faster to run, easier to connect to AWS, and newer C# features. The old products could not all be rewritten, so new work used the new technology. The HTML5 PDF reader loaded a newspaper into the browser.
 * Where the home page shows the career at a glance, PageSuite stays one item, and that item shows that it covers four roles.
 * The dates of each role come from the owner's LinkedIn profile, which he supplied on 2026-11-12:
 

@@ -47,7 +47,7 @@ export const pageSuiteRoles: Role[] = [
     shortTitle: "Junior",
     start: "2020-06",
     end: "2021-05",
-    text: "My first developer job after university. For the first month or two I worked on support tickets, which introduced me to a wide range of products: management portals, subscription services and the HTML5 PDF reader. Then came backend work: feed wrappers, sign-in integrations with third-party APIs, web endpoints and automations.",
+    text: "My first developer job after university. For the first month or two I worked on support tickets, which introduced me to a wide range of products: management portals, subscription services and the HTML5 PDF reader, which loaded a newspaper into the browser. Then came backend work: feed wrappers, sign-in integrations with third-party APIs, web endpoints and automations.",
   },
   {
     title: "Backend Developer",
@@ -61,7 +61,7 @@ export const pageSuiteRoles: Role[] = [
     shortTitle: "Tech lead",
     start: "2022-01",
     end: "2022-04",
-    text: "I set the direction for our technology, to get the most value for the business. Developers started to use the latest versions of .NET, not only the .NET Framework. I built general solutions, not one-off ones. The best was a single sign-on gateway: developers could connect any third-party or custom sign-in to every PageSuite product in hours instead of days.",
+    text: "I set the direction for our technology, to get the most value for the business. I made the case to the business for the latest versions of .NET, not only the .NET Framework: developers build faster, the code runs faster, it works more easily with AWS, and newer versions of C# bring better language features. We could not rewrite the old products, so I picked my battles: new work used the new technology. I built general solutions, not one-off ones. The best was a single sign-on gateway: developers could connect any third-party or custom sign-in to every PageSuite product in hours instead of days.",
   },
   {
     title: "Backend Team Lead",
