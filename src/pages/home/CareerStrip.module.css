@@ -1,0 +1,163 @@
+/* From .career, .rungs and .scale in docs/design/mockups/d-modern-v3.html. Each block is
+   as wide as the time it lasted. */
+.career {
+  display: flex;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.career li {
+  display: flex;
+  flex: var(--months) 1 0;
+  min-width: 0;
+}
+
+.block {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  min-height: 148px;
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.block:hover {
+  border-color: var(--green);
+}
+
+.block strong {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.block span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.block small {
+  margin-top: auto;
+  padding-top: 12px;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.study {
+  border-style: dashed;
+  background: transparent;
+}
+
+/* In a row, the final year is the narrowest block: about 65 px wide at 901 px. It has
+   tighter padding and smaller text. The block gets narrower each month, as the "now"
+   block grows, so a long word may also break inside it. */
+@media (min-width: 901px) {
+  .study {
+    padding-inline: 10px;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+
+  .study strong {
+    font-size: 0.86rem;
+  }
+
+  .study span,
+  .study small {
+    font-size: 0.74rem;
+  }
+}
+
+.now {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-green);
+}
+
+/* Full strength: a lighter tone on the green fails the contrast check. */
+.now span,
+.now small {
+  color: inherit;
+}
+
+.now:hover {
+  border-color: var(--ink);
+}
+
+/* PageSuite: four roles as four rising steps. */
+.block .steps {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  box-sizing: content-box;
+  height: 40px;
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.steps i {
+  flex: var(--months) 1 0;
+  min-width: 0;
+  height: var(--rise);
+  border-radius: 4px 4px 2px 2px;
+  background: var(--green);
+  opacity: var(--tone);
+  transition: opacity 120ms ease;
+}
+
+/* The step under the pointer, as in the mock-up. Its role shows in the line below. */
+.steps i:hover {
+  opacity: 1;
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.steps + small {
+  min-height: 2.6em;
+  margin-top: 8px;
+  padding-top: 0;
+}
+
+.scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 2px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* The blocks stay exactly to scale. Below 1100 px the padding tightens. */
+@media (max-width: 1100px) {
+  .block {
+    padding: 14px 10px;
+  }
+}
+
+/* On a phone the blocks stack, newest first. */
+@media (max-width: 900px) {
+  .career {
+    flex-direction: column-reverse;
+  }
+
+  .career li {
+    flex: none;
+  }
+
+  .block {
+    min-height: 0;
+  }
+
+  .scale {
+    display: none;
+  }
+}

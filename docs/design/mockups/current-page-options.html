@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Current page options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens and top bar copied from phone-menu.html. Each bar below sets its own theme. */
+  .t-light {
+    --bg: #f4f6f3;
+    --surface: #ffffff;
+    --line: #e2e6e1;
+    --ink: #0c1410;
+    --muted: #5a665f;
+    --green: #15803d;
+    --green-soft: #e3f3e8;
+    --green-on-soft: #147a3a;
+    --on-green: #ffffff;
+    --glow: rgba(21, 128, 61, 0.14);
+  }
+  .t-dark {
+    --bg: #090c0a;
+    --surface: #111512;
+    --line: #232a25;
+    --ink: #eef3ef;
+    --muted: #98a59d;
+    --green: #4ade80;
+    --green-soft: #12301f;
+    --green-on-soft: #4ade80;
+    --on-green: #06240f;
+    --glow: rgba(74, 222, 128, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #f4f6f3; color: #0c1410;
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green, #15803d); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1136px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- The review page around the bars ---- */
+  header.intro { padding: 48px 0 8px; }
+  header.intro h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 12px; }
+  header.intro p { color: #5a665f; max-width: 64ch; margin: 0 0 8px; }
+  .option { padding: 40px 0 8px; }
+  .option h2 { font-size: 1.35rem; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .option p { color: #5a665f; max-width: 70ch; margin: 0 0 16px; }
+  .option .facts { font-size: 0.9rem; }
+  .frame { border-radius: 14px; overflow: hidden; border: 1px solid #e2e6e1; margin-bottom: 12px; }
+  .phone-note { display: none; }
+
+  /* ---- The top bar, as in the approved mock-ups ---- */
+  .screen {
+    background: var(--bg); color: var(--ink);
+    background-image: radial-gradient(900px 480px at 85% -120px, var(--glow), transparent 70%);
+    background-repeat: no-repeat;
+    padding-bottom: 28px;
+  }
+  .bar { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); }
+  nav { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; margin-right: auto; }
+  .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--green); color: var(--on-green); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+  .links { display: flex; gap: 24px; }
+  .links a { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .links a:hover, .links a[aria-current="page"] { color: var(--ink); }
+  .icon-button {
+    position: relative; overflow: hidden;
+    width: 38px; height: 38px; border-radius: 10px;
+    display: grid; place-items: center; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .icon-button svg { position: absolute; width: 18px; height: 18px; }
+  .t-light .theme-sun, .t-dark .theme-moon { opacity: 0; }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center;
+    height: 38px; padding: 0 14px; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 600; text-decoration: none; white-space: nowrap;
+    background: var(--green); color: var(--on-green); border: 1px solid var(--green);
+  }
+  .button-long { margin-right: 0.28em; }
+  .page-title { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 600; letter-spacing: -0.055em; line-height: 0.95; margin: 28px 0 0; }
+  @media (max-width: 900px) { nav .button-long { display: none; } }
+
+  /* ---- B: green text ---- */
+  .opt-b .links a[aria-current="page"] { color: var(--green); }
+
+  /* ---- C: bolder text and a green dot under it ----
+     A hidden bold copy of the label sets each link's width, so the links do not
+     move when the bold one changes page. The dot sits below the text, inside the
+     bar, so the bar keeps its height. */
+  .opt-c .links a { position: relative; display: inline-grid; }
+  .opt-c .links a > span, .opt-c .links a::before { grid-area: 1 / 1; text-align: center; }
+  .opt-c .links a::before { content: attr(data-label); font-weight: 600; visibility: hidden; }
+  .opt-c .links a[aria-current="page"] { font-weight: 600; }
+  .opt-c .links a[aria-current="page"]::after {
+    content: ""; position: absolute; left: 50%; bottom: -9px;
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--green); transform: translateX(-50%);
+  }
+
+  /* ---- D: a pale green tint behind the link ----
+     The padding is taken back with a negative margin, so the words stay where
+     they are in the approved bar. */
+  .opt-d .links a { padding: 5px 12px; margin: -5px -12px; border-radius: 10px; }
+  .opt-d .links a[aria-current="page"] { background: var(--green-soft); color: var(--green-on-soft); }
+
+  @media (max-width: 640px) {
+    nav { gap: 8px; }
+    .links, nav > .button { display: none; }
+    .phone-note { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<header class="intro wrap">
+  <h1>Current page options</h1>
+  <p>Each option shows the desktop top bar on the Experience page, in the light theme and then the dark theme. Click a link in a bar to move the current page. Point at a link to see its hover state.</p>
+  <p class="phone-note"><strong>This page needs a desktop width.</strong> At 640 px and below the links move into the phone menu, which already marks the current page with a green dot and bolder text.</p>
+</header>
+
+<template id="bar">
+  <div class="screen">
+    <div class="bar">
+      <nav class="wrap" aria-label="Main">
+        <a class="brand" href="#"><span class="mark" aria-hidden="true">OB</span>Oliver Bourne</a>
+        <div class="links">
+          <a href="#" data-label="Experience" aria-current="page"><span>Experience</span></a>
+          <a href="#" data-label="Projects"><span>Projects</span></a>
+          <a href="#" data-label="Claude"><span>Claude</span></a>
+        </div>
+        <span class="icon-button" aria-hidden="true">
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </span>
+        <a class="button" href="#"><span class="button-long">Message me on</span>LinkedIn</a>
+      </nav>
+    </div>
+    <div class="wrap"><div class="page-title">Experience</div></div>
+  </div>
+</template>
+
+<main>
+  <section class="option wrap" data-option="opt-a">
+    <h2>A. Keep it (the approved design)</h2>
+    <p>The current link is ink, the others are grey. Hovering a link turns it ink too, so a hovered link looks the same as the current one.</p>
+    <p class="facts">Current against the other links: 3.12:1 in light, 2.28:1 in dark. Colour is the only sign.</p>
+  </section>
+
+  <section class="option wrap" data-option="opt-b">
+    <h2>B. Green text</h2>
+    <p>The current link is green, the others are grey. Hovering another link turns it ink, so hover and current look different.</p>
+    <p class="facts">The green and the grey differ in hue more than in lightness: 1.20:1 in light, 1.47:1 in dark. Colour is still the only sign.</p>
+  </section>
+
+  <section class="option wrap" data-option="opt-c">
+    <h2>C. Bolder text and a green dot</h2>
+    <p>The current link is ink and bolder, with a small green dot under it, as in the approved phone menu. The links do not move when the current page changes.</p>
+    <p class="facts">The dot and the weight mark the page, so colour is not the only sign.</p>
+  </section>
+
+  <section class="option wrap" data-option="opt-d">
+    <h2>D. Green tint</h2>
+    <p>The current link sits on a pale green shape, with green text. The words stay where they are in the approved bar.</p>
+    <p class="facts">The shape marks the page, so colour is not the only sign. Green on the pale green: 4.71:1 in light, 8.21:1 in dark.</p>
+  </section>
+</main>
+
+<div style="height: 64px"></div>
+
+<script>
+  // Build a light bar and a dark bar for each option from the template.
+  const template = document.getElementById("bar");
+  for (const option of document.querySelectorAll("[data-option]")) {
+    for (const theme of ["t-light", "t-dark"]) {
+      const frame = document.createElement("div");
+      frame.className = "frame " + theme + " " + option.dataset.option;
+      frame.append(template.content.cloneNode(true));
+      option.append(frame);
+    }
+  }
+
+  // A click on a link in a bar makes it the current page in that bar.
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link) return;
+    event.preventDefault();
+    const links = link.closest(".links");
+    if (!links) return;
+    for (const other of links.querySelectorAll("a")) other.removeAttribute("aria-current");
+    link.setAttribute("aria-current", "page");
+    link.closest(".screen").querySelector(".page-title").textContent = link.dataset.label;
+  });
+</script>
+</body>
+</html>

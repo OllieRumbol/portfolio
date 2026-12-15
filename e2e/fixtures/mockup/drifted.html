@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- The mock-up in mockup.html, built with each of the four measures wrong. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Drifted</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .content {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 16px;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .cards > div {
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="content">
+      <h1>Title</h1>
+      <div class="cards">
+        <div>One</div>
+        <div>Two</div>
+        <div>Three</div>
+      </div>
+    </main>
+  </body>
+</html>

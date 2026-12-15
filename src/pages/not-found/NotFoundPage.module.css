@@ -1,0 +1,130 @@
+/* From .nf, .nf-lede, .nf-or and .nf-pages in docs/design/mockups/not-found.html. */
+.page {
+  padding: 24px var(--side-padding) clamp(56px, 8vw, 96px);
+  text-align: center;
+  overflow-x: clip;
+}
+
+.heading {
+  margin: 24px auto 14px;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.lede {
+  max-width: 46ch;
+  margin: 0 auto 28px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.5;
+}
+
+/* A long address breaks anywhere, so it never makes the page scroll sideways. */
+.address {
+  padding: 1px 7px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+/* The same button as the contact actions. */
+.home {
+  composes: button primary from "@/components/site/ContactCta.module.css";
+}
+
+.more {
+  margin: clamp(48px, 7vw, 72px) 0 14px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+@media (max-width: 760px) {
+  .pages {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+  }
+}
+
+.pages a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 12px;
+  align-items: center;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease;
+}
+
+.pages a:hover,
+.pages a:focus-visible {
+  border-color: var(--green);
+  transform: translateY(-2px);
+}
+
+.pages b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pages span {
+  grid-column: 1;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.pages svg {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  width: 18px;
+  height: 18px;
+  color: var(--green);
+  transition: transform 200ms ease;
+}
+
+.pages a:hover svg,
+.pages a:focus-visible svg {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pages a,
+  .pages svg {
+    transition: none;
+  }
+
+  .pages a:hover,
+  .pages a:focus-visible {
+    transform: none;
+  }
+}

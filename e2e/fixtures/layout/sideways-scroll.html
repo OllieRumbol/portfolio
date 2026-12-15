@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- Fault: an empty block wider than the window makes the page scroll sideways. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Sideways scroll</title>
+    <style>
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .wrap {
+        padding: 0 20px;
+      }
+      .wide {
+        width: 150vw;
+        height: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p>Some text.</p>
+      <div class="wide"></div>
+    </main>
+  </body>
+</html>

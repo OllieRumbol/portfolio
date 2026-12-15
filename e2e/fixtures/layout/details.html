@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Fault inside a closed details element: the check finds it only after it opens it. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Details</title>
+    <style>
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .wrap {
+        padding: 0 20px;
+      }
+      .edge {
+        margin-left: -20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <details>
+        <summary>Read more</summary>
+        <p class="edge">Against the window edge.</p>
+      </details>
+    </main>
+  </body>
+</html>

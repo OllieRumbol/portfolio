@@ -1,0 +1,17 @@
+/* From .cta in d-modern-v3.html and projects-v3.html: the closing contact, above the footer. */
+.closing {
+  padding: clamp(72px, 10vw, 136px) 0 clamp(64px, 8vw, 104px);
+  text-align: center;
+}
+
+.heading {
+  margin: 0;
+  font-size: var(--text-section-title);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.text {
+  margin: 14px 0 28px;
+  color: var(--muted);
+}

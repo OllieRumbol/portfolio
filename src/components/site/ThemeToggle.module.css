@@ -1,0 +1,45 @@
+/* From .icon-button and #theme in docs/design/mockups/d-modern-v3.html. */
+.toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.toggle svg {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  transition:
+    transform 300ms ease,
+    opacity 200ms ease;
+}
+
+/* The two icons share one spot, and the change turns and fades. */
+.sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+:global(:root[data-theme="dark"]) .moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+:global(:root[data-theme="dark"]) .sun {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toggle svg {
+    transition: none;
+  }
+}

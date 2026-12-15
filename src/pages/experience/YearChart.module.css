@@ -1,0 +1,134 @@
+/* From .ex-gantt in docs/design/mockups/experience.html. */
+.chart {
+  position: relative;
+  display: grid;
+  gap: 10px;
+}
+
+.months,
+.track {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+.months span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-align: center;
+}
+
+.lane {
+  display: grid;
+  gap: 4px;
+}
+
+.name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.85rem;
+}
+
+.name b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.name span {
+  color: var(--muted);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+
+/* One faint cell for each month, behind the bar. */
+.track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--raised) 0 calc(100% / 12 - 2px),
+    transparent calc(100% / 12 - 2px) calc(100% / 12)
+  );
+}
+
+.fill {
+  grid-row: 1;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  transform-origin: left;
+}
+
+/* Work that goes on after the bar ends fades out. */
+.ongoing {
+  background: linear-gradient(
+    90deg,
+    var(--green) 70%,
+    color-mix(in srgb, var(--green) 25%, transparent)
+  );
+}
+
+.phases {
+  display: grid;
+  grid-template-columns: repeat(var(--phases), minmax(0, 1fr));
+  gap: 3px;
+  background: none;
+}
+
+.phases i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+}
+
+/* Today, inside each track only. */
+.withNow .track::after {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  left: var(--now);
+  width: 2px;
+  border-radius: 2px;
+  background: var(--ink);
+  content: "";
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.nowRow {
+  position: relative;
+  height: 16px;
+}
+
+.nowRow span {
+  position: absolute;
+  left: var(--now);
+  transform: translateX(-50%);
+  color: var(--ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+@media screen {
+  .chart[data-play="waiting"] .fill {
+    transform: scaleX(0);
+  }
+}
+
+.chart[data-play="playing"] .fill {
+  animation: draw 700ms ease-out both;
+  animation-delay: var(--delay);
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

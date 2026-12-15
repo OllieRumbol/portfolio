@@ -1,0 +1,33 @@
+/* From .actions, .button and .button.primary in docs/design/mockups/d-modern-v3.html. */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.97rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.primary {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--on-green);
+}
+
+.button:hover {
+  filter: brightness(1.05);
+}

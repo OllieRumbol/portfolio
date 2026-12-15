@@ -1,70 +1,117 @@
-# Getting Started with Create React App
+# Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+The portfolio site of Oliver Bourne. It covers his work history and qualifications, his personal projects and skills, and how he works with Claude.
 
-## Available Scripts
+Live site: <https://ollierumbol.github.io/portfolio/>
 
-In the project directory, you can run:
+## Documents
 
-### `npm start`
+| Document                                       | What it holds                                                                                   |
+| ---------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [`docs/spec.md`](docs/spec.md)                 | What the site must do, and why                                                                  |
+| [`docs/plan.md`](docs/plan.md)                 | How it is built, and why                                                                        |
+| [`docs/tasks.md`](docs/tasks.md)               | The order of work, and its progress                                                             |
+| [`docs/adr/`](docs/adr/)                       | The decision records                                                                            |
+| [`docs/design/mockups/`](docs/design/mockups/) | The design. `docs/plan.md`, section 3.2, says which files are approved. Open them in a browser. |
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## How it is built
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- [React Router](https://reactrouter.com/) 8 in framework mode builds each page into its own HTML file, so each page has its own address, title and description, which link previews and search results show. GitHub Pages serves the files. [ADR 0001](docs/adr/0001-pre-rendered-pages-on-github-pages.md) explains why.
+- [React](https://react.dev/) 19, with the [React Compiler](https://react.dev/learn/react-compiler).
+- [TypeScript](https://www.typescriptlang.org/) 6.0. Version 7 is out, but `typescript-eslint` does not support it yet.
+- The text of the site is typed data in `src/content/`.
+- Each page's link-preview image is a PNG in `public/og/`, made by `scripts/og-images.mjs`. Run `node scripts/og-images.mjs` again when a page's heading changes, and commit the images.
 
-### `npm test`
+## Run it locally
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+You need Node.js 26, the version in `.nvmrc`.
 
-### `npm run build`
+1. Install the packages:
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+   ```bash
+   npm ci
+   ```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+2. Start the development server:
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+   ```bash
+   npm run dev
+   ```
 
-### `npm run eject`
+3. Open <http://localhost:5173/portfolio/>.
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+To see the built site as GitHub Pages serves it, build it and serve it with `scripts/serve-pages.mjs`. Then open <http://localhost:4173/portfolio/>.
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```bash
+npm run build
+node scripts/serve-pages.mjs
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+## Test it
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+Before the first end-to-end test, install the browsers for Playwright:
 
-## Learn More
+```bash
+npx playwright install chromium firefox webkit
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+If Playwright's Firefox does not start on your machine, run the other two browsers with `npx playwright test --project=chromium --project=webkit`. The `e2e` job in CI runs all three.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+| Command                        | What it does                                                                                                                                                                                                                                                                                           |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run typecheck`            | Type checks the site, the end-to-end tests and the TypeScript config files                                                                                                                                                                                                                             |
+| `npm run lint`                 | Runs ESLint. Any warning fails.                                                                                                                                                                                                                                                                        |
+| `npm run format:check`         | Checks the formatting. `npm run format` fixes it.                                                                                                                                                                                                                                                      |
+| `npm run spell`                | Checks the spelling of the content and this README in British English                                                                                                                                                                                                                                  |
+| `npm test`                     | Runs the unit and component tests                                                                                                                                                                                                                                                                      |
+| `npm run build`                | Builds the site into `build/client`                                                                                                                                                                                                                                                                    |
+| `npm run e2e`                  | Runs the end-to-end tests against the built site. Build first. All of them run in Chromium; the page tests also run in Firefox and WebKit. Axe checks accessibility, and the layout check runs at ten widths.                                                                                          |
+| `npm run lighthouse`           | Checks the performance score of every page with Lighthouse: mobile profile, median of 5 runs, at least 90. Build first. It needs Google Chrome or Chromium.                                                                                                                                            |
+| `npm run release-check`        | Runs the tests for a release: every external link responds (LinkedIn blocks automated requests, so it is checked by hand), the owner has approved every Claude extract, no placeholder is left, and the Claude page has a "Last updated" date (test 19). Build first. It needs an internet connection. |
+| `npm run e2e:live`             | After a release, checks the live site (test 22): each page returns 200 with its own preview tags, and the old address `#/projects` opens the Projects page. It needs no build, but it needs an internet connection.                                                                                    |
+| `npm audit --audit-level=high` | Fails on a package with a known high or critical vulnerability                                                                                                                                                                                                                                         |
 
-### Code Splitting
+The end-to-end tests and Lighthouse serve the built site with `scripts/serve-pages.mjs`. It follows GitHub Pages' rules: a folder serves its `index.html`, and an unknown address serves `404.html`.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+### Continuous integration
 
-### Analyzing the Bundle Size
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every pull request into `main` or a release branch, and on every push to them. It has four jobs:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+| Job             | What it runs                                                                   |
+| --------------- | ------------------------------------------------------------------------------ |
+| `checks`        | Type check, lint, format check, spell check, unit tests, build and `npm audit` |
+| `e2e`           | The end-to-end tests                                                           |
+| `lighthouse`    | The performance check                                                          |
+| `release-check` | The release tests. It runs only on pull requests into `main`.                  |
 
-### Making a Progressive Web App
+## Branches
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- `main` is the live site.
+- A release has its own branch from `main`, for example `release/redesign`.
+- Each task in `docs/tasks.md` is a branch named `task/<id>-<short-name>` from the release branch. Its pull request merges into the release branch.
+- One pull request merges the release branch into `main`.
 
-### Advanced Configuration
+Rulesets protect `main` and every `release/` branch:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+- A change needs a pull request. No approval is needed, so the owner can merge his own work.
+- A pull request into a release branch merges only when `checks`, `e2e` and `lighthouse` pass. A pull request into `main` also needs `release-check`.
+- Nobody can bypass the rules, and nobody can force push.
+- `main` cannot be deleted. A finished release branch can be deleted.
 
-### Deployment
+## Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) deploys the site with GitHub's Pages actions:
 
-### `npm run build` fails to minify
+1. It runs on every push to `main`, and on nothing else.
+2. It builds the site and uploads `build/client`.
+3. It deploys the upload. If the build fails, the deploy does not run, and the live site does not change.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+The workflow uses GitHub's built-in permissions, not a personal access token.
+
+To undo a change, revert it or fix it in a pull request into `main`. The merge deploys the site again.
+
+## Licence
+
+The code is under the MIT licence, in [`LICENSE`](LICENSE).
+
+The licence covers the code only. The text of the site, the testimonials and the design are not covered. They stay all rights reserved.

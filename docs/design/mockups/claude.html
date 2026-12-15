@@ -615,6 +615,51 @@
   .cl-stat { padding: 18px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
   .cl-stat > b { display: block; font-variant-numeric: tabular-nums; font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--ink); }
   .cl-stat > span { display: block; margin-top: 8px; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+  /* Project safety rules use .cl-sees: what a project allows, and what it never does. */
+
+  /* Design rules: both widths are approved before any code, and missing text stays visible. */
+  .cl-frames { display: flex; align-items: flex-end; gap: 10px; font-size: 0.72rem; color: var(--muted); }
+  .cl-frames figure { margin: 0; display: grid; gap: 4px; justify-items: center; }
+  .cl-frames .cl-phone { width: 34px; height: 60px; border-radius: 7px; }
+  .cl-frames .cl-desk { width: 104px; height: 60px; border-radius: 6px; }
+  .cl-frames .cl-phone, .cl-frames .cl-desk { border: 2px solid var(--line); background: var(--raised); }
+  .cl-show.play .cl-frames .cl-phone { animation: cl-approve 500ms 200ms ease-out both; }
+  .cl-show.play .cl-frames .cl-desk { animation: cl-approve 500ms 600ms ease-out both; }
+  .cl-frames .cl-done { align-self: center; padding: 5px 9px; border-radius: 8px; background: var(--green-soft); color: var(--green); font-weight: 600; }
+  .cl-show.play .cl-frames .cl-done { opacity: 0; animation: cl-type 1ms 1.1s both; }
+  .cl-hold { display: inline-block; margin-top: 8px; padding: 5px 9px; border-radius: 8px; border: 1px dashed var(--muted); font-size: 0.75rem; color: var(--ink); }
+  @keyframes cl-approve { from { border-color: var(--line); } to { border-color: var(--green); } }
+
+  /* Session limits: a long session is compacted at 300K of a 1M window, and each task starts clean. */
+  .cl-meter { display: grid; gap: 4px; font-size: 0.72rem; color: var(--muted); }
+  .cl-meter .cl-bar { position: relative; height: 10px; border-radius: 999px; background: var(--line); }
+  .cl-meter .cl-bar i { position: absolute; inset: 0 auto 0 0; width: 30%; border-radius: 999px; background: var(--green); transform-origin: left; }
+  .cl-meter .cl-bar b { position: absolute; top: -4px; bottom: -4px; left: 30%; width: 2px; background: var(--ink); }
+  .cl-meter .cl-scale { position: relative; height: 1.3em; }
+  .cl-meter .cl-scale span { position: absolute; top: 0; }
+  .cl-meter .cl-scale span:nth-child(2) { left: 30%; transform: translateX(-50%); color: var(--ink); font-weight: 600; }
+  .cl-meter .cl-scale span:nth-child(3) { right: 0; }
+  .cl-show.play .cl-meter .cl-bar i { animation: cl-fill 1200ms 200ms ease-in both; }
+  @keyframes cl-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .cl-meter + .cl-flow { margin-top: 10px; }
+
+  /* GitHub policy: this site's required checks pass before a merge, and nobody bypasses them. */
+  .cl-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: 0.8rem; }
+  .cl-checks li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--raised); color: var(--ink); }
+  .cl-checks li::before { content: "✓"; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--green); color: var(--on-green); font-size: 0.65rem; font-weight: 700; }
+  .cl-checks li.cl-merge { background: var(--green-soft); border-color: transparent; color: var(--green); font-weight: 600; }
+  .cl-checks li.cl-merge::before { content: "→"; }
+  .cl-checks small { margin-left: auto; color: var(--muted); }
+  .cl-show.play .cl-checks li { animation: cl-type 1ms both; }
+  .cl-show.play .cl-checks li:nth-child(1) { animation-delay: 0.2s; }
+  .cl-show.play .cl-checks li:nth-child(2) { animation-delay: 0.6s; }
+  .cl-show.play .cl-checks li:nth-child(3) { animation-delay: 1.0s; }
+  .cl-show.play .cl-checks li:nth-child(4) { animation-delay: 1.5s; }
+  .cl-show.play .cl-checks li { opacity: 0; }
+
+  /* Plugins: one plugin is turned on only in React projects. */
+  .cl-plugin-tags .cl-local { border-style: dashed; }
+
   .cl-counted { margin: 12px 0 0; font-size: 0.85rem; color: var(--muted); }
 
   /* ---- Pace: the closing statement ---- */
@@ -628,6 +673,9 @@
     .cl-loop.play .cl-step { border-color: var(--green); background: var(--green-soft); }
     .cl-term span { opacity: 1; }
     .cl-show.play .cl-term span { animation: none; }
+    .cl-show.play .cl-frames .cl-phone, .cl-show.play .cl-frames .cl-desk, .cl-show.play .cl-frames .cl-done,
+    .cl-show.play .cl-meter .cl-bar i, .cl-show.play .cl-checks li { animation: none; opacity: 1; }
+    .cl-frames .cl-phone, .cl-frames .cl-desk { border-color: var(--green); }
   }
 </style>
 </head>
@@ -683,6 +731,14 @@
         <blockquote class="cl-quote">“Do not write production code for non-trivial work until the requirements, design and tasks are reviewed and approved.”<cite>CLAUDE.md</cite></blockquote>
       </article>
       <article class="cl-part">
+        <header><h3>Project safety rules</h3><span>In each project's own CLAUDE.md</span></header>
+        
+        <p class="cl-decision">Each project adds its own safety rules, and the task skill reads them before any work starts.</p>
+        <p class="cl-why">Some projects touch real systems. Picktime Automation makes real bookings, so its tests call a stub, and Claude never sends a request to the real service.</p>
+        <div class="cl-show"><div class="cl-sees"><div class="yes"><b>Allowed</b>Tests with stub handlers, at picktime.invalid</div><div class="no"><b>Never</b><span>A request to the real Picktime API</span></div></div></div>
+        <blockquote class="cl-quote">“Booking requests are real.”<cite>Picktime Automation, CLAUDE.md</cite></blockquote>
+      </article>
+      <article class="cl-part">
         <header><h3>Rules for each technology</h3><span>3 rules, 449 lines</span></header>
         
         <p class="cl-decision">A rule loads only when Claude works on the files it covers.</p>
@@ -699,12 +755,28 @@
         <blockquote class="cl-quote">“Your job is to find what will go wrong during coding if the documents are approved as they are.”<cite>review-plan</cite></blockquote>
       </article>
       <article class="cl-part">
+        <header><h3>Design rules</h3><span>In CLAUDE.md and react.md</span></header>
+        
+        <p class="cl-decision">No page is built until its design is approved as a saved file, at phone and desktop width.</p>
+        <p class="cl-why">In an early test, a review of the rendered page still found a phone bug and changed content. So every design shows the phone width and its menu, and every page uses my real content exactly. Anything missing stays visible.</p>
+        <div class="cl-show"><div class="cl-frames"><figure><div class="cl-phone"></div><figcaption>375 px</figcaption></figure><figure><div class="cl-desk"></div><figcaption>1280 px</figcaption></figure><span class="cl-done">Approved</span></div><span class="cl-hold mono">[PLACEHOLDER: what is missing]</span></div>
+        <blockquote class="cl-quote">“Do not invent or reword what a page says”<cite>CLAUDE.md</cite></blockquote>
+      </article>
+      <article class="cl-part">
         <header><h3>Task skill</h3><span>do-task, added 20 October 2026</span></header>
         <span class="cl-origin">From the Picktime retrospective</span>
         <p class="cl-decision">One task at a time, on its own branch, with its own pull request.</p>
         <p class="cl-why">Each change is small enough to review properly, and the pull request records the evidence: tests, reviews and every finding with its outcome.</p>
         <div class="cl-show"><div class="cl-flow mono"><span>task/t16-computer-player</span><i aria-hidden="true">→</i><span>Pull request 34</span><i aria-hidden="true">→</i><span class="cl-done">Merged</span></div></div>
         <blockquote class="cl-quote">“Calling this skill is the explicit request to commit and push. Do not merge.”<cite>do-task</cite></blockquote>
+      </article>
+      <article class="cl-part">
+        <header><h3>Session limits</h3><span>Compacts at 300K, and /clear after each task</span></header>
+        
+        <p class="cl-decision">Each task starts in a clean session, and a long session is compacted early.</p>
+        <p class="cl-why">Every call re-reads the whole conversation, so a session that carries earlier tasks uses the plan's limit much faster. The report after each task reminds me to clear the session once it is merged.</p>
+        <div class="cl-show"><div class="cl-meter" role="img" aria-label="A session is compacted at 300K of its 1M context"><div class="cl-bar"><i></i><b></b></div><div class="cl-scale"><span>0</span><span>300K</span><span>1M</span></div></div><div class="cl-flow mono"><span>Task merged</span><i aria-hidden="true">→</i><span>/clear</span><i aria-hidden="true">→</i><span class="cl-done">Next task, clean</span></div></div>
+        <blockquote class="cl-quote">“Every call re-reads the whole conversation”<cite>CLAUDE.md</cite></blockquote>
       </article>
       <article class="cl-part">
         <header><h3>Reviewers</h3><span>2 agents and /code-review</span></header>
@@ -727,6 +799,14 @@
         <blockquote class="cl-quote">“Stop hook: do not end a turn with C# code that does not build.”<cite>dotnet_build_check.py</cite></blockquote>
       </article>
       <article class="cl-part">
+        <header><h3>GitHub policy</h3><span>github.md, and a ruleset on each public repository</span></header>
+        
+        <p class="cl-decision">Every change reaches the main branch through a pull request, and only after its required checks pass.</p>
+        <p class="cl-why">A ruleset enforces it with no bypass, so it holds for me too. Merged branches are deleted. Dependabot keeps packages and actions up to date, and I review and merge each update myself, because a merge can deploy.</p>
+        <div class="cl-show"><p class="cl-example">This site's pull requests</p><ol class="cl-checks mono"><li>checks</li><li>e2e</li><li>lighthouse</li><li class="cl-merge">Merge <small>bypass: none</small></li></ol></div>
+        <blockquote class="cl-quote">“Every change reaches the default branch through a pull request.”<cite>github.md</cite></blockquote>
+      </article>
+      <article class="cl-part">
         <header><h3>Retrospectives</h3><span>retrospective skill</span></header>
         
         <p class="cl-decision">After every project, the setup changes from evidence, not from memory.</p>
@@ -739,7 +819,7 @@
         
         <p class="cl-decision">A few plugins that bring in first-party knowledge, so Claude checks a source instead of guessing.</p>
         <p class="cl-why">[Placeholder: your reason for choosing these plugins.]</p>
-        <div class="cl-show"><div class="tags cl-plugin-tags"><span class="tag mono">microsoft-docs</span><span class="tag mono">context7</span><span class="tag mono">dotnet</span><span class="tag mono">dotnet-test</span><span class="tag mono">dotnet-aspnetcore</span><span class="tag mono">typescript-lsp</span><span class="tag mono">security-guidance</span><span class="tag mono">gitkraken-hooks</span><span class="tag mono">eli5</span></div></div>
+        <div class="cl-show"><div class="tags cl-plugin-tags"><span class="tag mono">microsoft-docs</span><span class="tag mono">context7</span><span class="tag mono">dotnet</span><span class="tag mono">dotnet-test</span><span class="tag mono">dotnet-aspnetcore</span><span class="tag mono">typescript-lsp</span><span class="tag mono">security-guidance</span><span class="tag mono">gitkraken-hooks</span><span class="tag mono">eli5</span><span class="tag mono cl-local">frontend-design, React projects only</span></div></div>
         
       </article>
       <article class="cl-part">

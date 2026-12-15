@@ -1,0 +1,51 @@
+# Deploys main to GitHub Pages with GitHub's Pages actions, as on the JWT Validator site
+# (plan section 8.2). To roll back, revert the change in a pull request into main.
+name: Deploy
+
+# Only a push to main deploys. There is no manual trigger (spec section 6.1.8, item 5).
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One deploy at a time. A running deploy is never cancelled, as in GitHub's Pages starter workflow.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # No later step needs the token, so it is not left in .git/config.
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: build/client
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Only this job can publish the site. It uses GitHub's Pages identity, not a personal
+    # access token (spec section 6.1.8, item 6).
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testimonials options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens and the testimonials section copied from d-modern-v3.html. */
+  :root {
+    --bg: #f4f6f3; --surface: #ffffff; --line: #e2e6e1; --ink: #0c1410; --muted: #5a665f;
+    --green: #15803d; --green-soft: #e3f3e8; --on-green: #ffffff; --glow: rgba(21, 128, 61, 0.14);
+  }
+  :root[data-theme="dark"] {
+    --bg: #090c0a; --surface: #111512; --line: #232a25; --ink: #eef3ef; --muted: #98a59d;
+    --green: #4ade80; --green-soft: #12301f; --on-green: #06240f; --glow: rgba(74, 222, 128, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+  .wrap { max-width: 1136px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- The review page around the frames ---- */
+  .review header { padding: 48px 0 8px; }
+  .review h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 12px; }
+  .review header p { color: var(--muted); max-width: 70ch; margin: 0 0 8px; }
+  .option { padding: 48px 20px 8px; border-top: 1px solid var(--line); margin-top: 40px; }
+  .option h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .option > p { color: var(--muted); max-width: 72ch; margin: 0 0 20px; }
+  .label { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .desktop { width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; margin-bottom: 24px; }
+  .desktop iframe { width: 1280px; border: 0; overflow: hidden; display: block; transform-origin: 0 0; }
+  .phones { display: flex; flex-wrap: wrap; gap: 24px; }
+  .phones iframe { box-sizing: content-box; width: 375px; border: 1px solid var(--line); border-radius: 14px; display: block; }
+
+  /* ---- The section, as it would be built ---- */
+  .band { padding: clamp(56px, 8vw, 96px) 20px; }
+  .voices { text-align: center; }
+  .voices blockquote { font-size: clamp(1.6rem, 3.8vw, 3rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; max-width: 24ch; margin: 0 auto; min-height: 4.7em; display: grid; place-items: center; }
+  .voices .said { margin: 20px 0 0; color: var(--muted); }
+  .voices .said strong { color: var(--ink); font-weight: 600; }
+  .people { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+  .people button { font: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer; padding: 8px 14px; border-radius: 999px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); }
+  .people button:hover { color: var(--ink); }
+  .people button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+  /* The full testimonial, in options B and C. */
+  .full { max-width: 62ch; margin: 28px auto 0; text-align: left; color: var(--muted); }
+  .full p { margin: 0 0 14px; }
+
+  /* Option C: the full text behind a button under the name. */
+  .opt-c details { margin-top: 20px; }
+  .opt-c summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font-weight: 600; font-size: 0.95rem; color: var(--ink); }
+  .opt-c summary::-webkit-details-marker { display: none; }
+  .opt-c summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: translateY(-2px) rotate(45deg); transition: transform 0.2s; }
+  .opt-c details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+  .opt-c .full { margin-top: 18px; }
+</style>
+</head>
+<body>
+<script>
+  // One exact sentence from each testimonial, as in d-modern-v3.html, and the full texts
+  // from the git history of main, with the corrections in spec section 6.1.2, rule 5.
+  const voices = [
+    { name: "Benjamin Loveridge-Rowe", role: "Backend Developer at PageSuite",
+      quote: "Oli is a hardworking, dedicated and highly talented developer who always brings innovative solutions to the team.",
+      full: [
+        "Oli is a hardworking, dedicated and highly talented developer who always brings innovative solutions to the team.",
+        "Thanks to his passion for writing clean, maintainable code, working on his projects is always an absolute pleasure. He is a quick learner, and is never afraid to pick up something new, which enables him to diversify his skill set quickly and easily.",
+        "Always looking for the best way to push a project forward, Oli embraces modern technologies and frameworks to ensure the end product is as polished and efficient as it can be, always using the right tool for the job.",
+        "Oli is very adept at foreseeing potential hurdles in a project, which allows him to plan with confidence knowing what issues we may face along the way, and how best to overcome them.",
+        "I’ve had the pleasure of working with him every day for some time now, and hope I can continue to do so for a long time to come.",
+      ] },
+    { name: "Jonathon Wigmore", role: "Senior Account Manager at PageSuite",
+      quote: "Ollie has an infectious passion for development & the work that he puts into his roles.",
+      full: [
+        "Ollie has an infectious passion for development & the work that he puts into his roles. He is an inspirational leader, and ensures that everyone involved in a project has the strongest of leaders behind them, prioritising team morale and learning experiences to make projects and tasks run smoothly and effectively.",
+        "In the years I have worked with Ollie, his desire to continue his own progression, and help those around him has ensured successful completion of many projects & placed him at the top of the ranks within the company. His drive to work and succeed at a high level is infectious, and undoubtedly has helped me with my own professional progression.",
+        "Ollie will be the person within any team that everyone will feel comfortable to come to with problems, both professional and personal. His desire to help people goes above and beyond just a work environment, and he will do everything it takes to make every work experience positive and a learning opportunity.",
+        "Ollie’s skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed. Any team would be lucky to welcome Ollie into their ranks. He will bring experience, unbelievable talent and knowledge - but more importantly he will bring a genuinely fantastic person who will undoubtedly tie teams and projects together. Ollie will be an amazing asset to any company.",
+      ] },
+    { name: "Kevin Barclay", role: "Backend Developer at PageSuite",
+      quote: "Oliver is one of the most passionate team leads I’ve come across in my years within the industry.",
+      full: [
+        "Oliver is one of the most passionate team leads I’ve come across in my years within the industry. He’s extremely hard working, always striving for the best, whether that’s for himself or for his team.",
+        "One of his biggest assets to any team is his selfless manner, he will always help those who are in need, whether that is a member of his team or someone else within the company. I’ve not come across someone who has always had a focus on his team’s well-being and tried to always be that cornerstone for his team to come to when needed.",
+        "Over my brief time getting to know Oliver and working with him, he’s always offered support in any way he can and if he was unable to resolve my issues, he would go out of his way to discuss with those who could on my behalf.",
+        "Oliver will be a great asset to any team, in whatever role he is put into.",
+      ] },
+    { name: "Kieran Wrenn", role: "Software Engineer at PageSuite",
+      quote: "I would recommend Oli as a top asset for any team!",
+      full: [
+        "Oli, is one of the most passionate team leads I have worked with. He always finds a way to increase morale and include everybody in activities, he will always try his utmost to ensure his team are happy and improve processes for a better developer experience. Oli will also go above and beyond for his team and as well the business, which shows his level of dedication. He is also a positive role model and mentor to more junior members of the team ensuring that they are looked after and providing an environment and platform for more junior members to ask questions, an example of this was when he came up with the initiative to have a bi-weekly technical round table for the team to ensure more junior members have better access to learning from more senior members of the team.",
+        "Oli is confident and has the ability to communicate with a range of stakeholders on technical subjects and also on non-technical subjects and has sound knowledge of the software development lifecycle and agile methodologies.",
+        "His passion for tech shows through especially with the development of his JWT Validator NuGet package, of which is a product of his own which he has grown. He also takes it upon himself to better his skill set outside working hours to enhance his knowledge around the .NET ecosystem as well as front-end development with React.",
+        "I would recommend Oli as a top asset for any team!",
+      ] },
+    { name: "Mark Tanner", role: "Software Engineer at PageSuite",
+      quote: "The first thing that comes to mind when describing Ollie is his passion.",
+      full: [
+        "The first thing that comes to mind when describing Ollie is his passion. He really cares about what he is working on and will always fight to make his projects as good as they possibly can be. Ollie has a great understanding of C# & .NET, as well as amazing frontend skills, especially in Vue.js.",
+        "Ollie is hardworking, loyal, highly intelligent but also very humble, he will always be the first to admit when he is wrong. His communication skills are top notch and he makes friends with everyone he meets.",
+      ] },
+    { name: "Augustine Lau", role: "Flutter Developer at PageSuite",
+      quote: "It’s been an absolute pleasure working with Oliver.",
+      full: [
+        "It’s been an absolute pleasure working with Oliver. He is a very competent and highly skilled backend developer who has excellent problem solving and communication skills. He has taken an overwhelming amount of additional responsibilities outside of what you would expect from a junior developer, he really goes above and beyond.",
+        "I have worked with Oliver on many projects. He has an excellent ability to adapt to different situations, coming up with very effective and logical solutions to short sighted problems that has occurred numerous times in past projects. Oliver would be an extremely valuable asset of any team he joins.",
+      ] },
+  ];
+
+  const params = new URLSearchParams(location.search);
+  // Only the known values, because the option goes into the page's HTML.
+  const option = ["a", "b", "c"].find((key) => key === params.get("option"));
+  const theme = params.get("theme") === "dark" ? "dark" : "light";
+
+  if (option) {
+    // One option, drawn inside a frame at 1280 px or 375 px.
+    document.documentElement.dataset.theme = theme;
+    document.body.innerHTML =
+      '<section class="wrap band voices opt-' + option + '">' +
+      '<blockquote id="quote"></blockquote><p class="said" id="said"></p>' +
+      '<div id="more"></div>' +
+      '<div class="people" role="group" aria-label="Choose a colleague"></div></section>';
+    const people = document.querySelector(".people");
+    const more = document.getElementById("more");
+
+    function paragraphs(voice) {
+      return voice.full.map((text) => {
+        const p = document.createElement("p");
+        p.textContent = text;
+        return p;
+      });
+    }
+
+    function show(index) {
+      const voice = voices[index];
+      document.getElementById("quote").textContent = "“" + voice.quote + "”";
+      const said = document.getElementById("said");
+      said.innerHTML = "";
+      const name = document.createElement("strong");
+      name.textContent = voice.name;
+      said.append(name, ", " + voice.role);
+      more.innerHTML = "";
+      if (option === "b") {
+        const full = document.createElement("div");
+        full.className = "full";
+        full.append(...paragraphs(voice));
+        more.append(full);
+      }
+      if (option === "c") {
+        const details = document.createElement("details");
+        const summary = document.createElement("summary");
+        summary.textContent = "Read " + voice.name.split(" ")[0] + "’s full testimonial";
+        const full = document.createElement("div");
+        full.className = "full";
+        full.append(...paragraphs(voice));
+        details.append(summary, full);
+        details.addEventListener("toggle", report);
+        more.append(details);
+      }
+      people.querySelectorAll("button").forEach((person, i) => person.setAttribute("aria-pressed", String(i === index)));
+      report();
+    }
+
+    voices.forEach((voice, index) => {
+      const person = document.createElement("button");
+      person.type = "button";
+      person.textContent = voice.name;
+      person.addEventListener("click", () => show(index));
+      people.appendChild(person);
+    });
+
+    function report() {
+      parent.postMessage({ height: document.documentElement.scrollHeight }, "*");
+    }
+    show(0);
+    addEventListener("load", report);
+    document.fonts.ready.then(report);
+  } else {
+    const options = [
+      ["a", "A. One sentence from each colleague, as in the approved design",
+        "Exactly as d-modern-v3.html. The full texts are kept in the site's content, and the test checks them against the originals, but no page shows them. Every word on the page is the colleague's own, but five of their six testimonials are cut to one sentence."],
+      ["b", "B. The sentence, then the whole testimonial under it",
+        "The large sentence stays as the headline. The whole testimonial follows in body text, for the colleague chosen. Nothing is hidden, but the section grows and shrinks as the reader changes colleague, and Kieran’s testimonial is long on a phone."],
+      ["c", "C. The sentence, with the whole testimonial behind a link",
+        "The section looks like the approved design. Under the name, “Read Benjamin’s full testimonial” opens the whole text in place. Every word is one tap away, and the page stays short. Without JavaScript, the six testimonials show one after another, each with its link."],
+    ];
+    document.body.innerHTML =
+      '<div class="review"><header class="wrap"><h1>How much of each testimonial the home page shows</h1>' +
+      "<p>The spec keeps all six testimonials, word for word apart from the approved corrections (section 6.1.2, rule 5). The approved design shows one sentence from each colleague, chosen with the name buttons. Each option below is the testimonials section only, at 1280 px in light theme, and at 375 px in both themes.</p>" +
+      "<p>The buttons work in every frame. Choose Kieran Wrenn to see the longest testimonial.</p></header>" +
+      options.map(([key, title, text]) =>
+        '<section class="option wrap"><h2>' + title + "</h2><p>" + text + "</p>" +
+        '<p class="label">1280 px, light</p><div class="desktop"><iframe title="Option ' + key.toUpperCase() + ' at 1280 px" src="?option=' + key + '&theme=light"></iframe></div>' +
+        '<div class="phones"><div><p class="label">375 px, light</p><iframe title="Option ' + key.toUpperCase() + ' at 375 px, light" src="?option=' + key + '&theme=light"></iframe></div>' +
+        '<div><p class="label">375 px, dark</p><iframe title="Option ' + key.toUpperCase() + ' at 375 px, dark" src="?option=' + key + '&theme=dark"></iframe></div></div></section>'
+      ).join("") + "</div>";
+
+    // Scale the 1280 px frames to fit the page, and size every frame to its content.
+    function fit() {
+      document.querySelectorAll(".desktop").forEach((box) => {
+        const frame = box.querySelector("iframe");
+        const scale = box.clientWidth / 1280;
+        frame.style.transform = "scale(" + scale + ")";
+        box.style.height = (parseFloat(frame.style.height || "800") * scale) + "px";
+      });
+    }
+    addEventListener("message", ({ data, source }) => {
+      document.querySelectorAll("iframe").forEach((frame) => {
+        if (frame.contentWindow === source) frame.style.height = data.height + "px";
+      });
+      fit();
+    });
+    addEventListener("resize", fit);
+    fit();
+  }
+</script>
+</body>
+</html>

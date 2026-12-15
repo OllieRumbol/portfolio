@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Fault: two cards side by side with different heights. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Uneven row</title>
+    <style>
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .wrap {
+        padding: 0 20px;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        padding: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="row">
+        <article class="card">One short card</article>
+        <article class="card">
+          Another card, with more text in it than the first one has
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

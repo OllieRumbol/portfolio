@@ -1,0 +1,77 @@
+/* From .earlier, .pair, .visual, h3 and .card .link in docs/design/mockups/projects-v3.html. */
+.earlier {
+  padding-top: clamp(72px, 9vw, 128px);
+}
+
+.earlier > h2 {
+  margin: 0 0 8px;
+  font-size: var(--text-section-title);
+  letter-spacing: -0.035em;
+}
+
+.intro {
+  margin: 0 0 28px;
+  color: var(--muted);
+}
+
+/* One card under another, two in a row from 900 px. Each card in a row is as tall as the
+   taller one, and its tags sit at its foot, so the tags line up (spec section 6.5, item 5). */
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+}
+
+@media (min-width: 900px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pair > article {
+  grid-column: auto;
+  /* The drawing's 16 px corner, plus the card's 28 px padding and 1 px border, so the
+     band round the drawing is as wide at the corner as along the sides (plan section 3.6). */
+  border-radius: 45px;
+}
+
+.visual {
+  display: grid;
+  place-items: center;
+  height: 210px;
+  margin-bottom: 24px;
+  padding: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+.name {
+  margin: 0 0 4px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.link {
+  align-self: flex-start;
+  padding-top: 16px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--green);
+}

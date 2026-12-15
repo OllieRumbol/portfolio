@@ -1,0 +1,39 @@
+/* From .hero3 .name and .bull in docs/design/mockups/d-modern-v3.html. */
+.name {
+  margin: 28px auto;
+  font-size: clamp(3.3rem, 13vw, 10.5rem);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+
+.letter {
+  position: relative;
+  display: inline-block;
+}
+
+/* The centre of the target sits on the centre of the "o", as Geist 600 draws it: 0.300 em
+   from the left of the letter's box and 0.545 em from its top. The mock-up measured the
+   letter in the browser, because it loaded its font from Google. The site hosts the font
+   itself, so the place is fixed, and e2e/home.spec.ts checks it. */
+.target {
+  position: absolute;
+  left: 0.3em;
+  top: 0.545em;
+  width: 3em;
+  height: 3em;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Read by screen readers, not shown. It is left out of a selection, so copying the title
+   gives the name once. */
+.spoken {
+  user-select: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

@@ -1,0 +1,83 @@
+/* From .tree in docs/design/mockups/projects-v3.html. The plain style is the finished
+   drawing: both operators solved. */
+.tree {
+  width: 230px;
+  max-width: 100%;
+  height: 170px;
+  overflow: visible;
+}
+
+.tree line {
+  stroke: var(--line);
+  stroke-width: 2;
+}
+
+.tree circle {
+  fill: var(--surface);
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.tree text {
+  fill: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  dominant-baseline: central;
+  text-anchor: middle;
+}
+
+.tree .equation {
+  fill: var(--muted);
+  font-size: 14px;
+}
+
+.first circle,
+.second circle {
+  fill: var(--green);
+  stroke: var(--green);
+}
+
+.tree .operator {
+  opacity: 0;
+}
+
+.tree .result {
+  fill: var(--on-green);
+  font-weight: 600;
+}
+
+/* Only on screen: a printed page shows the drawing finished (usePlayOnView). */
+@media screen {
+  .tree[data-play="waiting"] .first circle,
+  .tree[data-play="waiting"] .second circle {
+    fill: var(--surface);
+    stroke: var(--muted);
+  }
+
+  .tree[data-play="waiting"] .operator {
+    opacity: 1;
+  }
+
+  .tree[data-play="waiting"] .result {
+    opacity: 0;
+  }
+}
+
+/* The + node is solved first, then the × node above it. */
+.tree[data-play="playing"] circle {
+  transition:
+    fill 250ms ease var(--at),
+    stroke 250ms ease var(--at);
+}
+
+.tree[data-play="playing"] text {
+  transition: opacity 250ms ease var(--at);
+}
+
+.first {
+  --at: 0.5s;
+}
+
+.second {
+  --at: 1.3s;
+}

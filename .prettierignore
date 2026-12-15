@@ -1,0 +1,9 @@
+build
+.react-router
+playwright-report
+test-results
+.lighthouseci
+/docs
+/.vscode
+/.claude
+package-lock.json

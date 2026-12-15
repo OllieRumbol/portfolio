@@ -1,0 +1,288 @@
+/* From .ex-head, .ex-job, .ex-facts, .ex-story, .ex-list, .ex-quote, .ex-band and .ex-edu
+   in docs/design/mockups/experience.html. */
+.head {
+  padding: clamp(48px, 7vw, 96px) 0 clamp(28px, 4vw, 40px);
+}
+
+.head p {
+  max-width: 56ch;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  line-height: 1.45;
+}
+
+/* One employer: the facts stay on screen while the story scrolls past. */
+.job {
+  display: grid;
+  gap: 28px;
+  padding-top: clamp(64px, 9vw, 112px);
+}
+
+.facts {
+  display: grid;
+  gap: 14px;
+  max-width: 560px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.kicker {
+  margin: 0;
+  color: var(--green);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.facts h2 {
+  margin: 0;
+  font-size: 1.9rem;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.facts dl {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.facts dl div {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 10px;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ink);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.story {
+  min-width: 0;
+}
+
+.story p {
+  max-width: 62ch;
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.story .lead {
+  max-width: 56ch;
+  margin: 0 0 8px;
+  color: var(--ink);
+  font-size: clamp(1.15rem, 1.8vw, 1.35rem);
+  line-height: 1.45;
+}
+
+.story h3 {
+  margin: 36px 0 12px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.list {
+  display: grid;
+  gap: 10px;
+  max-width: 62ch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.list li::before {
+  position: absolute;
+  top: 0.62em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  content: "";
+}
+
+.list strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* As wide as the steps above it, as the mock-up renders it. */
+.quote {
+  margin: 20px 0 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--green);
+  border-radius: 0 12px 12px 0;
+  background: var(--raised);
+}
+
+.quote blockquote {
+  margin: 0;
+}
+
+.story .quote p {
+  margin: 0 0 6px;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.quote figcaption {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* A section that spans the page: Skills and Education. */
+.band {
+  padding-top: clamp(64px, 9vw, 120px);
+}
+
+.band > h2 {
+  margin: 0 0 8px;
+  font-size: var(--text-section-title);
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.band > p {
+  max-width: 62ch;
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.education {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.card .sub {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.card details {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.card summary {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.card details ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  column-gap: 24px;
+  columns: 2;
+}
+
+.card details li {
+  margin-bottom: 4px;
+  break-inside: avoid;
+}
+
+.school {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.school li {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.school b {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  .education {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .card details ul {
+    columns: 1;
+  }
+}
+
+/* Paper cannot open a module list, so every list prints open. */
+@media print {
+  .card details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+}
+
+@media (min-width: 980px) {
+  .job {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 64px;
+    align-items: start;
+  }
+
+  .facts {
+    position: sticky;
+    top: 92px;
+    max-width: none;
+  }
+}

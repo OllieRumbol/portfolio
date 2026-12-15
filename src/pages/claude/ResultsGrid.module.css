@@ -1,0 +1,121 @@
+/* From .cl-stats, .cl-stat, .cl-split and .cl-counted in docs/design/mockups/claude.html. */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+}
+
+/* The review findings take two columns, for their bar. */
+.wide {
+  grid-column: span 2;
+}
+
+@media (max-width: 640px) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* On a phone the findings take the whole width, after the other numbers. */
+  .wide {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+}
+
+.value {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.label {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+/* Fixed and declined findings, each as long as its share. */
+.split {
+  display: flex;
+  gap: 4px;
+  height: 12px;
+  margin-top: 16px;
+}
+
+.split i {
+  flex: 1 1 0;
+  border-radius: 999px;
+  transform-origin: left;
+}
+
+.fixed {
+  background: var(--green);
+}
+
+.declined {
+  background: var(--line);
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.key b {
+  color: var(--ink);
+}
+
+.counted {
+  max-width: 60ch;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* The start of the drawing: the bar is empty. On screen only, so a printed page shows it
+   whole (usePlayOnView). */
+@media screen {
+  .stats[data-play="waiting"] .split i {
+    transform: scaleX(0);
+  }
+}
+
+/* The bar grows: fixed first, then declined. JavaScript counts the numbers up. */
+.stats[data-play="playing"] .split i {
+  animation: grow 900ms ease-out both;
+}
+
+.stats[data-play="playing"] .split .declined {
+  animation-delay: 300ms;
+}
+
+@keyframes grow {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}

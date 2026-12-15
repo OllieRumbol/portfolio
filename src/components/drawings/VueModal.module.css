@@ -1,0 +1,118 @@
+/* From .oldpage in docs/design/mockups/projects-v3.html. The plain style is the finished
+   drawing: the script loaded and the modal open. */
+.page {
+  position: relative;
+  width: 250px;
+  max-width: 100%;
+  height: 160px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.page i {
+  display: block;
+  height: 7px;
+  margin-bottom: 9px;
+  border-radius: 3px;
+  background: var(--line);
+}
+
+.page .w60 {
+  width: 60%;
+}
+
+.page .w80 {
+  width: 80%;
+}
+
+.page .w40 {
+  width: 40%;
+}
+
+.script {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  padding: 2px 7px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--raised);
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 35%);
+}
+
+.modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  transform: translate(-50%, -50%);
+}
+
+.modal b {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 0.8rem;
+}
+
+.page .modal i {
+  height: 14px;
+  margin-bottom: 6px;
+  border: 1px solid var(--line);
+  background: var(--raised);
+}
+
+.modal em {
+  display: block;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--green);
+}
+
+/* Only on screen: a printed page shows the drawing finished (usePlayOnView). */
+@media screen {
+  .page[data-play="waiting"] .script {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  .page[data-play="waiting"] .shade {
+    opacity: 0;
+  }
+
+  .page[data-play="waiting"] .modal {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.92);
+  }
+}
+
+/* The script loads first, then the page darkens and the modal opens. */
+.page[data-play="playing"] .script {
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease;
+}
+
+.page[data-play="playing"] .shade {
+  transition: opacity 250ms ease 0.6s;
+}
+
+.page[data-play="playing"] .modal {
+  transition:
+    opacity 250ms ease 0.7s,
+    transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1) 0.7s;
+}

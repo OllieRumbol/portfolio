@@ -1,0 +1,98 @@
+/* From .ex-grades, .ex-grade, .ex-plot and .ex-legend in
+   docs/design/mockups/experience.html. */
+.chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.grade {
+  display: grid;
+  grid-template-rows: auto 120px auto;
+  gap: 6px;
+  min-width: 0;
+}
+
+.grade b {
+  color: var(--ink);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.grade span {
+  min-height: 2.5em;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.plot {
+  position: relative;
+  border-bottom: 2px solid var(--line);
+}
+
+/* The mark for a first, across every bar. */
+.plot::after {
+  position: absolute;
+  right: -6px;
+  bottom: calc(var(--line-at) * 100%);
+  left: -6px;
+  border-top: 2px dashed var(--ink);
+  content: "";
+  opacity: 0.4;
+}
+
+.plot i {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: calc(var(--height) * 100%);
+  border-radius: 8px 8px 3px 3px;
+  background: var(--green);
+  transform-origin: bottom;
+}
+
+/* The industry year was a placement, so its bar is lighter. */
+.placement .plot i {
+  background: color-mix(in srgb, var(--green) 60%, var(--raised));
+}
+
+.legend {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.legend i {
+  display: inline-block;
+  width: 22px;
+  margin-right: 6px;
+  border-top: 2px dashed var(--ink);
+  opacity: 0.5;
+  vertical-align: middle;
+}
+
+@media screen {
+  .chart[data-play="waiting"] .plot i {
+    transform: scaleY(0);
+  }
+}
+
+.chart[data-play="playing"] .plot i {
+  animation: rise 900ms ease-out both;
+  animation-delay: var(--delay);
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}

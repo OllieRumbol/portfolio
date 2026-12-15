@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- Fault in a hidden tab panel: the check finds it only after it chooses the tab. -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tab panel</title>
+    <style>
+      body {
+        margin: 0;
+        font: 16px/1.5 sans-serif;
+      }
+      .wrap {
+        padding: 0 20px;
+      }
+      .edge {
+        margin-left: -20px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div role="tablist" aria-label="Years">
+        <button
+          type="button"
+          role="tab"
+          id="first"
+          aria-selected="true"
+          aria-controls="one"
+        >
+          2025
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="second"
+          aria-selected="false"
+          aria-controls="two"
+        >
+          2026
+        </button>
+      </div>
+      <div role="tabpanel" id="one" aria-labelledby="first"><p>Fine.</p></div>
+      <div role="tabpanel" id="two" aria-labelledby="second" hidden>
+        <p class="edge">Against the window edge.</p>
+      </div>
+    </main>
+    <script>
+      for (const tab of document.querySelectorAll("[role=tab]")) {
+        tab.addEventListener("click", () => {
+          for (const other of document.querySelectorAll("[role=tab]")) {
+            const chosen = other === tab;
+            other.setAttribute("aria-selected", String(chosen));
+            document.getElementById(
+              other.getAttribute("aria-controls"),
+            ).hidden = !chosen;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

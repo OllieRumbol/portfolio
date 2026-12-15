@@ -1,0 +1,129 @@
+/* From .ex-climb, .ex-rungs and .ex-role in docs/design/mockups/experience.html. */
+.climb {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.steps {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.steps button {
+  display: flex;
+  flex: var(--months) 1 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  /* No min-width: 0, as the mock-up has. A step is never narrower than its label, so on a
+     phone "Tech lead" stays on one line (plan section 3.6) and its step grows a little. */
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.steps i {
+  display: block;
+  height: var(--rise);
+  border-radius: 10px 10px 4px 4px;
+  background: color-mix(in srgb, var(--green) var(--tone), var(--raised));
+  transition: transform 150ms ease;
+}
+
+.steps button:hover i {
+  transform: translateY(-3px);
+}
+
+.steps button[aria-pressed="true"] i {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.steps button[aria-pressed="true"] b {
+  color: var(--ink);
+}
+
+.steps b {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* Before the script runs, every role shows, one after another. After it, every role sits
+   18 px below the steps, so the shown role does not move when the choice changes. */
+.role + .role,
+.steps ~ .role {
+  margin-top: 18px;
+}
+
+.role h4 {
+  margin: 0 0 2px;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* .climb makes these rules stronger than the story's paragraph margin, so the box ends
+   18 px below the text, as in the mock-up. */
+.climb .role p {
+  margin: 0;
+}
+
+.climb .role .when {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* The instruction looks like the story's other headings, as the h3 does in the mock-up.
+   .roleSteps makes it stronger than the story's paragraph rule. */
+.roleSteps .instruction {
+  max-width: none;
+  margin: 36px 0 12px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+/* Once the steps work, the instruction takes the heading's place on screen. Screen readers
+   still read the heading, and paper still shows it. */
+@media screen {
+  .heldBack {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media print {
+  .role[hidden] {
+    display: block !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .steps b {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps i {
+    transition: none;
+  }
+
+  .steps button:hover i {
+    transform: none;
+  }
+}

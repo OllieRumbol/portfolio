@@ -108,6 +108,7 @@ The site links to, and does not call, these addresses:
 | JWT Validator site | `https://ollierumbol.github.io/JWTValidator` |
 | Draughts Game site | `https://ollierumbol.github.io/draughtsgame/#/` |
 | Project repositories | `https://github.com/OllieRumbol/<repository>`, for each repository in 6.1.5 |
+| Site source | `https://github.com/OllieRumbol/portfolio` (6.1.9, item 3) |
 
 ---
 
@@ -146,12 +147,13 @@ The site SHALL NOT have a Certification section. The owner can add one back when
 2. The owner reviews the final wording of every section before it goes live. The review is for facts and for whether the text sounds like him, not for each word.
 3. All text uses British English spelling.
 4. Facts are not invented. Names, dates, employers, grades, numbers and quotes come from the owner or the existing site. Missing content shows a visible placeholder in a draft and blocks release.
-5. All six testimonials stay. They are quoted exactly, except for the corrections in the table below, which the owner approved on 2026-11-11. No other word changes. The layout allows a testimonial to be added later.
+5. All six testimonials stay. They are quoted exactly, except for the corrections in the table below, which the owner approved on 2026-11-11. The owner approved the curly apostrophes in "Ollie’s" and "team’s" on 2026-12-15, to match the rest of the site. No other word changes. The layout allows a testimonial to be added later.
 
    | Testimonial | As written | Correction |
    | --- | --- | --- |
+   | 1 | "Ollie's" | "Ollie’s" |
    | 2 | "wether" (twice) | "whether" |
-   | 2 | "his teams well-being" | "his team's well-being" |
+   | 2 | "his teams well-being" | "his team’s well-being" |
    | 2 | "in anyway he can" | "in any way he can" |
    | 3 | "finds away" | "finds a way" |
    | 3 | "his up most" | "his utmost" |
@@ -196,7 +198,11 @@ The Experience section SHALL describe the role "Full Stack Developer at Logistic
   | Inspections migration | September to now, continuing into 2027 |
 
 * How the projects are described. The entry names each project, and describes it in general terms only, without commercially sensitive detail, so that the owner is certain nothing confidential is published. The owner decided this on 2026-11-18. The 2026 projects are shown in more detail than earlier years.
-* The owner introduced Dapper to Logistics UK, to replace manual mapping of data.
+* The owner introduced Dapper to Logistics UK, to replace manual mapping of data. On 2026-12-15 the owner added that the team now uses it in almost every microservice.
+* Added by the owner on 2026-12-15:
+  * On every project the owner writes the code, and pushes for new ideas, better standards and more delivered. On the PCN microservice, that meant moving as much as possible from the old system to the new one, to give the PCN team the most value.
+  * Licence check was released a day before its hard deadline, and Grey fleet check on time.
+  * PCN microservice: a third-party AI service reads the first email about each PCN and adds it to the system, before the team picks it up. Before, the PCN team needed more people to take on more clients. Now the same team does more work.
 * Wider duties: scrum master in the second half of 2024, before the teams were reorganised for the licence check; mentoring new starters; and writing new setup guides, for example how to run IIS locally.
 
 The owner confirmed on 2026-11-11 that the first three projects can be named, because they are public on the Vision site, and on 2026-11-18 that the 2026 projects can be named. The entry SHALL contain nothing else that is confidential to Logistics UK: no code, internal system names, client names or figures.
@@ -209,6 +215,7 @@ The PageSuite entry SHALL show the owner's progression inside the business. The 
 
 * PageSuite is one entry, June 2020 – March 2023. Inside it, the four roles appear in the order he held them: Junior Backend Developer, Backend Developer, Backend Technical Lead, Backend Team Lead.
 * Each role has a short description, rewritten from the existing site text.
+* Added by the owner on 2026-12-15: as Backend Technical Lead, the owner made the case to the business for the latest .NET: faster to build, faster to run, easier to connect to AWS, and newer C# features. The old products could not all be rewritten, so new work used the new technology. The HTML5 PDF reader loaded a newspaper into the browser.
 * Where the home page shows the career at a glance, PageSuite stays one item, and that item shows that it covers four roles.
 * The dates of each role come from the owner's LinkedIn profile, which he supplied on 2026-11-12:
 
@@ -225,19 +232,20 @@ The PageSuite entry SHALL show the owner's progression inside the business. The 
 
 1. The section shows the skills the owner uses now, ahead of older ones.
 2. Version-specific entries that date the page, such as ".NET 5", are removed or made general.
-3. The list is the one below, which the owner agreed on 2026-11-11. The grouping and order are design decisions.
+3. Where each skill was used comes from the owner, who went through each job and the University of Kent on 2026-12-07. For the projects it comes from their repositories. Each job's technology list names only skills used at that job.
+4. The list is the one below, which the owner agreed on 2026-11-11. On 2026-12-07 the owner added AngularJS, Expo, Vite, Vitest, Dapper and jQuery. The grouping and order are design decisions.
 
 | Group | Skills |
 | --- | --- |
 | Languages | C#, TypeScript, JavaScript, HTML, CSS, SQL, Java, Python |
-| Libraries and frameworks | React, React Native, Angular, Vue, .NET, ASP.NET Core, .NET Framework (MVC and Web Forms), Entity Framework, Bootstrap |
-| Automated testing | MS Test, xUnit, NUnit, Selenium, SpecFlow, Playwright |
-| Data | SQL Server, MongoDB |
+| Libraries and frameworks | React, React Native, Expo, Vite, Angular, AngularJS, Vue, jQuery, .NET, ASP.NET Core, .NET Framework (MVC and Web Forms), Entity Framework, Bootstrap |
+| Automated testing | MSTest, xUnit, NUnit, Selenium, SpecFlow, Playwright, Vitest |
+| Data | SQL Server, Dapper, MongoDB |
 | Cloud and deployment | Azure, Azure Functions, AWS, YAML pipelines, GitHub Actions, GitHub Pages, IIS |
 | Architecture | Microservices |
 | Tools | Visual Studio, VS Code, Git, Fork, Postman, LINQPad, Chocolatey, Claude Code |
 
-Removed from the current list: Go, Erlang, NetBeans, IntelliJ, LINQ, Newtonsoft and the version-specific ".NET 5".
+Removed from the current list: Go, Erlang, NetBeans, IntelliJ, LINQ, Newtonsoft and the version-specific ".NET 5". On 2026-12-07 the owner also left out Create React App and C++.
 
 #### 6.1.5 Projects
 
@@ -257,14 +265,13 @@ Removed from the current list: Go, Erlang, NetBeans, IntelliJ, LINQ, Newtonsoft 
 5. The layout scales. Adding a project needs new content only, not a layout change.
 6. The most relevant projects for a job application appear first.
 
-The owner agreed this list on 2026-11-11. All listed repositories are public.
+The owner agreed this list on 2026-11-11. All listed repositories are public. On 2026-12-08 the owner removed the Portfolio case study: the reader is already on the site, so its problem says nothing new, and the home page and the Claude section describe the way of working. The footer links to the site's code instead (section 6.1.9, item 3).
 
 | Project | Level | Repository | Live |
 | --- | --- | --- | --- |
 | JWT Validator: NuGet package and its site, shown as a pair | Featured | `ID_Token-JWT_Validator`, `JWTValidator` | NuGet, GitHub Pages |
 | Draughts Game: site and Azure Function, shown as a pair | Featured | `draughtsgame`, `DraughtsGameFunction` | GitHub Pages |
 | Picktime Automation | Featured | `PicktimeAutomation` | None |
-| Portfolio (this site) | Featured | `portfolio` | GitHub Pages |
 | Tree Calculator | Smaller entry | `TreeCalculator` | None |
 | Dynamic Vue Modal | Smaller entry | `Dynamic-Vue` | None |
 
@@ -279,7 +286,7 @@ Not on the site:
 * The game uses the owner's family house rules, not standard English draughts. They are set out in section 2.1 of the Draughts Game specification. For example: captures are optional, a man cannot capture a king, and player 1 has the light pieces and starts at the bottom.
 * The case study says, in one sentence, that the owner built the game in memory of his grandad, using the house rules they played together. It links to the game's About page, which holds the tribute. The portfolio does not show his grandad's name or photo. The owner chose this on 2026-11-18.
 * The Draughts Game Function is finished: three levels (Easy, Normal and Hard) on .NET 10.
-* Measured strength, from the function's self-play tool over 200 games for each pairing: Hard scored 96.2% against Normal, and Normal scored 100% against Easy. The new Hard beat the old Hard in 92% of 100 games. These are results of the product, so they belong in the case study, not in the Claude section.
+* Measured strength, from the function's self-play tool over 200 games for each pairing: Hard scored 96.2% against Normal, and Normal scored 100% against Easy. The new Hard scored 92% against the old Hard over 100 games: 84 wins and 16 draws, with a draw as half a win. These are results of the product, so they belong in the case study, not in the Claude section.
 * The new Draughts web app is being rebuilt, and is not released yet. The case study shows and links to the new web app.
 * The portfolio's release does not wait for the Draughts web app. The game's address, `https://ollierumbol.github.io/draughtsgame`, does not change, so the link shows whichever version is live. The owner works on one project at a time, so the new web app will probably be released first. The owner decided this on 2026-11-18.
 * Before the portfolio is released, each link into the Draughts web app is checked, because the address of a page inside it, such as the About page, can change in the rebuild.
@@ -300,18 +307,22 @@ The section explains how the owner set up Claude for development work, and why.
 5. **Nothing confidential.** The section contains nothing from the owner's employer: no code, client names, internal systems, tickets or process documents. The owner checks the final text against this rule before release.
 6. **Selected extracts.** The section quotes a few short, real pieces of the setup, to support the decisions it describes. The setup repository stays private, and the site does not link to it or publish any file in full. The owner approves each extract, and checks each one against rule 5, before release.
 
-The details SHALL cover every part of the setup, so that the section shows the full extent of the owner's knowledge. Rule 2 still applies: each part appears as a decision with a reason, and with what it adds. A part is not listed only because it exists. The owner agreed this scope on 2026-11-11.
+The details SHALL cover every part of the setup, so that the section shows the full extent of the owner's knowledge. Rule 2 still applies: each part appears as a decision with a reason, and with what it adds. A part is not listed only because it exists. The owner agreed this scope on 2026-11-11, and added the project safety rules, design rules, session limits and GitHub policy on 2026-12-09.
 
 | Part of the setup | Decisions to explain |
 | --- | --- |
 | Global instructions | They are kept short and precise. What belongs there, and what is moved out. |
+| Project safety rules | Each project can add its own safety rules, and the task skill reads them before any work starts. For example, a project that makes real bookings never lets Claude call the real service. |
 | Rules for each technology | Separate rules for C#, React and GitHub. Each loads only when matching files are in use. |
 | Planning skills | Specification, plan and tasks are written and approved before code. A separate review checks the three documents together. |
+| Design rules | No page is built until its design is approved as a saved file, at phone and desktop width, with the phone navigation. Each page uses the owner's real content exactly. Anything missing shows as a visible placeholder. |
 | Task skill | One task at a time, each on its own branch and pull request. This skill came from a retrospective. |
+| Session limits | Each task starts in a clean session, and a long session is compacted early, because every call re-reads the whole conversation. This keeps usage within the plan's limits. |
 | Retrospective skill | The setup changes after each project, from evidence. This is the part that improved the process most. |
-| Agents | Independent reviews that do not see the working conversation: a task review, a code review and a design review. |
-| Hooks | A build check for .NET that runs automatically. |
-| Plugins | Which plugins are installed, and why each one was chosen. |
+| Agents | Independent reviews: a task review and a design review that do not see the working conversation, and a code review. |
+| Hooks | A build check for .NET, and a guard against lost work, that run automatically. |
+| GitHub policy | Every change reaches the main branch through a pull request with passing checks. Nobody can bypass this, not even the owner. Merged branches are deleted. Dependabot keeps packages and actions up to date, and the owner reviews and merges each update. |
+| Plugins | Which plugins are installed, including one that is turned on only in React projects, and why each one was chosen. |
 | Templates | One fixed shape for the specification, the plan and the tasks. |
 | Cost rule | Free tiers only. |
 | Pace | With an approved specification, the build is not the slow part. The owner chooses to spend the time on the next specification. |
@@ -346,6 +357,7 @@ The exact content of each row is checked against the setup at the design step.
 
 1. **Contact.** The Introduction and the footer of every page have a "Message me on LinkedIn" action that opens the owner's LinkedIn profile. The site shows no email address and no phone number.
 2. **Education.** The degree, the grade and the university come first. The lists of modules are collapsed or removed. Which one is a design decision.
+3. **Site source.** The footer of every page has a "Site source" link to this site's repository. The owner chose this on 2026-12-08, when the Portfolio case study was removed.
 
 ### 6.2 Worked examples
 
@@ -376,6 +388,7 @@ The exact content of each row is checked against the setup at the design step.
    * Elements in a row line up: the same top, the same height, and titles on one line.
    * The home page does not use the layout of the JWT Validator site: a headline on the left with a card on the right.
    * The owner approved two more page designs on 2026-11-18, in the same style: the Projects page, `docs/design/mockups/projects-v3.html`, and the Claude page, `docs/design/mockups/claude.html`. The owner approved the Experience page design on 2026-11-18, `docs/design/mockups/experience.html`. The four pages link to each other, and together they are the approved design for the whole site. The owner approved the not-found page design on 2026-11-18, `docs/design/mockups/not-found.html`: the 0 in 404 is the target from the home page title, and the arrow lands in the outer ring, not the centre.
+   * The owner approved the phone navigation on 2026-12-02, `docs/design/mockups/phone-menu.html`. At 640 px and below, a menu button in the top bar opens the page links and "Message me on LinkedIn". It applies to every page. On desktop, the current page link is bolder, with a small green dot under it, as in the phone menu. The owner chose this on 2026-12-02 from four rendered options, option C in `docs/design/mockups/current-page-options.html`.
    * The home page runs in this order, which the owner agreed on 2026-11-12: the owner's name and one sentence; the featured projects; how he works with Claude; experience, drawn to scale; testimonials; the LinkedIn action. The first two after the name show the work. The next two show the career.
    * The owner rejected the first three mock-ups as basic and untidy.
    * The mock-up shows the look. Its wording is a draft, and the final content and length of each page are design decisions.
@@ -405,7 +418,7 @@ The exact content of each row is checked against the setup at the design step.
 
 ### 6.7 Edge cases
 
-* JavaScript is slow or fails: the reader still sees the text and links of the page they opened.
+* JavaScript is slow or fails: the reader still sees the text and links of the page they opened. On a phone, the page links are in a menu that needs JavaScript. Without it, the OB mark still links to the home page. The owner accepted this on 2026-12-02.
 * A project has no live site, or no image.
 * A linked project site is offline: the portfolio is not affected.
 * Very long testimonial text on a phone.
@@ -437,7 +450,7 @@ All 15 questions were resolved with the owner on 2026-11-11. The list is kept as
 | --- | --- | --- |
 | A "Message me on LinkedIn" action | Accepted. LinkedIn only, no email address. | 6.1.9 |
 | A "what I am looking for" line | Rejected for now | — |
-| A "how this site was built" note | Accepted on 2026-11-11, then dropped on 2026-11-12. The home page section on the way of working, and the Portfolio case study, already cover it. | — |
+| A "how this site was built" note | Accepted on 2026-11-11, then dropped on 2026-11-12. The home page section on the way of working, and the Portfolio case study, already cover it. The Portfolio case study was removed on 2026-12-08, and the footer's "Site source" link leads to the code. | 6.1.9 |
 | An accessibility and performance check on every pull request | Accepted | 6.1.8 |
 | Education shortened | Accepted | 6.1.9 |
 | Search and sharing metadata | Already a requirement | 6.1.7, 6.6 |
