@@ -421,6 +421,11 @@ Base branch: release/redesign
   - Notes:
     - From T13 (owner, 2026-12-07): finish the Logistics UK wording with the owner's answers, listed in pull request #30: his role in each project, who uses each product, whether the deadlines were met, what the AI does in the PCN microservice, which old systems were switched off, whether Dapper is the standard, and his proudest project. A measured result needs a spec 6.1.3 change first.
     - From T14 (owner, 2026-12-07): check the PageSuite wording, listed in pull request #31: whether PageSuite still works with publishers around the world (the lead is in the present tense), what the owner did to move developers to the latest .NET, and the real name of "the HTML5 PDF reader".
+    - Owner, 2026-12-15: the Logistics UK answers (spec 6.1.3) and the PageSuite answers (spec 6.1.3a), added to `experience.ts`. The PageSuite lead stays: the owner confirmed it is true. Unanswered, so unchanged: who uses each product, and the proudest project. Left out as confidential: a bonus, redundancies and the plans for 2027.
+    - Owner, 2026-12-15: approved the ten extracts, the twelve case-study results and the five Claude numbers with how each was counted; the not-found Projects line "…and two from earlier on"; and five proofreading fixes (curly apostrophes, "MSTest", "used in", the marketing-site line, "plan limit"), with spec 6.1.2 rule 5 and the skills table to match.
+    - Owner, 2026-12-15: signed off the look and the wording of every page, in both themes, at phone and desktop width; confirmed no page holds confidential employer information; checked the LinkedIn link by hand.
+    - `claude.test.ts` now pins the text of each approved extract, in place of the test that no extract was approved. `npm outdated` lists only TypeScript (plan 3.5), so it exits 1. `npm audit` finds 0 vulnerabilities.
+    - Carried forward: `npm run e2e:live` (test 22, `playwright.live.config.ts`) runs in T22 after the deploy. It fails against the old site today, as expected.
 
 ## Phase 5 — Release
 
