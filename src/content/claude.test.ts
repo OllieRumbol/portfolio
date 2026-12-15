@@ -69,15 +69,59 @@ describe("the Claude page content", () => {
   });
 
   // Spec section 6.1.6, item 6, and plan section 3.7, step 4: the owner approves each
-  // extract before release, so none is approved here.
-  it("marks every extract as not approved", () => {
-    const extracts = setupParts.flatMap((part) =>
-      part.extract ? [part.extract] : [],
+  // extract. These are the texts, and the files they are quoted from, that the owner
+  // approved on 2026-12-15. An approved extract whose text or source changes needs the
+  // owner's approval again, so it must be marked
+  // `approved: false` until then. Release check test 19 fails on any unapproved extract.
+  it("marks an extract approved only with the text and source the owner approved", () => {
+    const approvedExtracts = [
+      {
+        text: "Do not write production code for non-trivial work until the requirements, design and tasks are reviewed and approved.",
+        source: "CLAUDE.md",
+      },
+      {
+        text: "Booking requests are real.",
+        source: "Picktime Automation, CLAUDE.md",
+      },
+      {
+        text: "Your job is to find what will go wrong during coding if the documents are approved as they are.",
+        source: "review-plan",
+      },
+      { text: "Do not invent or reword what a page says", source: "CLAUDE.md" },
+      {
+        text: "Calling this skill is the explicit request to commit and push. Do not merge.",
+        source: "do-task",
+      },
+      {
+        text: "Every call re-reads the whole conversation",
+        source: "CLAUDE.md",
+      },
+      {
+        text: "Stop hook: do not end a turn with C# code that does not build.",
+        source: "dotnet_build_check.py",
+      },
+      {
+        text: "Every change reaches the default branch through a pull request.",
+        source: "github.md",
+      },
+      {
+        text: "A lesson only helps if it changes something Claude reads next time.",
+        source: "retrospective",
+      },
+      {
+        text: "Do not add a paid service, or upgrade a plan, without explicit approval.",
+        source: "CLAUDE.md",
+      },
+    ];
+    const approved = setupParts.flatMap((part) =>
+      part.extract?.approved
+        ? [{ text: part.extract.text, source: part.extract.source }]
+        : [],
     );
 
-    expect(extracts.length).toBeGreaterThan(0);
-    for (const extract of extracts) {
-      expect(extract.approved, extract.text).toBe(false);
+    expect(approved.length).toBeGreaterThan(0);
+    for (const extract of approved) {
+      expect(approvedExtracts, extract.text).toContainEqual(extract);
     }
   });
 

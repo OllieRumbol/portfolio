@@ -59,7 +59,7 @@ export const notFoundPage = {
     {
       label: "Projects",
       href: "/projects/",
-      text: "Three projects, the problem each one solves and how it is built.",
+      text: "Three projects, the problem each one solves and how it is built, and two from earlier on.",
     },
     {
       label: "Claude",

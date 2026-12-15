@@ -60,7 +60,7 @@ export function SkillMap({ skills, places, keyText }: SkillMapProps) {
             {chosen ? (
               <>
                 <b>{chosen.name}</b>
-                {`: used at ${lit.length} ${lit.length === 1 ? "place" : "places"}.`}
+                {`: used in ${lit.length} ${lit.length === 1 ? "place" : "places"}.`}
               </>
             ) : (
               "Choose a skill below."

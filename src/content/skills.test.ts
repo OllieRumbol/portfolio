@@ -28,7 +28,7 @@ const agreedSkills = [
   ".NET Framework (MVC and Web Forms)",
   "Entity Framework",
   "Bootstrap",
-  "MS Test",
+  "MSTest",
   "xUnit",
   "NUnit",
   "Selenium",

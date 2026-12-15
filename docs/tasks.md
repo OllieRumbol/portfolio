@@ -407,7 +407,7 @@ Base branch: release/redesign
 Goal: The release branch is complete, current and signed off by the owner.
 Base branch: release/redesign
 
-- [ ] **T21 — Check the release**
+- [x] **T21 — Check the release**
   - Refs: spec 6.1.2 rule 4, spec 6.1.5 items 2 and 5, spec 6.1.6 items 3, 5 and 6, spec 6.1.8 item 7, spec 6.5 item 7, spec 9; plan 3.7, plan 6, plan 8.2, plan 8.4 steps 1 and 2
   - Depends on: T4, T5, T18b, T19, T20
   - Done when:
@@ -419,8 +419,11 @@ Base branch: release/redesign
     - Every test in plan section 7.2, except 22, passes on the release branch.
   - Verify: `npm ci && npm run typecheck && npm run lint && npm run format:check && npm run spell && npm test && npm run build && npm run e2e && npm run lighthouse && npm run release-check && npm outdated`
   - Notes:
-    - From T13 (owner, 2026-12-07): finish the Logistics UK wording with the owner's answers, listed in pull request #30: his role in each project, who uses each product, whether the deadlines were met, what the AI does in the PCN microservice, which old systems were switched off, whether Dapper is the standard, and his proudest project. A measured result needs a spec 6.1.3 change first.
-    - From T14 (owner, 2026-12-07): check the PageSuite wording, listed in pull request #31: whether PageSuite still works with publishers around the world (the lead is in the present tense), what the owner did to move developers to the latest .NET, and the real name of "the HTML5 PDF reader".
+    - Evidence: pull request #47. Owner, 2026-12-15: the Logistics UK and PageSuite answers (spec 6.1.3, 6.1.3a), the ten extracts, the case-study results and Claude numbers, five proofreading fixes (spec 6.1.2 rule 5, the skills table), and the sign-off of every page, nothing confidential, and LinkedIn by hand.
+    - Not answered, so unchanged: who uses each Logistics UK product, and the proudest project. Left out as confidential: a bonus, redundancies and the plans for 2027.
+    - `claude.test.ts` pins each approved extract's text and source: a changed extract needs the owner's approval again.
+    - `npm outdated` lists only TypeScript (plan 3.5), so it exits 1. Firefox runs only in CI, by the owner's choice.
+    - For T22: run `npm run e2e:live` (test 22) at least 10 minutes after the deploy, because GitHub Pages sends `max-age=600`.
 
 ## Phase 5 — Release
 

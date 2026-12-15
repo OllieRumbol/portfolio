@@ -15,7 +15,7 @@ async function renderMap() {
     },
   ]);
   render(<Stub />);
-  return screen.findByText(/used at/);
+  return screen.findByText(/used in/);
 }
 
 // The places as links, by name, and the address each goes to.
@@ -37,7 +37,7 @@ describe("SkillMap (test 24)", () => {
   it("starts with the first skill chosen, and links only its places", async () => {
     const line = await renderMap();
 
-    expect(line).toHaveTextContent("C#: used at 7 places.");
+    expect(line).toHaveTextContent("C#: used in 7 places.");
     expect(screen.getByRole("button", { name: "C#" })).toHaveAttribute(
       "aria-pressed",
       "true",
@@ -51,7 +51,7 @@ describe("SkillMap (test 24)", () => {
 
     await user.click(screen.getByRole("button", { name: "Vue" }));
 
-    expect(line).toHaveTextContent("Vue: used at 2 places.");
+    expect(line).toHaveTextContent("Vue: used in 2 places.");
     expect(litPlaces()).toEqual([
       ["PageSuite", "#pagesuite"],
       ["Dynamic Vue Modal", "/projects/#earlier"],

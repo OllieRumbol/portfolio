@@ -47,7 +47,7 @@ export const pageSuiteRoles: Role[] = [
     shortTitle: "Junior",
     start: "2020-06",
     end: "2021-05",
-    text: "My first developer job after university. For the first month or two I worked on support tickets, which introduced me to a wide range of products: management portals, subscription services and the HTML5 PDF reader. Then came backend work: feed wrappers, sign-in integrations with third-party APIs, web endpoints and automations.",
+    text: "My first developer job after university. For the first month or two I worked on support tickets, which introduced me to a wide range of products: management portals, subscription services and the HTML5 PDF reader, which loaded a newspaper into the browser. Then came backend work: feed wrappers, sign-in integrations with third-party APIs, web endpoints and automations.",
   },
   {
     title: "Backend Developer",
@@ -61,7 +61,7 @@ export const pageSuiteRoles: Role[] = [
     shortTitle: "Tech lead",
     start: "2022-01",
     end: "2022-04",
-    text: "I set the direction for our technology, to get the most value for the business. Developers started to use the latest versions of .NET, not only the .NET Framework. I built general solutions, not one-off ones. The best was a single sign-on gateway: developers could connect any third-party or custom sign-in to every PageSuite product in hours instead of days.",
+    text: "I set the direction for our technology, to get the most value for the business. I made the case to the business for the latest versions of .NET, not only the .NET Framework: developers build faster, the code runs faster, it works more easily with AWS, and newer versions of C# bring better language features. We could not rewrite the old products, so I picked my battles: new work used the new technology. I built general solutions, not one-off ones. The best was a single sign-on gateway: developers could connect any third-party or custom sign-in to every PageSuite product in hours instead of days.",
   },
   {
     title: "Backend Team Lead",
@@ -89,7 +89,7 @@ export const pageSuiteJob: Job = {
   lead: "PageSuite is a digital publishing company that works with publishers around the world. Its app and web products are used across the industry. My work there was always on the backend, and I grew from my first developer job to leading three teams.",
   story: [],
   quote: {
-    text: "Ollie's skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed.",
+    text: "Ollie’s skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed.",
     name: "Jonathon Wigmore",
     role: "Senior Account Manager",
     company: "PageSuite",
@@ -111,7 +111,7 @@ export const axaJob: Job = {
     ".NET MVC",
     "AngularJS",
     "jQuery",
-    "MS Test",
+    "MSTest",
     "SpecFlow",
     "Selenium",
   ],
@@ -164,13 +164,14 @@ export const logisticsJob: Job = {
   lead: "Logistics UK is a trade association that represents and supports the UK logistics and freight sector. I design, build and maintain Vision, its platform for driver and fleet compliance, and other core products across the business.",
   story: [
     "I have delivered dozens of projects at Logistics UK. Some are new products that bring new revenue to the business; others move older systems onto newer ones. Teams are small, normally two developers, so I work across the whole stack: C# microservices and SQL Server, React websites and React Native apps, and older AngularJS and Web Forms projects.",
+    "On every project I write the code myself, and I push for new ideas, better standards and more delivered. On the PCN microservice, that meant moving as much as we could from the old system to the new one, to give the PCN team the most value.",
   ],
   list: {
     heading: "Beyond the code",
     items: [
       {
         lead: "Introduced Dapper",
-        text: " to the business: a simple data-mapping library that replaces hand-written mapping code.",
+        text: " to the business: a simple data-mapping library that replaces hand-written mapping code. The team now uses it in almost every microservice.",
       },
       {
         lead: "Scrum master",
@@ -194,7 +195,7 @@ export const logisticsYears: Year[] = [
     projects: [
       {
         name: "PCN microservice",
-        text: "A new Penalty Charge Notice microservice, moving from the old system to the new one, with AI added to help speed up claims.",
+        text: "A new Penalty Charge Notice microservice, moving from the old system to the new one. A third-party AI service now reads the first email about each PCN and adds it to the system, ready for the team. Before, taking on more clients meant hiring more people. Now the same team handles more work.",
         note: "Three phases",
         months: { start: 1, end: 12, phases: 3 },
       },
@@ -230,12 +231,12 @@ export const logisticsYears: Year[] = [
       {
         name: "Licence check",
         text: "A new product that checks drivers’ licences.",
-        note: "Five months or more, with hard deadlines",
+        note: "Five months or more. Released a day before its hard deadline.",
       },
       {
         name: "Grey fleet check",
         text: "A new product for personal vehicles used for work, which must meet the company’s grey fleet policy. It checks the licence, the vehicle’s MOT, tax and specification, and, the biggest part, the driver’s insurance.",
-        note: "Five months or more, with hard deadlines",
+        note: "Five months or more. Released on time, to a hard deadline.",
       },
     ],
   },
@@ -263,7 +264,7 @@ export const logisticsYears: Year[] = [
     projects: [
       {
         name: "A new marketing site for Vision",
-        text: "Built from scratch, on top of an older Web Forms project. It is public at vision.logistics.org.uk.",
+        text: "Built from scratch, but it had to sit on top of an older Web Forms project. It is public at vision.logistics.org.uk.",
         note: "2023",
       },
       {

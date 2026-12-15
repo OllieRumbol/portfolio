@@ -125,7 +125,7 @@ export const skills: Skill[] = [
   },
   { name: "Bootstrap", group: "Libraries and frameworks", usedAt: [] },
   {
-    name: "MS Test",
+    name: "MSTest",
     group: "Automated testing",
     usedAt: [
       "AXA PPP",

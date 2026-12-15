@@ -147,12 +147,13 @@ The site SHALL NOT have a Certification section. The owner can add one back when
 2. The owner reviews the final wording of every section before it goes live. The review is for facts and for whether the text sounds like him, not for each word.
 3. All text uses British English spelling.
 4. Facts are not invented. Names, dates, employers, grades, numbers and quotes come from the owner or the existing site. Missing content shows a visible placeholder in a draft and blocks release.
-5. All six testimonials stay. They are quoted exactly, except for the corrections in the table below, which the owner approved on 2026-11-11. No other word changes. The layout allows a testimonial to be added later.
+5. All six testimonials stay. They are quoted exactly, except for the corrections in the table below, which the owner approved on 2026-11-11. The owner approved the curly apostrophes in "Ollie’s" and "team’s" on 2026-12-15, to match the rest of the site. No other word changes. The layout allows a testimonial to be added later.
 
    | Testimonial | As written | Correction |
    | --- | --- | --- |
+   | 1 | "Ollie's" | "Ollie’s" |
    | 2 | "wether" (twice) | "whether" |
-   | 2 | "his teams well-being" | "his team's well-being" |
+   | 2 | "his teams well-being" | "his team’s well-being" |
    | 2 | "in anyway he can" | "in any way he can" |
    | 3 | "finds away" | "finds a way" |
    | 3 | "his up most" | "his utmost" |
@@ -197,7 +198,11 @@ The Experience section SHALL describe the role "Full Stack Developer at Logistic
   | Inspections migration | September to now, continuing into 2027 |
 
 * How the projects are described. The entry names each project, and describes it in general terms only, without commercially sensitive detail, so that the owner is certain nothing confidential is published. The owner decided this on 2026-11-18. The 2026 projects are shown in more detail than earlier years.
-* The owner introduced Dapper to Logistics UK, to replace manual mapping of data.
+* The owner introduced Dapper to Logistics UK, to replace manual mapping of data. On 2026-12-15 the owner added that the team now uses it in almost every microservice.
+* Added by the owner on 2026-12-15:
+  * On every project the owner writes the code, and pushes for new ideas, better standards and more delivered. On the PCN microservice, that meant moving as much as possible from the old system to the new one, to give the PCN team the most value.
+  * Licence check was released a day before its hard deadline, and Grey fleet check on time.
+  * PCN microservice: a third-party AI service reads the first email about each PCN and adds it to the system, before the team picks it up. Before, the PCN team needed more people to take on more clients. Now the same team does more work.
 * Wider duties: scrum master in the second half of 2024, before the teams were reorganised for the licence check; mentoring new starters; and writing new setup guides, for example how to run IIS locally.
 
 The owner confirmed on 2026-11-11 that the first three projects can be named, because they are public on the Vision site, and on 2026-11-18 that the 2026 projects can be named. The entry SHALL contain nothing else that is confidential to Logistics UK: no code, internal system names, client names or figures.
@@ -210,6 +215,7 @@ The PageSuite entry SHALL show the owner's progression inside the business. The 
 
 * PageSuite is one entry, June 2020 – March 2023. Inside it, the four roles appear in the order he held them: Junior Backend Developer, Backend Developer, Backend Technical Lead, Backend Team Lead.
 * Each role has a short description, rewritten from the existing site text.
+* Added by the owner on 2026-12-15: as Backend Technical Lead, the owner made the case to the business for the latest .NET: faster to build, faster to run, easier to connect to AWS, and newer C# features. The old products could not all be rewritten, so new work used the new technology. The HTML5 PDF reader loaded a newspaper into the browser.
 * Where the home page shows the career at a glance, PageSuite stays one item, and that item shows that it covers four roles.
 * The dates of each role come from the owner's LinkedIn profile, which he supplied on 2026-11-12:
 
@@ -233,7 +239,7 @@ The PageSuite entry SHALL show the owner's progression inside the business. The 
 | --- | --- |
 | Languages | C#, TypeScript, JavaScript, HTML, CSS, SQL, Java, Python |
 | Libraries and frameworks | React, React Native, Expo, Vite, Angular, AngularJS, Vue, jQuery, .NET, ASP.NET Core, .NET Framework (MVC and Web Forms), Entity Framework, Bootstrap |
-| Automated testing | MS Test, xUnit, NUnit, Selenium, SpecFlow, Playwright, Vitest |
+| Automated testing | MSTest, xUnit, NUnit, Selenium, SpecFlow, Playwright, Vitest |
 | Data | SQL Server, Dapper, MongoDB |
 | Cloud and deployment | Azure, Azure Functions, AWS, YAML pipelines, GitHub Actions, GitHub Pages, IIS |
 | Architecture | Microservices |

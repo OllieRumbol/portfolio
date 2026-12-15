@@ -36,6 +36,7 @@ export default defineConfig(
       "vite.config.ts",
       "react-router.config.ts",
       "playwright.config.ts",
+      "playwright.live.config.ts",
       "e2e/**/*.ts",
     ],
     languageOptions: { globals: globals.node },

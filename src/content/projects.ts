@@ -19,10 +19,10 @@ export const caseStudies: CaseStudy[] = [
     name: "JWT Validator",
     kicker: "NuGet library and documentation site",
     summary:
-      "Validate a JWT in C# in a few readable lines, without learning Microsoft's IdentityModel types first.",
+      "Validate a JWT in C# in a few readable lines, without learning Microsoft’s IdentityModel types first.",
     // The two types are the first two the library's README says it hides.
     problem:
-      "After an OpenID Connect sign-in, an application must check the ID token before it trusts it. Microsoft's own types for this, such as `TokenValidationParameters` and `JwtSecurityTokenHandler`, are powerful but hard to use correctly, and I kept seeing developers struggle with them.",
+      "After an OpenID Connect sign-in, an application must check the ID token before it trusts it. Microsoft’s own types for this, such as `TokenValidationParameters` and `JwtSecurityTokenHandler`, are powerful but hard to use correctly, and I kept seeing developers struggle with them.",
     parts: [
       {
         title: "Your application",
@@ -36,7 +36,7 @@ export const caseStudies: CaseStudy[] = [
         tags: ["C#", "IdentityModel 8", "MSTest"],
         inner: {
           title: "The checks",
-          text: "The signing key comes from a secret, or from the provider's OpenID configuration.",
+          text: "The signing key comes from a secret, or from the provider’s OpenID configuration.",
           steps: ["Signature", "Issuer", "Audience", "Expiry"],
         },
       },
@@ -90,7 +90,7 @@ export const caseStudies: CaseStudy[] = [
     drawing: {
       name: "jwt",
       label:
-        "A token passes the library's four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
+        "A token passes the library’s four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
       caption: "The four checks pass in turn",
     },
   },
@@ -105,7 +105,7 @@ export const caseStudies: CaseStudy[] = [
     note: {
       text: "I built this game in memory of my grandad, using the house rules we played together.",
       link: {
-        label: "Read about him on the game's About page",
+        label: "Read about him on the game’s About page",
         href: "https://ollierumbol.github.io/draughtsgame/#/about",
       },
     },
@@ -151,7 +151,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     countedOn:
-      "From the function's self-play tool, on 13 November 2026. The 3× comes from its specification, measured on 4 November 2026 on the same machine at the same depth.",
+      "From the function’s self-play tool, on 13 November 2026. The 3× comes from its specification, measured on 4 November 2026 on the same machine at the same depth.",
     technology: [
       "C#",
       ".NET 10",
@@ -186,7 +186,7 @@ export const caseStudies: CaseStudy[] = [
     name: "Picktime Automation",
     kicker: "Timer-triggered Azure Function",
     summary:
-      "Books my archery club's indoor targets the moment they open, so I never book by hand.",
+      "Books my archery club’s indoor targets the moment they open, so I never book by hand.",
     problem:
       "The club books its indoor targets on Picktime, where each slot opens exactly 7 days ahead, at midnight, and is first come, first served. Booking by hand meant being awake at midnight three times a week, from October to March.",
     // From the PicktimeAutomation README and plan: the schedule, the season, the order of
@@ -208,7 +208,7 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "Picktime",
-        text: "The club's booking system, where each slot opens exactly 7 days ahead, at midnight.",
+        text: "The club’s booking system, where each slot opens exactly 7 days ahead, at midnight.",
         tags: ["External API"],
         where:
           "A booking is never resent blindly, because it is not safe to repeat.",
@@ -279,7 +279,7 @@ export const earlierProjects: EarlierProject[] = [
   },
   {
     name: "Dynamic Vue Modal",
-    text: "Adds a login modal to an old page with one script tag, without touching the page's own code. It loads Vue only when the modal is needed, and removes it again when the modal closes.",
+    text: "Adds a login modal to an old page with one script tag, without touching the page’s own code. It loads Vue only when the modal is needed, and removes it again when the modal closes.",
     // The page loaded its scripts from AWS S3 (owner, 2026-12-08).
     tags: ["JavaScript", "Vue", "AWS S3"],
     links: [
@@ -310,12 +310,12 @@ export const projectCards: ProjectCard[] = [
     tags: ["C#", ".NET", "NuGet"],
     hint: "Hover to validate",
     drawingLabel:
-      "A token passes the library's four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
+      "A token passes the library’s four checks: WithSigningKeyFromSecret, WithIssuer, WithAudience and WithExpiryDate.",
   },
   {
     id: "draughts",
     name: "Draughts Game",
-    text: "Play against another person or the computer. An Azure Function chooses the computer's move.",
+    text: "Play against another person or the computer. An Azure Function chooses the computer’s move.",
     tags: ["React", "C#", "Azure Functions"],
     hint: "Hover to see a capture",
     drawingLabel: "A light piece jumps a dark piece and takes it.",
@@ -323,7 +323,7 @@ export const projectCards: ProjectCard[] = [
   {
     id: "picktime",
     name: "Picktime Automation",
-    text: "Books my archery club's indoor targets the moment they open, so I never book by hand.",
+    text: "Books my archery club’s indoor targets the moment they open, so I never book by hand.",
     tags: ["C#", ".NET 10", "Azure Functions"],
     hint: "Hover to run it",
     drawingLabel:

@@ -8,7 +8,8 @@ const baseURL = `http://localhost:${port}/portfolio/`;
 
 // Test 27: tests 1 to 6 and the console check also run in Firefox and in WebKit, which
 // stands for Safari (spec section 6.6, browsers; plan section 7.1). Only files directly in
-// e2e/, so e2e/release/links.spec.ts stays out.
+// e2e/, so e2e/release/links.spec.ts stays out. e2e/live/ has its own config,
+// playwright.live.config.ts.
 const otherBrowserTests =
   /[\\/]e2e[\\/](pages|no-script|links|old-addresses|theme)\.spec\.ts$/;
 
@@ -21,7 +22,7 @@ export default defineConfig({
     // `npm run e2e`: the tests that run on every pull request.
     {
       name: "chromium",
-      testIgnore: "release/**",
+      testIgnore: ["release/**", "live/**"],
       use: { ...devices["Desktop Chrome"] },
     },
     {
