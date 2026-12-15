@@ -69,15 +69,29 @@ describe("the Claude page content", () => {
   });
 
   // Spec section 6.1.6, item 6, and plan section 3.7, step 4: the owner approves each
-  // extract before release, so none is approved here.
-  it("marks every extract as not approved", () => {
-    const extracts = setupParts.flatMap((part) =>
-      part.extract ? [part.extract] : [],
+  // extract. These are the texts the owner approved on 2026-12-15. An approved extract
+  // whose text changes needs the owner's approval again, so it must be marked
+  // `approved: false` until then. Release check test 19 fails on any unapproved extract.
+  it("marks an extract approved only with the text the owner approved", () => {
+    const approvedTexts = [
+      "Do not write production code for non-trivial work until the requirements, design and tasks are reviewed and approved.",
+      "Booking requests are real.",
+      "Your job is to find what will go wrong during coding if the documents are approved as they are.",
+      "Do not invent or reword what a page says",
+      "Calling this skill is the explicit request to commit and push. Do not merge.",
+      "Every call re-reads the whole conversation",
+      "Stop hook: do not end a turn with C# code that does not build.",
+      "Every change reaches the default branch through a pull request.",
+      "A lesson only helps if it changes something Claude reads next time.",
+      "Do not add a paid service, or upgrade a plan, without explicit approval.",
+    ];
+    const approved = setupParts.flatMap((part) =>
+      part.extract?.approved ? [part.extract.text] : [],
     );
 
-    expect(extracts.length).toBeGreaterThan(0);
-    for (const extract of extracts) {
-      expect(extract.approved, extract.text).toBe(false);
+    expect(approved.length).toBeGreaterThan(0);
+    for (const text of approved) {
+      expect(approvedTexts, text).toContain(text);
     }
   });
 

@@ -129,7 +129,7 @@ export const setupIntro = {
 // Every part of the setup, each as a decision with its reason (spec section 6.1.6). The
 // templates are part of the planning skills. Each extract is word for word from the file
 // it names, and stays `approved: false` until the owner approves it (spec section 6.1.6,
-// item 6; plan section 3.7, step 4).
+// item 6; plan section 3.7, step 4). The owner approved all ten on 2026-12-15.
 export const setupParts: SetupPart[] = [
   {
     title: "Global instructions",
@@ -142,7 +142,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Do not write production code for non-trivial work until the requirements, design and tasks are reviewed and approved.",
       source: "CLAUDE.md",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -156,7 +156,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Booking requests are real.",
       source: "Picktime Automation, CLAUDE.md",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -178,7 +178,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Your job is to find what will go wrong during coding if the documents are approved as they are.",
       source: "review-plan",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -192,7 +192,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Do not invent or reword what a page says",
       source: "CLAUDE.md",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -207,7 +207,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Calling this skill is the explicit request to commit and push. Do not merge.",
       source: "do-task",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -221,7 +221,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Every call re-reads the whole conversation",
       source: "CLAUDE.md",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -244,7 +244,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Stop hook: do not end a turn with C# code that does not build.",
       source: "dotnet_build_check.py",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -258,7 +258,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Every change reaches the default branch through a pull request.",
       source: "github.md",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -272,7 +272,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "A lesson only helps if it changes something Claude reads next time.",
       source: "retrospective",
-      approved: false,
+      approved: true,
     },
   },
   {
@@ -295,7 +295,7 @@ export const setupParts: SetupPart[] = [
     extract: {
       text: "Do not add a paid service, or upgrade a plan, without explicit approval.",
       source: "CLAUDE.md",
-      approved: false,
+      approved: true,
     },
   },
 ];
