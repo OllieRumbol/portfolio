@@ -443,7 +443,7 @@ Goal: The new site is live, and the old deployment is gone.
     - A pull request from a `release/**` branch into `main` shows `release-check` twice. The push run skips it, and GitHub counts a skipped check as passed, so check that the pull request's own run passed.
     - Owner, 2026-12-15: the Claude page shows "Last updated 15 December 2026", because T21 changed its text that day.
 
-- [ ] **T23 — Remove the old deployment**
+- [x] **T23 — Remove the old deployment**
   - Refs: spec 4.1 defect 8, spec 6.1.8 item 6; plan 6 (deployment, dependencies), plan 8.4 step 6
   - Depends on: T22, and a few days with no problem on the live site
   - Done when:
@@ -453,10 +453,10 @@ Goal: The new site is live, and the old deployment is gone.
     - The live site still works.
   - Verify: `git ls-remote --heads origin gh-pages` prints nothing, `gh secret list` shows none of the three secrets, `gh api repos/OllieRumbol/portfolio/automated-security-fixes` shows `enabled: true`, `gh pr list --author app/dependabot --state all` shows no pull request created before the release merge, and `npm run e2e:live` passes.
   - Notes:
-    - Done on 2026-12-15: the `gh-pages` branch (last commit `ad4bf46`) and the `TOKEN`, `USERNAME` and `EMAIL` secrets are deleted. `npm run e2e:live` passed afterwards, 7 of 7.
-    - Owner, 2026-12-15: do this on the release day, without the few days' wait in plan 8.4 step 6, because the old site is no longer wanted. The owner also asked Claude to delete the secrets. Faults are now only fixed forward.
-    - Dependabot has opened no pull request. The release merged at 14:51 UTC on 2026-12-15.
-    - Next step: the owner turns on Dependabot security updates and grouped security updates. Then check `automated-security-fixes` and tick this task.
+    - Evidence: pull request #51. On 2026-12-15 the `gh-pages` branch (last commit `ad4bf46`) and the three secrets were deleted, the owner turned on both Dependabot settings, and test 22 passed on the live site.
+    - Owner, 2026-12-15: done on the release day, without the few days' wait in plan 8.4 step 6, because the old site is no longer wanted. The owner also asked Claude to delete the secrets.
+    - The full rollback in plan 8.4 is no longer possible. A fault is fixed forward.
+    - `gh api` confirms security updates. The grouped setting rests on the owner's word, and `dependabot.yml` also groups them.
 
 ---
 
