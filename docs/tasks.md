@@ -437,7 +437,13 @@ Goal: The new site is live, and the old deployment is gone.
     - `release-check` passed on the release pull request, and `deploy.yml` has published the site.
     - Test 22 passes against the live site.
   - Verify: `npm run e2e:live` (test 22)
-  - Notes: This task's pull request is the release pull request itself, from `release/redesign` into `main`. Test 22 can pass only after the merge, so a small follow-up pull request into `main` ticks the task.
+  - Notes:
+    - This task's pull request is the release pull request itself, from `release/redesign` into `main`. Test 22 can pass only after the merge, so a small follow-up pull request into `main` ticks the task.
+    - Checkpoint, 2026-12-15: both reviews ran on 212db3b. Their fixes are in a pull request from `task/t22-release` into `release/redesign`, which merges before the release pull request opens.
+    - The order is: open the release pull request; see its own `release-check` pass, not "skipping"; change the Pages source; check the live site; merge straight after. The push run on the release branch skips `release-check` on the same commit, and GitHub counts a skipped check as passed.
+    - If the first deploy fails, run its failed jobs again. If it fails again, switch the Pages source back to `gh-pages`.
+    - Test 22 also checks that GitHub Pages serves the site's own `404.html`, as plan section 9, risk 2 says.
+    - Owner, 2026-12-15: the Claude page shows "Last updated 15 December 2026", because T21 changed its text that day.
 
 - [ ] **T23 — Remove the old deployment**
   - Refs: spec 4.1 defect 8, spec 6.1.8 item 6; plan 6 (deployment, dependencies), plan 8.4 step 6

@@ -1,6 +1,6 @@
 import type { CareerBlock, Month } from "@/types/content";
 
-const monthNames = [
+export const monthNames = [
   "January",
   "February",
   "March",

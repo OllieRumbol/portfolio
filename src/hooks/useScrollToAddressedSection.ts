@@ -14,7 +14,9 @@ export function useScrollToAddressedSection() {
 
   useEffect(() => {
     if (!prerendered || !hydrated) return;
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    // Not decoded: every section id is plain letters, and decoding a broken address, such as
+    // #100%, throws and takes the page down.
+    const id = window.location.hash.slice(1);
     if (!id) return;
     const section = document.getElementById(id);
     if (!section) return;

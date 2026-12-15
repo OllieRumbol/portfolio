@@ -1,4 +1,4 @@
-import { monthIndex } from "@/lib/months";
+import { monthIndex, monthNames } from "@/lib/months";
 import type { CareerBlock, Month, YearProject } from "@/types/content";
 
 // A label under the career timeline: a year mark, or "Now". It sits inside one block, at a
@@ -71,21 +71,6 @@ export function timelineMarks(
 
   return marks;
 }
-
-const monthNames = [
-  "January",
-  "February",
-  "March",
-  "April",
-  "May",
-  "June",
-  "July",
-  "August",
-  "September",
-  "October",
-  "November",
-  "December",
-];
 
 const countWords = ["no", "one", "two", "three", "four", "five", "six"];
 

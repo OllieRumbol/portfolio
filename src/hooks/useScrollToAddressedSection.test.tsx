@@ -78,4 +78,14 @@ describe("useScrollToAddressedSection", () => {
 
     expect(scrolls).toEqual([]);
   });
+
+  // Decoding this address throws, and an error screen replaced the page.
+  it("leaves the page as it is when the address ends in a broken percent sign", () => {
+    window.history.replaceState(null, "", "/experience/#100%");
+
+    openPrerenderedPage();
+
+    expect(container).toHaveTextContent("AXA PPP");
+    expect(scrolls).toEqual([]);
+  });
 });

@@ -313,6 +313,20 @@ test("a link to a section lands on that section once the page has loaded", async
   await expect.poll(() => sectionTop(page, "axa")).toBe(scrollPadding);
 });
 
+// Decoding this address throws. It did so as the page hydrated, and an error screen replaced
+// the page.
+test("an address that ends in a broken percent sign still shows the page", async ({
+  page,
+}) => {
+  await page.goto(`${address}#100%`);
+
+  // The steps show only after the script has run.
+  await expect(page.locator("#pagesuite").getByRole("group")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Experience" }),
+  ).toBeVisible();
+});
+
 test("each block in the career timeline goes to its section, just under the top bar", async ({
   page,
 }) => {

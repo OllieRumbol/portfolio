@@ -36,6 +36,22 @@ for (const { address, text } of sitePages) {
   });
 }
 
+// GitHub Pages must serve the site's own 404.html, at a removed page's address too (plan
+// section 9, risk 2). Its scripts and styles load from /portfolio/, whatever the address.
+for (const address of ["cv", "no-such-page"]) {
+  test(`the unknown address ${siteAddress}${address} shows Page not found with a link home`, async ({
+    page,
+  }) => {
+    const response = await page.goto(address);
+
+    expect(response?.status()).toBe(404);
+    await expect(page).toHaveTitle(pages.notFound.title);
+    await page.getByRole("link", { name: "Go to the home page" }).click();
+    await expect(page).toHaveURL(/\/portfolio\/$/);
+    await expect(page).toHaveTitle(pages.home.title);
+  });
+}
+
 test(`the old live address ${siteAddress}#/projects opens the Projects page`, async ({
   page,
 }) => {
