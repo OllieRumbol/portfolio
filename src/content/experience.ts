@@ -89,7 +89,7 @@ export const pageSuiteJob: Job = {
   lead: "PageSuite is a digital publishing company that works with publishers around the world. Its app and web products are used across the industry. My work there was always on the backend, and I grew from my first developer job to leading three teams.",
   story: [],
   quote: {
-    text: "Ollie's skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed.",
+    text: "Ollie’s skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed.",
     name: "Jonathon Wigmore",
     role: "Senior Account Manager",
     company: "PageSuite",
@@ -111,7 +111,7 @@ export const axaJob: Job = {
     ".NET MVC",
     "AngularJS",
     "jQuery",
-    "MS Test",
+    "MSTest",
     "SpecFlow",
     "Selenium",
   ],
@@ -264,7 +264,7 @@ export const logisticsYears: Year[] = [
     projects: [
       {
         name: "A new marketing site for Vision",
-        text: "Built from scratch, on top of an older Web Forms project. It is public at vision.logistics.org.uk.",
+        text: "Built from scratch, but it had to sit on top of an older Web Forms project. It is public at vision.logistics.org.uk.",
         note: "2023",
       },
       {

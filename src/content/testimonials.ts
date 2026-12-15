@@ -30,7 +30,7 @@ export const testimonials: Testimonial[] = [
       "Ollie has an infectious passion for development & the work that he puts into his roles. He is an inspirational leader, and ensures that everyone involved in a project has the strongest of leaders behind them, prioritising team morale and learning experiences to make projects and tasks run smoothly and effectively.",
       "In the years I have worked with Ollie, his desire to continue his own progression, and help those around him has ensured successful completion of many projects & placed him at the top of the ranks within the company. His drive to work and succeed at a high level is infectious, and undoubtedly has helped me with my own professional progression.",
       "Ollie will be the person within any team that everyone will feel comfortable to come to with problems, both professional and personal. His desire to help people goes above and beyond just a work environment, and he will do everything it takes to make every work experience positive and a learning opportunity.",
-      "Ollie's skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed. Any team would be lucky to welcome Ollie into their ranks. He will bring experience, unbelievable talent and knowledge - but more importantly he will bring a genuinely fantastic person who will undoubtedly tie teams and projects together. Ollie will be an amazing asset to any company.",
+      "Ollie’s skill and determination is proven by his swift rise from a Junior Developer to a Team Lead, and his work only echoes the drive he has to succeed. Any team would be lucky to welcome Ollie into their ranks. He will bring experience, unbelievable talent and knowledge - but more importantly he will bring a genuinely fantastic person who will undoubtedly tie teams and projects together. Ollie will be an amazing asset to any company.",
     ],
   },
   {
@@ -41,7 +41,7 @@ export const testimonials: Testimonial[] = [
       "Oliver is one of the most passionate team leads I’ve come across in my years within the industry.",
     paragraphs: [
       "Oliver is one of the most passionate team leads I’ve come across in my years within the industry. He’s extremely hard working, always striving for the best, whether that’s for himself or for his team.",
-      "One of his biggest assets to any team is his selfless manner, he will always help those who are in need, whether that is a member of his team or someone else within the company. I’ve not come across someone who has always had a focus on his team's well-being and tried to always be that cornerstone for his team to come to when needed.",
+      "One of his biggest assets to any team is his selfless manner, he will always help those who are in need, whether that is a member of his team or someone else within the company. I’ve not come across someone who has always had a focus on his team’s well-being and tried to always be that cornerstone for his team to come to when needed.",
       "Over my brief time getting to know Oliver and working with him, he’s always offered support in any way he can and if he was unable to resolve my issues, he would go out of his way to discuss with those who could on my behalf.",
       "Oliver will be a great asset to any team, in whatever role he is put into.",
     ],

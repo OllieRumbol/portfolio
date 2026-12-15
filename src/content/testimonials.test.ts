@@ -2,18 +2,21 @@ import { describe, expect, it } from "vitest";
 import { testimonials } from "@/content/testimonials";
 import { originalTestimonials } from "@/content/testimonials.original";
 
-// Test 18: the corrections that the owner approved on 2026-11-11, from the table in spec
-// section 6.1.2, rule 5. No other word of a testimonial may change. "count" is how many
+// Test 18: the corrections that the owner approved on 2026-11-11, and the curly
+// apostrophes approved on 2026-12-15, from the table in spec section 6.1.2, rule 5. No other word of a testimonial may change. "count" is how many
 // times the original has the words, so a correction cannot match by chance.
 const corrections: Record<
   string,
   { asWritten: string; correction: string; count: number }[]
 > = {
+  "Jonathon Wigmore": [
+    { asWritten: "Ollie's", correction: "Ollie’s", count: 1 },
+  ],
   "Kevin Barclay": [
     { asWritten: "wether", correction: "whether", count: 2 },
     {
       asWritten: "his teams well-being",
-      correction: "his team's well-being",
+      correction: "his team’s well-being",
       count: 1,
     },
     {

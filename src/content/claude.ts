@@ -216,7 +216,7 @@ export const setupParts: SetupPart[] = [
     decision:
       "Each task starts in a clean session, and a long session is compacted early.",
     reason:
-      "Every call re-reads the whole conversation, so a session that carries earlier tasks uses up my usage limit much faster. The report after each task reminds me to clear the session once it is merged.",
+      "Every call re-reads the whole conversation, so a session that carries earlier tasks uses up my plan limit much faster. The report after each task reminds me to clear the session once it is merged.",
     drawing: "meter",
     extract: {
       text: "Every call re-reads the whole conversation",

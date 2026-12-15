@@ -147,12 +147,13 @@ The site SHALL NOT have a Certification section. The owner can add one back when
 2. The owner reviews the final wording of every section before it goes live. The review is for facts and for whether the text sounds like him, not for each word.
 3. All text uses British English spelling.
 4. Facts are not invented. Names, dates, employers, grades, numbers and quotes come from the owner or the existing site. Missing content shows a visible placeholder in a draft and blocks release.
-5. All six testimonials stay. They are quoted exactly, except for the corrections in the table below, which the owner approved on 2026-11-11. No other word changes. The layout allows a testimonial to be added later.
+5. All six testimonials stay. They are quoted exactly, except for the corrections in the table below, which the owner approved on 2026-11-11. The owner approved the curly apostrophes in "Ollie’s" and "team’s" on 2026-12-15, to match the rest of the site. No other word changes. The layout allows a testimonial to be added later.
 
    | Testimonial | As written | Correction |
    | --- | --- | --- |
+   | 1 | "Ollie's" | "Ollie’s" |
    | 2 | "wether" (twice) | "whether" |
-   | 2 | "his teams well-being" | "his team's well-being" |
+   | 2 | "his teams well-being" | "his team’s well-being" |
    | 2 | "in anyway he can" | "in any way he can" |
    | 3 | "finds away" | "finds a way" |
    | 3 | "his up most" | "his utmost" |
@@ -238,7 +239,7 @@ The PageSuite entry SHALL show the owner's progression inside the business. The 
 | --- | --- |
 | Languages | C#, TypeScript, JavaScript, HTML, CSS, SQL, Java, Python |
 | Libraries and frameworks | React, React Native, Expo, Vite, Angular, AngularJS, Vue, jQuery, .NET, ASP.NET Core, .NET Framework (MVC and Web Forms), Entity Framework, Bootstrap |
-| Automated testing | MS Test, xUnit, NUnit, Selenium, SpecFlow, Playwright, Vitest |
+| Automated testing | MSTest, xUnit, NUnit, Selenium, SpecFlow, Playwright, Vitest |
 | Data | SQL Server, Dapper, MongoDB |
 | Cloud and deployment | Azure, Azure Functions, AWS, YAML pipelines, GitHub Actions, GitHub Pages, IIS |
 | Architecture | Microservices |
