@@ -1,5 +1,7 @@
 // Test 22, after the release: the live site matches the build (plan section 7.2; spec
-// sections 6.1.7 and 6.1.8, item 5). Run it with `npm run e2e:live`.
+// sections 6.1.7 and 6.1.8, item 5). Run it with `npm run e2e:live`, once the deploy has
+// finished and at least 10 minutes have passed: GitHub Pages sends `max-age=600`, so a
+// copy of the old page can be served until then.
 import { expect, test } from "@playwright/test";
 import { profile } from "../../src/content/profile.ts";
 import { pages, siteAddress } from "../../src/content/site.ts";
@@ -27,6 +29,10 @@ for (const { address, text } of sitePages) {
       "content",
       `${profile.name}: ${text.preview.heading}`,
     );
+
+    // A deploy without the images still has the right tags, so ask for the image itself.
+    const image = await page.request.get(`${siteAddress}${text.preview.image}`);
+    expect(image.status(), text.preview.image).toBe(200);
   });
 }
 

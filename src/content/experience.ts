@@ -195,7 +195,7 @@ export const logisticsYears: Year[] = [
     projects: [
       {
         name: "PCN microservice",
-        text: "A new Penalty Charge Notice microservice, moving from the old system to the new one. A third-party AI service now reads the first email about each PCN and adds it to the system, ready for the team. Before, taking on more clients meant hiring more people. Now the same team handles more work than ever.",
+        text: "A new Penalty Charge Notice microservice, moving from the old system to the new one. A third-party AI service now reads the first email about each PCN and adds it to the system, ready for the team. Before, taking on more clients meant hiring more people. Now the same team handles more work.",
         note: "Three phases",
         months: { start: 1, end: 12, phases: 3 },
       },

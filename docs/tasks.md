@@ -425,6 +425,7 @@ Base branch: release/redesign
     - Owner, 2026-12-15: approved the ten extracts, the twelve case-study results and the five Claude numbers with how each was counted; the not-found Projects line "…and two from earlier on"; and five proofreading fixes (curly apostrophes, "MSTest", "used in", the marketing-site line, "plan limit"), with spec 6.1.2 rule 5 and the skills table to match.
     - Owner, 2026-12-15: signed off the look and the wording of every page, in both themes, at phone and desktop width; confirmed no page holds confidential employer information; checked the LinkedIn link by hand.
     - `claude.test.ts` now pins the text of each approved extract, in place of the test that no extract was approved. `npm outdated` lists only TypeScript (plan 3.5), so it exits 1. `npm audit` finds 0 vulnerabilities.
+    - Firefox cannot start on this PC, so the owner left it to CI: tests 1 to 6 and the console check run in Firefox only in the `e2e` job, which `release/**` requires. Owner, 2026-12-15: "than ever" dropped from the PCN line, to match spec 6.1.3.
     - Carried forward: `npm run e2e:live` (test 22, `playwright.live.config.ts`) runs in T22 after the deploy. It fails against the old site today, as expected.
 
 ## Phase 5 — Release

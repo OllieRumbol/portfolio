@@ -3,8 +3,9 @@ import { testimonials } from "@/content/testimonials";
 import { originalTestimonials } from "@/content/testimonials.original";
 
 // Test 18: the corrections that the owner approved on 2026-11-11, and the curly
-// apostrophes approved on 2026-12-15, from the table in spec section 6.1.2, rule 5. No other word of a testimonial may change. "count" is how many
-// times the original has the words, so a correction cannot match by chance.
+// apostrophes approved on 2026-12-15, from the table in spec section 6.1.2, rule 5. No
+// other word of a testimonial may change. "count" is how many times the original has the
+// words, so a correction cannot match by chance.
 const corrections: Record<
   string,
   { asWritten: string; correction: string; count: number }[]
