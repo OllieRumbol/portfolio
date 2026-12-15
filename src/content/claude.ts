@@ -72,7 +72,7 @@ export const claudeHead = {
     { term: "Setup started", detail: "14 October 2026" },
     { term: "Changes since", detail: "31" },
     { term: "Retrospectives", detail: "7, across 5 projects" },
-    { term: "Last updated", detail: "9 December 2026" },
+    { term: "Last updated", detail: "15 December 2026" },
   ],
 };
 
