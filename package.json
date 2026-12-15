@@ -14,7 +14,8 @@
     "test": "vitest run",
     "e2e": "playwright test --project=chromium --project=firefox --project=webkit",
     "lighthouse": "lhci collect && lhci assert",
-    "release-check": "playwright test --project=release"
+    "release-check": "playwright test --project=release",
+    "e2e:live": "playwright test --config playwright.live.config.ts"
   },
   "engines": {
     "node": ">=26"
