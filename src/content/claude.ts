@@ -56,7 +56,8 @@ export const claudeTeaser: ClaudeTeaserContent = {
 
 // The Claude page. Each fact about the setup was checked against the owner's setup
 // repository on 2026-12-08, and counted again with the results on 2026-12-09: its git
-// history, settings.json and the files themselves.
+// history, settings.json and the files themselves. The counts that the portfolio
+// retrospective changed were counted again on 2026-12-16.
 
 // The top of the page: a reader who stops here understands the approach (spec section
 // 6.1.6, item 1). The summary is under 100 words (spec section 6.2). Its counts are the
@@ -66,13 +67,13 @@ export const claudeHead = {
   summary:
     "Claude Code writes the code. I decide what it builds, how it builds it, and when it is done. Every project goes through the same six steps, and nothing starts until I approve the step before it. On my last project, that meant 23 tasks, 35 pull requests and 182 review findings, every one recorded with its outcome. After each project, what went wrong becomes a change to the setup.",
   // The setup repository's first commit, the commits after it, and the retrospective commits,
-  // counted again on 2026-12-09. The Picktime retrospective is two commits on one day.
+  // counted again on 2026-12-16. The Picktime retrospective is two commits on one day.
   // "Last updated" changes only when the Claude content changes (spec section 6.1.6, item 4).
   facts: [
     { term: "Setup started", detail: "14 October 2026" },
-    { term: "Changes since", detail: "31" },
-    { term: "Retrospectives", detail: "7, across 5 projects" },
-    { term: "Last updated", detail: "15 December 2026" },
+    { term: "Changes since", detail: "32" },
+    { term: "Retrospectives", detail: "8, across 6 projects" },
+    { term: "Last updated", detail: "16 December 2026" },
   ],
 };
 
@@ -133,11 +134,11 @@ export const setupIntro = {
 export const setupParts: SetupPart[] = [
   {
     title: "Global instructions",
-    meta: "CLAUDE.md, 272 lines",
+    meta: "CLAUDE.md, 275 lines",
     decision:
       "One short file of standards. Anything for one technology moves out to its own rule.",
     reason:
-      "It is read at the start of every session, so every line has to earn its place. It started at 334 lines and is 272 today, after a trim that moved detail out without losing a rule.",
+      "It is read at the start of every session, so every line has to earn its place. It started at 334 lines and is 275 today, after a trim that moved detail out without losing a rule.",
     drawing: "trim",
     extract: {
       text: "Do not write production code for non-trivial work until the requirements, design and tasks are reviewed and approved.",
@@ -161,7 +162,7 @@ export const setupParts: SetupPart[] = [
   },
   {
     title: "Rules for each technology",
-    meta: "3 rules, 528 lines",
+    meta: "3 rules, 534 lines",
     decision: "A rule loads only when Claude works on the files it covers.",
     reason:
       "The C# standards stay out of the way while I work on a React page, and the reverse. Choose a file to see which rule loads.",
@@ -216,7 +217,7 @@ export const setupParts: SetupPart[] = [
     decision:
       "Each task starts in a clean session, and a long session is compacted early.",
     reason:
-      "Every call re-reads the whole conversation, so a session that carries earlier tasks uses up my plan limit much faster. The report after each task reminds me to clear the session once it is merged.",
+      "Every call re-reads the whole conversation. The task’s state is in the task list and the pull request, so nothing is lost when I clear it. The report after each task reminds me to clear the session once it is merged.",
     drawing: "meter",
     extract: {
       text: "Every call re-reads the whole conversation",
@@ -305,7 +306,7 @@ export const setupDrawings = {
   // CLAUDE.md's length at the first commit and today.
   trim: [
     { when: "14 October", lines: 334 },
-    { when: "Today", lines: 272 },
+    { when: "Today", lines: 275 },
   ],
   // Each rule names the files it loads for: react.md loads for package.json too.
   rules: {
@@ -385,6 +386,7 @@ export const setupDrawings = {
     { project: "JWT Validator site, phases 1 to 3", when: "28 Oct to 4 Nov" },
     { project: "Draughts Game Function", when: "13 Nov" },
     { project: "Draughts Game web app", when: "28 Nov" },
+    { project: "Portfolio", when: "16 Dec" },
   ],
   // enabledPlugins in settings.json.
   plugins: [
