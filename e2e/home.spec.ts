@@ -154,6 +154,52 @@ test.describe("the arrow", () => {
     await expect.poll(() => flights(page)).toContain("running");
   });
 
+  // Spec section 6.5, item 5: on a phone the flight stays below "Oliver". The flight is
+  // held at each step while it is visible, and the arrow's top is checked against the
+  // foot of the letters, their baseline.
+  for (const width of [360, 412, 640]) {
+    test(`at ${width} px, the arrow never crosses "Oliver" as it flies in`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+      await expect.poll(() => flights(page)).toContain("running");
+
+      const gaps = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const drawn = document.querySelector("h1 span[aria-hidden]")!;
+        const probe = document.createElement("span");
+        probe.style.cssText =
+          "display:inline-block;width:0;height:0;vertical-align:baseline";
+        drawn.insertBefore(probe, drawn.firstChild!.nextSibling);
+        const foot = probe.getBoundingClientRect().top;
+        probe.remove();
+
+        const flight = document
+          .getAnimations()
+          .find(
+            (animation) =>
+              animation instanceof CSSAnimation &&
+              animation.animationName.includes("flight"),
+          )!;
+        const arrow = document.querySelector("h1 svg > g > g:last-child")!;
+        const duration = flight.effect!.getTiming().duration as number;
+        const delay = flight.effect!.getTiming().delay ?? 0;
+        flight.pause();
+
+        // From when it shows (8 %) until it lands (30 %).
+        const result: number[] = [];
+        for (let step = 0.08; step <= 0.3; step += 0.02) {
+          flight.currentTime = delay + duration * step;
+          result.push(arrow.getBoundingClientRect().top - foot);
+        }
+        return result;
+      });
+
+      expect(Math.min(...gaps)).toBeGreaterThan(0);
+    });
+  }
+
   test("does not fly again when the pointer passes beside the name", async ({
     page,
   }) => {

@@ -52,6 +52,49 @@
   .arrow {
     transform: translate(150px, 150px) rotate(-38deg) scale(1.5);
   }
+
+  /* The flight starts a quarter of the way out, below "Oliver", so the arrow never
+     crosses the letters. The owner chose this on 2027-01-02. */
+  .target[data-play="playing"] .arrow > g {
+    animation-name: short-flight;
+  }
+}
+
+/* The flight in BullseyeTarget.module.css, from 30 units out, not 120. */
+@keyframes short-flight {
+  0% {
+    transform: translateX(30px);
+    opacity: 0;
+  }
+
+  8% {
+    opacity: 1;
+  }
+
+  30% {
+    transform: translateX(0) rotate(0deg);
+  }
+
+  42% {
+    transform: translateX(0) rotate(5deg);
+  }
+
+  54% {
+    transform: translateX(0) rotate(-3.5deg);
+  }
+
+  66% {
+    transform: translateX(0) rotate(2deg);
+  }
+
+  78% {
+    transform: translateX(0) rotate(-1deg);
+  }
+
+  100% {
+    transform: translateX(0) rotate(0deg);
+    opacity: 1;
+  }
 }
 
 /* Read by screen readers, not shown. It is left out of a selection, so copying the title
