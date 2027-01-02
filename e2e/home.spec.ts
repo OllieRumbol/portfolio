@@ -42,11 +42,17 @@ async function centres(page: Page) {
       y: dot.top + dot.height / 2,
     };
 
-    // The arrow's tip is at 0,0 in the arrow's own drawing.
+    // The arrow's tip is at 0,0 in the arrow's own drawing, and its tail at 66,0.
     const point = letter.querySelector("svg path") as SVGGraphicsElement;
     const tip = new DOMPoint(0, 0).matrixTransform(point.getScreenCTM()!);
+    const tail = new DOMPoint(66, 0).matrixTransform(point.getScreenCTM()!);
 
-    return { letterCentre, dotCentre, tip: { x: tip.x, y: tip.y } };
+    return {
+      letterCentre,
+      dotCentre,
+      tip: { x: tip.x, y: tip.y },
+      tail: { x: tail.x, y: tail.y },
+    };
   });
 }
 
@@ -58,19 +64,22 @@ test.describe("the title", () => {
   test.use({ reducedMotion: "reduce" });
 
   for (const width of [360, 375, 900, 1280, 1600]) {
-    test(`at ${width} px, the target sits on the centre of the "o", and the arrow lands in it`, async ({
+    test(`at ${width} px, the target sits on the centre of the "o", and the arrow lands in it from above-right`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("");
 
-      const { letterCentre, dotCentre, tip } = await centres(page);
+      const { letterCentre, dotCentre, tip, tail } = await centres(page);
 
       // Chromium puts the letter's baseline on a whole pixel. With the name at 90 px on a
-      // 360 px phone, that moves the "o" up to 1.5 px from the place the em sizes give. The
+      // 360 px phone, that moves the "o" about 1.6 px from the place the em sizes give. The
       // target's dot is about 10 px across there, so 2 px cannot be seen.
       expect(distance(dotCentre, letterCentre)).toBeLessThan(2);
       expect(distance(tip, dotCentre)).toBeLessThan(1);
+      // Spec section 6.5, item 5: on a phone as on desktop, the arrow comes from above-right.
+      expect(tail.x).toBeGreaterThan(tip.x);
+      expect(tail.y).toBeLessThan(tip.y);
     });
   }
 
