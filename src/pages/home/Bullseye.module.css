@@ -1,6 +1,7 @@
-/* From .hero3 .name and .bull in docs/design/mockups/d-modern-v3.html. */
+/* From .hero3 .name and .bull in docs/design/mockups/d-modern-v3.html, with the space and
+   the target's size from option F in docs/design/mockups/hero-phone-options.html. */
 .name {
-  margin: 28px auto;
+  margin: 0.4em auto 0.55em;
   font-size: clamp(3.3rem, 13vw, 10.5rem);
   font-weight: 600;
   letter-spacing: -0.06em;
@@ -10,6 +11,9 @@
 .letter {
   position: relative;
   display: inline-block;
+  /* The target's place below is measured from the top of this box, at this line height.
+     The phone's taller lines must not move it. */
+  line-height: 0.92;
 }
 
 /* The centre of the target sits on the centre of the "o", as Geist 600 draws it: 0.300 em
@@ -20,10 +24,34 @@
   position: absolute;
   left: 0.3em;
   top: 0.545em;
-  width: 3em;
-  height: 3em;
+  width: 2.2em;
+  height: 2.2em;
   transform: translate(-50%, -50%);
   pointer-events: none;
+}
+
+/* On a phone the name is on two lines, as large as the narrowest screen allows. The arrow
+   is a fifth shorter, so its flights fit between "Oliver" and "Bourne". This transform
+   takes the place of the centre landing in BullseyeTarget.tsx, at scale 1.5, not 1.9. */
+@media (max-width: 640px) {
+  .name {
+    margin: 20px auto 0.55em;
+    font-size: min(25vw, 8.5rem);
+    line-height: 1.02;
+  }
+
+  .surname {
+    display: block;
+  }
+
+  .target {
+    width: 2.3em;
+    height: 2.3em;
+  }
+
+  .arrow {
+    transform: translate(150px, 150px) rotate(-38deg) scale(1.5);
+  }
 }
 
 /* Read by screen readers, not shown. It is left out of a selection, so copying the title

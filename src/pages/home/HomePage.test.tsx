@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import HomePage from "@/pages/home/HomePage";
@@ -25,6 +25,28 @@ describe("HomePage", () => {
     expect(
       await screen.findByRole("heading", { level: 1, name: "Oliver Bourne" }),
     ).toBeInTheDocument();
+  });
+
+  // Spec sections 6.1.1 and 6.5, item 5: option F, which the owner chose on 2027-01-02.
+  it("shows the name, the first sentence, the actions and then the rest, with no job title", async () => {
+    const Stub = createRoutesStub([{ path: "/", Component: HomePage }]);
+    render(<Stub />);
+    await screen.findByRole("heading", { level: 1, name: "Oliver Bourne" });
+
+    const introduction = screen.getByRole("main").querySelector("header")!;
+    const order = [
+      within(introduction).getByRole("heading", { level: 1 }),
+      within(introduction).getByText(/^I build business systems/),
+      within(introduction).getByRole("link", { name: "GitHub" }),
+      within(introduction).getByText(/^I work across the full stack/),
+    ];
+    const positions = order.map((element) =>
+      [...introduction.querySelectorAll("*")].indexOf(element),
+    );
+
+    expect(positions).toEqual([...positions].sort((a, b) => a - b));
+    expect(positions).not.toContain(-1);
+    expect(introduction).not.toHaveTextContent("Full Stack Developer");
   });
 
   // Spec section 6.5, item 5: the order the owner agreed on 2026-11-12.
