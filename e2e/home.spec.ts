@@ -115,6 +115,26 @@ test.describe("the title", () => {
     });
   }
 
+  // The owner, 2027-01-02: a tablet's one-line name is not much smaller than the phone's
+  // two-line name, and it grows with the screen from there.
+  test("from 641 px, the name is at least 96 px and grows with the screen", async ({
+    page,
+  }) => {
+    const sizes: number[] = [];
+    for (const width of [641, 700, 800, 1024, 1280, 1600]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+      sizes.push(
+        await page
+          .getByRole("heading", { level: 1 })
+          .evaluate((title) => parseFloat(getComputedStyle(title).fontSize)),
+      );
+    }
+
+    expect(sizes[0]).toBeGreaterThanOrEqual(96);
+    expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+  });
+
   test("reads as the name", async ({ page }) => {
     await page.goto("");
 

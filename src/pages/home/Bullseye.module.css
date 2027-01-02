@@ -2,7 +2,9 @@
    the target's size from option F in docs/design/mockups/hero-phone-options.html. */
 .name {
   margin: 0.4em auto 0.55em;
-  font-size: clamp(3.3rem, 13vw, 10.5rem);
+  /* 15vw, not the mock-up's 13vw, so a tablet's one-line name is not much smaller than a
+     phone's two-line name (owner, 2027-01-02). */
+  font-size: clamp(3.3rem, 15vw, 10.5rem);
   font-weight: 600;
   letter-spacing: -0.06em;
   line-height: 0.92;
