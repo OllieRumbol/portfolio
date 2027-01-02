@@ -1,7 +1,7 @@
 /* From .hero3 .name and .bull in docs/design/mockups/d-modern-v3.html, with the space and
    the target's size from option F in docs/design/mockups/hero-phone-options.html. */
 .name {
-  margin: 0.4em auto 0.55em;
+  margin: 0.25em auto 0.55em;
   /* 15vw, not the mock-up's 13vw, so a tablet's one-line name is not much smaller than a
      phone's two-line name (owner, 2027-01-02). */
   font-size: clamp(3.3rem, 15vw, 10.5rem);

@@ -1,7 +1,9 @@
 /* From option F in docs/design/mockups/hero-phone-options.html: the name, the first
    sentence, the contact actions, then the rest of the summary in smaller text. */
 .hero {
-  padding-top: clamp(64px, 10vw, 128px);
+  /* 80 px at most, not the mock-up's first 128 px, so the whole introduction fits on a
+     1280 x 720 laptop screen (owner, 2027-01-02). */
+  padding-top: clamp(64px, 6vw, 80px);
   overflow-x: clip;
   text-align: center;
 }
