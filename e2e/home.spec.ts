@@ -300,6 +300,30 @@ for (const [width, height] of [
   });
 }
 
+// The owner, 2027-01-02: the target's outer ring ends well above the first sentence.
+for (const width of [360, 412, 768, 1024, 1456]) {
+  test(`at ${width} px, the outer ring ends at least 20 px above the first sentence`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("");
+
+    const gap = await page.evaluate(() => {
+      const rings = [...document.querySelectorAll("h1 svg circle")].map(
+        (circle) => circle.getBoundingClientRect(),
+      );
+      const outerRing = rings.reduce((largest, ring) =>
+        ring.height > largest.height ? ring : largest,
+      );
+      const sentence = document.createRange();
+      sentence.selectNodeContents(document.querySelector("main > header > p")!);
+      return sentence.getClientRects()[0].top - outerRing.bottom;
+    });
+
+    expect(gap).toBeGreaterThanOrEqual(20);
+  });
+}
+
 // The owner, 2027-01-02: on the narrowest phones the two contact buttons stay side by side,
 // as at every other width, with their text inside them. The footer lists its links apart.
 for (const address of ["", "projects/", "claude/"]) {
