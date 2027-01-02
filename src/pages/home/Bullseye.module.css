@@ -1,7 +1,9 @@
 /* From .hero3 .name and .bull in docs/design/mockups/d-modern-v3.html, with the space and
    the target's size from option F in docs/design/mockups/hero-phone-options.html. */
 .name {
-  margin: 0.4em auto 0.55em;
+  /* 16 px more below the name than the mock-up's first 0.55em, so the outer ring ends well
+     above the first sentence (owner, 2027-01-02). */
+  margin: 0.25em auto calc(0.55em + 16px);
   /* 15vw, not the mock-up's 13vw, so a tablet's one-line name is not much smaller than a
      phone's two-line name (owner, 2027-01-02). */
   font-size: clamp(3.3rem, 15vw, 10.5rem);
@@ -37,7 +39,7 @@
    takes the place of the centre landing in BullseyeTarget.tsx, at scale 1.5, not 1.9. */
 @media (max-width: 640px) {
   .name {
-    margin: 20px auto 0.55em;
+    margin: 20px auto calc(0.55em + 16px);
     font-size: min(25vw, 8.5rem);
     line-height: 1.02;
   }

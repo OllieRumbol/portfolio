@@ -274,6 +274,56 @@ test.describe("on a phone at 375 px (spec section 6.2)", () => {
   });
 });
 
+// The owner, 2027-01-02: on a laptop the whole introduction fits on the first screen, and the
+// target's rings stay below the top bar.
+for (const [width, height] of [
+  [1280, 720],
+  [1456, 732],
+]) {
+  test(`at ${width} x ${height}, the whole introduction is on the first screen`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto("");
+
+    const layout = await page.evaluate(() => ({
+      barBottom: document.querySelector("body header")!.getBoundingClientRect()
+        .bottom,
+      ringsTop: document.querySelector("h1 svg")!.getBoundingClientRect().top,
+      introductionBottom: document
+        .querySelector("main > header > p:last-of-type")!
+        .getBoundingClientRect().bottom,
+    }));
+
+    expect(layout.introductionBottom).toBeLessThanOrEqual(height);
+    expect(layout.ringsTop).toBeGreaterThan(layout.barBottom);
+  });
+}
+
+// The owner, 2027-01-02: the target's outer ring ends well above the first sentence.
+for (const width of [360, 412, 768, 1024, 1456]) {
+  test(`at ${width} px, the outer ring ends at least 20 px above the first sentence`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("");
+
+    const gap = await page.evaluate(() => {
+      const rings = [...document.querySelectorAll("h1 svg circle")].map(
+        (circle) => circle.getBoundingClientRect(),
+      );
+      const outerRing = rings.reduce((largest, ring) =>
+        ring.height > largest.height ? ring : largest,
+      );
+      const sentence = document.createRange();
+      sentence.selectNodeContents(document.querySelector("main > header > p")!);
+      return sentence.getClientRects()[0].top - outerRing.bottom;
+    });
+
+    expect(gap).toBeGreaterThanOrEqual(20);
+  });
+}
+
 // The owner, 2027-01-02: on the narrowest phones the two contact buttons stay side by side,
 // as at every other width, with their text inside them. The footer lists its links apart.
 for (const address of ["", "projects/", "claude/"]) {
