@@ -17,6 +17,8 @@ type BullseyeTargetProps = {
   shot: number;
   landing?: keyof typeof landings;
   className?: string;
+  // A class for the landed arrow, so a page can set its own landing in CSS.
+  arrowClassName?: string;
 };
 
 // A target of three rings, and an arrow that lands in it. From the title in
@@ -26,6 +28,7 @@ export function BullseyeTarget({
   shot,
   landing = "centre",
   className = "",
+  arrowClassName,
 }: BullseyeTargetProps) {
   return (
     <svg
@@ -59,7 +62,7 @@ export function BullseyeTarget({
           />
           <circle className={styles.centre} cx="150" cy="150" r="7" />
         </g>
-        <g transform={landings[landing]}>
+        <g transform={landings[landing]} className={arrowClassName}>
           <g className={styles.flight}>
             <line className={styles.shaft} x1="8" y1="0" x2="66" y2="0" />
             <path className={styles.point} d="M0 0 L11 -4.2 L9 0 L11 4.2 Z" />

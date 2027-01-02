@@ -28,6 +28,14 @@
   color: var(--on-green);
 }
 
+/* Below 375 px the two buttons do not fit side by side with 20 px padding. The owner chose
+   less padding over a stack, so they stay side by side, as at every other width (2027-01-02). */
+@media (max-width: 374px) {
+  .button {
+    padding: 0 15px;
+  }
+}
+
 .button:hover {
   filter: brightness(1.05);
 }

@@ -10,9 +10,8 @@ import { blockMonths, monthOf } from "../src/lib/months.ts";
 async function centres(page: Page) {
   return page.evaluate(async () => {
     await document.fonts.ready;
-    const letter = document.querySelector(
-      "h1 span[aria-hidden] span",
-    ) as HTMLElement;
+    const letter = document.querySelector("h1 svg")!
+      .parentElement as HTMLElement;
     const style = getComputedStyle(letter);
     const size = parseFloat(style.fontSize);
     const pen = document.createElement("canvas").getContext("2d")!;
@@ -43,11 +42,17 @@ async function centres(page: Page) {
       y: dot.top + dot.height / 2,
     };
 
-    // The arrow's tip is at 0,0 in the arrow's own drawing.
+    // The arrow's tip is at 0,0 in the arrow's own drawing, and its tail at 66,0.
     const point = letter.querySelector("svg path") as SVGGraphicsElement;
     const tip = new DOMPoint(0, 0).matrixTransform(point.getScreenCTM()!);
+    const tail = new DOMPoint(66, 0).matrixTransform(point.getScreenCTM()!);
 
-    return { letterCentre, dotCentre, tip: { x: tip.x, y: tip.y } };
+    return {
+      letterCentre,
+      dotCentre,
+      tip: { x: tip.x, y: tip.y },
+      tail: { x: tail.x, y: tail.y },
+    };
   });
 }
 
@@ -59,18 +64,76 @@ test.describe("the title", () => {
   test.use({ reducedMotion: "reduce" });
 
   for (const width of [360, 375, 900, 1280, 1600]) {
-    test(`at ${width} px, the target sits on the centre of the "o", and the arrow lands in it`, async ({
+    test(`at ${width} px, the target sits on the centre of the "o", and the arrow lands in it from above-right`, async ({
       page,
     }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.goto("");
 
-      const { letterCentre, dotCentre, tip } = await centres(page);
+      const { letterCentre, dotCentre, tip, tail } = await centres(page);
 
-      expect(distance(dotCentre, letterCentre)).toBeLessThan(1);
+      // Chromium puts the letter's baseline on a whole pixel. With the name at 90 px on a
+      // 360 px phone, that moves the "o" about 1.6 px from the place the em sizes give. The
+      // target's dot is about 10 px across there, so 2 px cannot be seen.
+      expect(distance(dotCentre, letterCentre)).toBeLessThan(2);
       expect(distance(tip, dotCentre)).toBeLessThan(1);
+      // Spec section 6.5, item 5: on a phone as on desktop, the arrow comes from above-right.
+      expect(tail.x).toBeGreaterThan(tip.x);
+      expect(tail.y).toBeLessThan(tip.y);
     });
   }
+
+  // Spec section 6.5, item 5: on a phone "Oliver" and "Bourne" are on two lines.
+  for (const [width, lines] of [
+    [360, 2],
+    [640, 2],
+    [641, 1],
+    [1280, 1],
+  ] as const) {
+    test(`at ${width} px, the name is on ${lines} line(s)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+
+      // The first and last letters of the drawn name are on the same line, or not.
+      const sameLine = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const drawn = document.querySelector("h1 span[aria-hidden]")!;
+        const letters = document.createTreeWalker(drawn, NodeFilter.SHOW_TEXT);
+        const texts: Text[] = [];
+        while (letters.nextNode()) texts.push(letters.currentNode as Text);
+        const topOf = (text: Text) => {
+          const range = document.createRange();
+          range.selectNodeContents(text);
+          return range.getBoundingClientRect().top;
+        };
+        return Math.abs(topOf(texts[0]) - topOf(texts.at(-1)!)) < 1;
+      });
+
+      expect(sameLine ? 1 : 2).toBe(lines);
+    });
+  }
+
+  // The owner, 2027-01-02: a tablet's one-line name is not much smaller than the phone's
+  // two-line name, and it grows with the screen from there.
+  test("from 641 px, the name is at least 96 px and grows with the screen", async ({
+    page,
+  }) => {
+    const sizes: number[] = [];
+    for (const width of [641, 700, 800, 1024, 1280, 1600]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+      sizes.push(
+        await page
+          .getByRole("heading", { level: 1 })
+          .evaluate((title) => parseFloat(getComputedStyle(title).fontSize)),
+      );
+    }
+
+    expect(sizes[0]).toBeGreaterThanOrEqual(96);
+    expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+  });
 
   test("reads as the name", async ({ page }) => {
     await page.goto("");
@@ -111,6 +174,52 @@ test.describe("the arrow", () => {
     await expect.poll(() => flights(page)).toContain("running");
   });
 
+  // Spec section 6.5, item 5: on a phone the flight stays below "Oliver". The flight is
+  // held at each step while it is visible, and the arrow's top is checked against the
+  // foot of the letters, their baseline.
+  for (const width of [360, 412, 640]) {
+    test(`at ${width} px, the arrow never crosses "Oliver" as it flies in`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("");
+      await expect.poll(() => flights(page)).toContain("running");
+
+      const gaps = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const drawn = document.querySelector("h1 span[aria-hidden]")!;
+        const probe = document.createElement("span");
+        probe.style.cssText =
+          "display:inline-block;width:0;height:0;vertical-align:baseline";
+        drawn.insertBefore(probe, drawn.firstChild!.nextSibling);
+        const foot = probe.getBoundingClientRect().top;
+        probe.remove();
+
+        const flight = document
+          .getAnimations()
+          .find(
+            (animation) =>
+              animation instanceof CSSAnimation &&
+              animation.animationName.includes("flight"),
+          )!;
+        const arrow = document.querySelector("h1 svg > g > g:last-child")!;
+        const duration = flight.effect!.getTiming().duration as number;
+        const delay = flight.effect!.getTiming().delay ?? 0;
+        flight.pause();
+
+        // From when it shows (8 %) until it lands (30 %).
+        const result: number[] = [];
+        for (let step = 0.08; step <= 0.3; step += 0.02) {
+          flight.currentTime = delay + duration * step;
+          result.push(arrow.getBoundingClientRect().top - foot);
+        }
+        return result;
+      });
+
+      expect(Math.min(...gaps)).toBeGreaterThan(0);
+    });
+  }
+
   test("does not fly again when the pointer passes beside the name", async ({
     page,
   }) => {
@@ -137,15 +246,12 @@ test.describe("the arrow", () => {
 test.describe("on a phone at 375 px (spec section 6.2)", () => {
   test.use({ viewport: { width: 375, height: 812 } });
 
-  test("the job title, the summary, GitHub and LinkedIn are visible with no sideways scroll", async ({
+  test("the summary, GitHub and LinkedIn are visible with no sideways scroll", async ({
     page,
   }) => {
     await page.goto("");
     const introduction = page.locator("main header");
 
-    await expect(
-      introduction.getByText("Full Stack Developer at Logistics UK"),
-    ).toBeVisible();
     await expect(
       introduction.getByText(/^I build business systems/),
     ).toBeVisible();
@@ -167,6 +273,46 @@ test.describe("on a phone at 375 px (spec section 6.2)", () => {
     expect(scrollsSideways).toBe(false);
   });
 });
+
+// The owner, 2027-01-02: on the narrowest phones the two contact buttons stay side by side,
+// as at every other width, with their text inside them. The footer lists its links apart.
+for (const address of ["", "projects/", "claude/"]) {
+  for (const width of [360, 374]) {
+    test(`at ${width} px on "/${address}", each pair of contact buttons is on one line`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(address);
+
+      const pairs = await page.evaluate((label) => {
+        const primaries = [...document.querySelectorAll("main a")].filter(
+          (link) => link.textContent.trim() === label,
+        );
+        return primaries.map((primary) => {
+          const buttons = [...primary.parentElement!.children];
+          return {
+            count: buttons.length,
+            tops: buttons.map((button) => button.getBoundingClientRect().top),
+            rightEdge: Math.max(
+              ...buttons.map((button) => button.getBoundingClientRect().right),
+            ),
+            textFits: buttons.every(
+              (button) => button.scrollWidth <= button.clientWidth,
+            ),
+          };
+        });
+      }, contactLabel);
+
+      expect(pairs.length).toBeGreaterThan(0);
+      for (const pair of pairs) {
+        expect(pair.count).toBe(2);
+        expect(Math.abs(pair.tops[0] - pair.tops[1])).toBeLessThan(1);
+        expect(pair.rightEdge).toBeLessThanOrEqual(width);
+        expect(pair.textFits).toBe(true);
+      }
+    });
+  }
+}
 
 test.describe("the career strip", () => {
   test.use({ viewport: { width: 1280, height: 900 } });

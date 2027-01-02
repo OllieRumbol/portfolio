@@ -139,17 +139,36 @@ test.describe("each page's shared parts match its mock-up (test 12)", () => {
   }
 });
 
-// T10: the home page title and the career strip.
-test("the home page's title and career strip match d-modern-v3.html (test 12)", async ({
+// The home page introduction, option F, which the owner chose on 2027-01-02 (spec section
+// 6.5, item 5).
+test("the home page's introduction matches option F in hero-phone-options.html (test 12)", async ({
+  page,
+}) => {
+  const introductionParts: Part[] = [
+    { measure: "title size", name: "Name", mockup: ".name", page: "h1" },
+    {
+      measure: "title size",
+      name: "First sentence",
+      mockup: ".lede",
+      page: "main header > p",
+    },
+  ];
+
+  const differences = await differencesFromMockup(
+    page,
+    "",
+    mockupAddress("hero-phone-options.html?option=f&theme=dark"),
+    introductionParts,
+  );
+
+  expect(differences).toEqual([]);
+});
+
+// T10: the career strip. The title's parts are in option F, above.
+test("the home page's career strip matches d-modern-v3.html (test 12)", async ({
   page,
 }) => {
   const homeParts: Part[] = [
-    {
-      measure: "title size",
-      name: "Name",
-      mockup: ".hero3 .name",
-      page: "h1",
-    },
     {
       measure: "title size",
       name: "Experience, drawn to scale",

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home page introduction on phones: options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens, top bar, chip, buttons and title copied from title-summary-options.html. */
+  :root {
+    --bg: #f4f6f3; --surface: #ffffff; --line: #e2e6e1; --ink: #0c1410; --muted: #5a665f;
+    --green: #15803d; --green-soft: #e3f3e8; --on-green: #ffffff; --glow: rgba(21, 128, 61, 0.14);
+  }
+  :root[data-theme="dark"] {
+    --bg: #090c0a; --surface: #111512; --line: #232a25; --ink: #eef3ef; --muted: #98a59d;
+    --green: #4ade80; --green-soft: #12301f; --on-green: #06240f; --glow: rgba(74, 222, 128, 0.12);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    background-image: radial-gradient(900px 480px at 85% -120px, var(--glow), transparent 70%);
+    background-repeat: no-repeat;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1136px; margin: 0 auto; padding: 0 20px; }
+
+  /* ---- The review page around the frames ---- */
+  .review header { padding: 48px 0 8px; }
+  .review h1 { font-size: clamp(2rem, 4vw, 2.8rem); letter-spacing: -0.04em; line-height: 1.05; margin: 0 0 12px; }
+  .review header p { color: var(--muted); max-width: 72ch; margin: 0 0 8px; }
+  .option { padding: 48px 20px 8px; border-top: 1px solid var(--line); margin-top: 40px; }
+  .option h2 { font-size: 1.4rem; letter-spacing: -0.02em; margin: 0 0 4px; }
+  .option > p, .option li { color: var(--muted); max-width: 76ch; }
+  .option > p { margin: 0 0 8px; }
+  .option ul { margin: 0 0 20px; padding-left: 20px; }
+  .label { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin: 0 0 6px; }
+  .phones { display: flex; flex-wrap: wrap; gap: 24px; margin-bottom: 24px; align-items: flex-start; }
+  .phones iframe { box-sizing: content-box; border: 1px solid var(--line); border-radius: 14px; display: block; }
+  .desktop { width: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; }
+  .desktop iframe { width: 1280px; height: 800px; border: 0; display: block; transform-origin: 0 0; }
+
+  /* ---- One introduction, as it would be built ---- */
+  .bar { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); }
+  nav { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-right: auto; }
+  .mark { width: 26px; height: 26px; border-radius: 8px; background: var(--green); color: var(--on-green); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+  .links { display: flex; gap: 24px; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .burger { display: none; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; white-space: nowrap;
+    height: 46px; padding: 0 20px; border-radius: 12px;
+    font-weight: 600; font-size: 0.97rem; text-decoration: none;
+    border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+  }
+  .button.primary { background: var(--green); border-color: var(--green); color: var(--on-green); }
+  nav .button { height: 38px; padding: 0 14px; font-size: 0.9rem; border-radius: 10px; }
+  @media (max-width: 640px) { .links, nav .button { display: none; } .burger { display: block; } }
+
+  .chip {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 12px 6px 10px; border-radius: 14px; line-height: 1.35;
+    font-size: 0.875rem; font-weight: 500; color: var(--muted);
+    background: var(--surface); border: 1px solid var(--line);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px var(--green-soft); }
+  .hero { text-align: center; padding-top: clamp(48px, 8vw, 104px); overflow-x: clip; }
+  .name { font-size: clamp(3.3rem, 13vw, 10.5rem); font-weight: 600; line-height: 0.92; letter-spacing: -0.06em; margin: 28px auto; }
+  .lede { font-size: clamp(1.1rem, 2vw, 1.45rem); line-height: 1.4; color: var(--muted); max-width: 40ch; margin: 0 auto; }
+  .more { max-width: 56ch; margin: 18px auto 0; color: var(--muted); }
+  .more a { color: var(--ink); text-underline-offset: 3px; }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+  .invite { margin: 72px 0 0; padding-bottom: 24px; font-weight: 600; text-align: center; }
+  .card { height: 260px; border: 1px solid var(--line); border-radius: 28px; background: var(--surface); }
+
+  /* The target and arrow, from d-modern-v3.html. */
+  .bull { position: relative; display: inline-block; }
+  .bull svg { position: absolute; left: 50%; top: 59%; width: 3em; height: 3em; transform: translate(-50%, -50%); overflow: visible; pointer-events: none; }
+  .bull .ring { fill: none; stroke: var(--green); stroke-width: 2; }
+  .bull .centre { fill: var(--green); }
+  .bull .shaft { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+  .bull .point { fill: var(--ink); }
+  .bull .vane { fill: var(--green); stroke: var(--bg); stroke-width: 0.6; }
+
+  /* The surname sits on its own line only where an option says so. */
+  .first, .last { display: inline; }
+
+  /* ---- Option A: one line, larger, and the buttons straight after the first sentence ---- */
+  .opt-a .lede { color: var(--ink); }
+  .opt-a .actions { margin-top: 28px; }
+  .opt-a .more { margin-top: 44px; font-size: 0.95rem; }
+  @media (max-width: 640px) {
+    .opt-a .name { font-size: calc((100vw - 40px) / 6.1); margin: 40px auto 0.75em; }
+    .opt-a .bull svg { width: 2.4em; height: 2.4em; }
+    .opt-a .lede { font-size: 1.2rem; max-width: 26ch; }
+    .opt-a .more { max-width: 36ch; }
+  }
+
+  /* ---- Option B: the name on two lines on a phone ---- */
+  @media (max-width: 640px) {
+    .opt-b .hero { padding-top: 40px; }
+    .opt-b .last { display: block; }
+    .opt-b .bull .flight { transform: translate(150px, 150px) rotate(38deg) scale(1.9); }
+    .opt-b .name { font-size: min(25vw, 8.5rem); line-height: 0.86; margin: 36px auto 0.6em; }
+    .opt-b .bull svg { width: 2.3em; height: 2.3em; }
+    .opt-b .lede { font-size: 1.2rem; max-width: 26ch; color: var(--ink); }
+    .opt-b .more { margin-top: 16px; font-size: 0.95rem; max-width: 36ch; }
+    .opt-b .actions { flex-direction: column; gap: 10px; margin-top: 28px; }
+    .opt-b .actions .button { width: 100%; }
+  }
+
+  /* ---- Option C: the introduction fills the first screen ---- */
+  .opt-c .hero {
+    display: flex; flex-direction: column; align-items: center;
+    min-height: calc(100svh - 65px); padding: clamp(32px, 5vw, 56px) 0 clamp(32px, 5vw, 56px);
+  }
+  .opt-c .stage { flex: 1; display: grid; place-items: center; width: 100%; }
+  .opt-c .name { font-size: clamp(3.3rem, 13.5vw, 11rem); margin: 0; }
+  .opt-c .bull svg { width: 2.4em; height: 2.4em; }
+  .opt-c .lede { color: var(--ink); }
+  .opt-c .actions { margin-top: 28px; }
+  .opt-c .below { max-width: 56ch; margin: 0 auto; padding-top: 8px; color: var(--muted); text-align: center; }
+  .opt-c .below a { color: var(--ink); text-underline-offset: 3px; }
+  .opt-c .invite { margin-top: 56px; }
+  @media (max-width: 640px) {
+    .opt-c .last { display: block; }
+    .opt-c .bull .flight { transform: translate(150px, 150px) rotate(38deg) scale(1.9); }
+    .opt-c .name { font-size: min(27vw, 9rem); line-height: 0.86; }
+    .opt-c .lede { font-size: 1.2rem; max-width: 26ch; }
+    .opt-c .below { max-width: 36ch; font-size: 0.95rem; }
+  }
+  /* ---- Option D: B's two-line name, A's order, and the job title as plain text ---- */
+  .job { margin: 0; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+  .opt-d .lede, .opt-e .lede { color: var(--ink); }
+  .opt-d .actions, .opt-e .actions { margin-top: 28px; }
+  .opt-d .more, .opt-e .more { margin-top: 44px; font-size: 0.95rem; }
+  .opt-d .name, .opt-e .name { margin: 0.4em auto 0.55em; }
+  .opt-d .bull svg, .opt-e .bull svg { width: 2.2em; height: 2.2em; }
+  @media (max-width: 640px) {
+    .opt-d .last, .opt-e .last { display: block; }
+    .opt-d .bull .flight, .opt-e .bull .flight { transform: translate(150px, 150px) rotate(38deg) scale(1.9); }
+    .opt-d .name, .opt-e .name { font-size: min(25vw, 8.5rem); line-height: 0.86; margin: 20px auto 0.6em; }
+    .opt-d .bull svg, .opt-e .bull svg { width: 2.3em; height: 2.3em; }
+    .opt-d .lede, .opt-e .lede { font-size: 1.2rem; max-width: 26ch; }
+    .opt-d .more, .opt-e .more { max-width: 36ch; }
+  }
+
+  /* ---- Option E: as D, with no job title ---- */
+  .opt-e .hero { padding-top: clamp(64px, 10vw, 128px); }
+  /* ---- Option F: E, with the arrow from above-right on the phone too ---- */
+  .opt-f .hero { padding-top: clamp(64px, 10vw, 128px); }
+  .opt-f .lede, .opt-g .lede { color: var(--ink); }
+  .opt-f .actions, .opt-g .actions { margin-top: 28px; }
+  .opt-f .more { margin-top: 44px; font-size: 0.95rem; }
+  .opt-f .name { font-size: clamp(3.3rem, 15vw, 10.5rem); margin: 0.4em auto 0.55em; }
+  .opt-f .bull svg { width: 2.2em; height: 2.2em; }
+  @media (max-width: 640px) {
+    .opt-f .last { display: block; }
+    /* A taller line and a shorter arrow keep the flights clear of "Oliver". */
+    .opt-f .name { font-size: min(25vw, 8.5rem); line-height: 1.02; margin: 20px auto 0.55em; }
+    .opt-f .bull svg { width: 2.3em; height: 2.3em; }
+    .opt-f .bull .flight { transform: translate(150px, 150px) rotate(-38deg) scale(1.5); }
+    .opt-f .lede { font-size: 1.2rem; max-width: 26ch; }
+    .opt-f .more { max-width: 36ch; }
+  }
+  @media (max-width: 374px) {
+    .opt-f .actions .button { padding: 0 15px; }
+  }
+
+  /* ---- Option G: the surname carries the page, set to the left ---- */
+  .opt-g .hero { text-align: left; padding-top: clamp(40px, 7vw, 96px); }
+  .opt-g .name { font-size: clamp(5rem, 27vw, 15rem); line-height: 0.86; margin: 0 0 0.6em; }
+  .opt-g .first { display: block; font-size: 0.34em; letter-spacing: -0.04em; line-height: 1; margin: 0 0 0.12em 0.06em; color: var(--muted); }
+  .opt-g .last { display: block; }
+  .opt-g .bull svg { width: 2.2em; height: 2.2em; }
+  .opt-g .lede { margin: 0; max-width: 30ch; }
+  .opt-g .actions { justify-content: flex-start; }
+  .opt-g .more { margin: 36px 0 0; max-width: 40ch; font-size: 0.95rem; }
+  .opt-g + .invite, .opt-g .invite { text-align: left; }
+  @media (min-width: 641px) {
+    /* The summary beside the first sentence, under the surname. */
+    .opt-g .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "name name" "lede more" "actions more"; column-gap: 56px; align-items: start; }
+    .opt-g .name { grid-area: name; }
+    .opt-g .lede { grid-area: lede; font-size: clamp(1.2rem, 2vw, 1.5rem); }
+    .opt-g .actions { grid-area: actions; }
+    .opt-g .more { grid-area: more; margin: 4px 0 0; padding-left: 24px; border-left: 2px solid var(--green); }
+  }
+  @media (max-width: 640px) {
+    .opt-g .lede { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+<script>
+  // One file draws both the review page and each framed introduction: a frame has
+  // ?option=&theme= in its address.
+  const query = new URLSearchParams(location.search);
+  // Only a known option is used, because it is written into the page's HTML.
+  const option = ["now", "a", "b", "c", "d", "e", "f", "g"].includes(query.get("option")) ? query.get("option") : null;
+  if (query.get("theme") === "dark") document.documentElement.dataset.theme = "dark";
+
+  // The live text from profile.ts and site.ts, word for word.
+  const chip = '<span class="chip"><span class="dot"></span>Full Stack Developer at Logistics UK</span>';
+  const lede = '<p class="lede">I build business systems with .NET, React and Azure, in small teams, from the database to the pipeline.</p>';
+  const moreText = 'I work across the full stack, from the first requirement to the release. I plan and build with Claude, and each step is agreed in writing before any code. Read about my <a href="#">experience</a>, my <a href="#">projects</a> and how I work with <a href="#">Claude</a>.';
+  const more = '<p class="more">' + moreText + "</p>";
+  const buttons = '<div class="actions"><a class="button primary" href="#">Message me on LinkedIn</a><a class="button" href="#">GitHub</a></div>';
+  const target = '<span class="bull">o<svg viewBox="0 0 300 300" aria-hidden="true"><g><circle class="ring" cx="150" cy="150" r="118" opacity="0.1"/><circle class="ring" cx="150" cy="150" r="88" opacity="0.17"/><circle class="ring" cx="150" cy="150" r="58" opacity="0.28"/><circle class="centre" cx="150" cy="150" r="7"/></g><g class="flight" transform="translate(150 150) rotate(-38) scale(1.9)"><line class="shaft" x1="8" y1="0" x2="66" y2="0"/><path class="point" d="M0 0 L11 -4.2 L9 0 L11 4.2 Z"/><path class="vane" d="M48 -1 L54 -7 L66 -7 L60 -1 Z"/><path class="vane" d="M48 1 L54 7 L66 7 L60 1 Z"/><line class="shaft" x1="66" y1="-2.4" x2="66" y2="2.4"/></g></svg></span>';
+  const name = '<h1 class="name"><span class="first">Oliver</span> <span class="last">B' + target + "urne</span></h1>";
+  const job = '<p class="job">Full Stack Developer at Logistics UK</p>';
+  const after = '<p class="invite">Three things I built. Hover over one, or tap it.</p><div class="card"></div>';
+
+  const bodies = {
+    now: '<header class="hero">' + chip + name + lede + more + buttons + "</header>" + after,
+    a: '<header class="hero">' + chip + name + lede + buttons + more + "</header>" + after,
+    b: '<header class="hero">' + chip + name + lede + more + buttons + "</header>" + after,
+    c: '<header class="hero">' + chip + '<div class="stage">' + name + "</div>" + lede + buttons + "</header>" +
+       '<p class="below">' + moreText + "</p>" + after,
+    d: '<header class="hero">' + job + name + lede + buttons + more + "</header>" + after,
+    e: '<header class="hero">' + name + lede + buttons + more + "</header>" + after,
+    f: '<header class="hero">' + name + lede + buttons + more + "</header>" + after,
+    g: '<header class="hero">' + name + lede + buttons + more + "</header>" + after,
+  };
+
+  if (option) {
+    document.body.innerHTML =
+      '<div class="bar"><nav class="wrap"><span class="brand"><span class="mark">OB</span>Oliver Bourne</span>' +
+      '<span class="links"><span>Experience</span><span>Projects</span><span>Claude</span></span>' +
+      '<a class="button primary" href="#">Message me on LinkedIn</a><span class="burger"></span></nav></div>' +
+      '<main class="wrap opt-' + option + '">' + bodies[option] + "</main>";
+
+    // Put the centre of the target on the centre of the letter o, as d-modern-v3.html does.
+    const bull = document.querySelector(".bull");
+    function centreBull() {
+      const style = getComputedStyle(bull);
+      const size = parseFloat(style.fontSize);
+      const pen = document.createElement("canvas").getContext("2d");
+      pen.font = style.fontWeight + " " + size + "px " + style.fontFamily;
+      const ink = pen.measureText("o");
+      const centreX = (ink.actualBoundingBoxRight - ink.actualBoundingBoxLeft) / 2;
+      const centreAboveBaseline = (ink.actualBoundingBoxAscent - ink.actualBoundingBoxDescent) / 2;
+      const probe = document.createElement("span");
+      probe.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+      bull.appendChild(probe);
+      const baseline = probe.getBoundingClientRect().top - bull.getBoundingClientRect().top;
+      probe.remove();
+      const svg = bull.querySelector("svg");
+      svg.style.left = centreX / size + "em";
+      svg.style.top = (baseline - centreAboveBaseline) / size + "em";
+    }
+    centreBull();
+    document.fonts.ready.then(centreBull);
+    addEventListener("resize", centreBull);
+  } else {
+    const options = [
+      ["f", "F. E, with the arrow flying the same way on phone and desktop",
+        "The same page as E, with no job title. On the phone, the arrow now comes in from above-right, as it does on desktop. There is a little more space between “Oliver” and “Bourne”, and the arrow is a fifth shorter, so its flights stay clear of “Oliver”.",
+        ["Phone: the name is 103 px at 412 px, on two lines, centred.",
+         "Desktop: the same as E.",
+         "Added by the owner on 2027-01-02: above 640 px the name is 15% of the screen width, not 13%, up to its largest size of 10.5rem. So a tablet’s one-line name is not much smaller than a phone’s two-line name.",
+         "Added by the owner on 2027-01-02: below 375 px the buttons have 15 px padding at each side, not 20 px, so they stay side by side."]],
+      ["g", "G. The surname carries the page",
+        "The bolder one. “Oliver” is a smaller line above a very large “Bourne”, and the target sits in the surname, with more room round it. Everything is set to the left. On desktop, the rest of the summary sits beside the first sentence, with a green line on its left, so the page reads in two columns under the name.",
+        ["Phone: “Bourne” is 111 px at 412 px, and fills most of the width.",
+         "Desktop: “Bourne” is 240 px at 1280 px, with the arrow from above-right as now.",
+         "The spec says the name is centred (section 6.5, item 5), so G needs a spec change, as E does for the job title."]],
+      ["d", "D. A and B together, with the job title as plain text",
+        "B’s two-line name, with A’s order: the first sentence, then the buttons, then the rest of the summary. The pill round the job title is gone, and so is its dot. The job title stays as one quiet line of text above the name.",
+        ["Phone: the name is 103 px at 412 px, as in B, with the arrow coming up from below-right.",
+         "Phone and desktop: the buttons follow the first sentence, side by side. The rest of the summary is under them, in smaller text.",
+         "Desktop: the name stays on one line. The rings are a quarter smaller, with more space above and below the name, so they no longer cross the job title or the first sentence."]],
+      ["e", "E. As D, with no job title",
+        "For comparison only: the same page with the job title removed. The spec needs the job title in the introduction (section 6.1.1), so this one needs a spec change, or the job title somewhere else on the page.",
+        []],
+      ["now", "Now: the live home page",
+        "For comparison. At 412 px the name is 54 px tall, and the 200 px of text under it is four times its height. The rings run into the job title and the first sentence, and every gap is about the same, so nothing leads.",
+        []],
+      ["a", "A. One line, larger, with the buttons straight after the first sentence",
+        "The smallest change. The name stays on one line and fills the width of the phone. The first sentence is in full ink, and the two buttons follow it, so the first screen is name, sentence and contact.",
+        ["Phone: the name grows from 54 px to 61 px at 412 px, the most that fits on one line. The rings are 20% smaller, and the gap under the name keeps them clear of the text.",
+         "Phone and desktop: the rest of the summary moves under the buttons, in smaller text with more space above it.",
+         "Desktop: otherwise as now."]],
+      ["b", "B. The name on two lines on a phone",
+        "“Oliver” above “Bourne”, nearly twice as large, so the name and the arrow are clearly the first thing you see. The text keeps its order, with a bigger gap under the name, and the buttons become a tidy full-width pair.",
+        ["Phone: the name is 103 px at 412 px. The target sits on the “o” of Bourne as now, and the arrow comes up from below-right, so it stays clear of “Oliver”. The rings stay clear of the text under the name.",
+         "Phone: the first sentence is in full ink, and the rest is in smaller muted text under it.",
+         "Desktop: no change. The name stays on one line above 640 px."]],
+      ["c", "C. The introduction fills the first screen",
+        "The name is the whole first screen: the job title at the top, the two-line name in the middle with room for the target, and the first sentence and the buttons at the bottom. The rest of the summary follows when you scroll.",
+        ["Phone: as B, a little larger (111 px at 412 px), in the middle of the screen.",
+         "Desktop: the same idea. The name grows from 166 px to 173 px at 1280 px, with the rings 20% smaller, and the rest of the summary is below it.",
+         "The first screen no longer shows the start of the project cards."]],
+    ];
+    document.body.innerHTML =
+      '<div class="review"><header class="wrap"><h1>The start of the home page on a phone</h1>' +
+      "<p>F and G are the newest options, built on E. D and E are the mix of A and B. A, B and C, and the live page, are below them.  Each frame shows the first screen: 412 × 840 px, close to what a Pixel 10 shows in Chrome, and 375 × 667 px, the smallest common phone. The desktop frame is 1280 × 800 px.</p>" +
+      "<p>The text is the live text, word for word. Only the size, the order and the spacing change. The arrow is drawn in place here and does not fly.</p></header>" +
+      options.map(([key, title, text, points]) =>
+        '<section class="option wrap"><h2>' + title + "</h2><p>" + text + "</p>" +
+        (points.length ? "<ul>" + points.map((point) => "<li>" + point + "</li>").join("") + "</ul>" : "") +
+        '<div class="phones">' +
+        '<div><p class="label">412 px, dark</p><iframe title="' + title + ', 412 px, dark" src="?option=' + key + '&theme=dark" width="412" height="840"></iframe></div>' +
+        '<div><p class="label">375 px, light</p><iframe title="' + title + ', 375 px, light" src="?option=' + key + '&theme=light" width="375" height="667"></iframe></div>' +
+        "</div>" +
+        '<p class="label">1280 px, dark</p><div class="desktop"><iframe title="' + title + ', 1280 px, dark" src="?option=' + key + '&theme=dark"></iframe></div></section>'
+      ).join("") + "</div>";
+
+    // Scale the 1280 px frames to fit the page.
+    function fit() {
+      document.querySelectorAll(".desktop").forEach((box) => {
+        const scale = Math.min(1, box.clientWidth / 1280);
+        box.querySelector("iframe").style.transform = "scale(" + scale + ")";
+        box.style.height = 800 * scale + "px";
+      });
+    }
+    addEventListener("resize", fit);
+    fit();
+  }
+</script>
+</body>
+</html>

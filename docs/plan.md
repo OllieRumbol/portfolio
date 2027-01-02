@@ -74,7 +74,7 @@ src/
   components/
     site/                     TopBar, ThemeToggle, Footer, ContactCta, ClosingContact
     drawings/                 JwtChecks, DraughtsCapture, PicktimeBooking, ExpressionTree, VueModal, BullseyeTarget
-    ui/                       Card, Tag, Stat, Chip, Section
+    ui/                       Card, Tag, Stat, Section
   content/                    Typed content: site, profile, experience, projects, skills, education, testimonials, claude
   lib/                        Plain functions: dates and months, timeline layout, skill places, draughts rules check, theme
   hooks/                      usePlayOnView, usePlayOnHover, useReducedMotion, useTheme, useHydrated

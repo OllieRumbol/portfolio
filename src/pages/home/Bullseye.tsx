@@ -5,17 +5,20 @@ import styles from "@/pages/home/Bullseye.module.css";
 
 type BullseyeProps = { name: string };
 
-// The name in three parts around the first "o" of the surname, which is the target. A
-// surname with no "o" gets no target.
+// The first names, and the surname in three parts around its first "o", which is the
+// target. A surname with no "o" gets no target.
 function splitAtTarget(name: string) {
   const surnameStart = name.lastIndexOf(" ") + 1;
-  const target = name.indexOf("o", surnameStart);
-  if (target === -1) return { before: name, letter: "", after: "" };
+  const first = name.slice(0, surnameStart);
+  const surname = name.slice(surnameStart);
+  const target = surname.indexOf("o");
+  if (target === -1) return { first, before: surname, letter: "", after: "" };
 
   return {
-    before: name.slice(0, target),
-    letter: name.slice(target, target + 1),
-    after: name.slice(target + 1),
+    first,
+    before: surname.slice(0, target),
+    letter: surname.slice(target, target + 1),
+    after: surname.slice(target + 1),
   };
 }
 
@@ -29,7 +32,7 @@ function splitAtTarget(name: string) {
 export function Bullseye({ name }: BullseyeProps) {
   const { ref, state } = usePlayOnView<HTMLHeadingElement>();
   const [shot, setShot] = useState(0);
-  const { before, letter, after } = splitAtTarget(name);
+  const { first, before, letter, after } = splitAtTarget(name);
 
   return (
     <h1 ref={ref} className={styles.name}>
@@ -39,18 +42,23 @@ export function Bullseye({ name }: BullseyeProps) {
         aria-hidden="true"
         onMouseEnter={() => setShot((count) => count + 1)}
       >
-        {before}
-        {letter && (
-          <span className={styles.letter}>
-            {letter}
-            <BullseyeTarget
-              className={styles.target}
-              state={state}
-              shot={shot}
-            />
-          </span>
-        )}
-        {after}
+        {first}
+        {/* On a phone the surname has a line of its own. */}
+        <span className={styles.surname}>
+          {before}
+          {letter && (
+            <span className={styles.letter}>
+              {letter}
+              <BullseyeTarget
+                className={styles.target}
+                arrowClassName={styles.arrow}
+                state={state}
+                shot={shot}
+              />
+            </span>
+          )}
+          {after}
+        </span>
       </span>
     </h1>
   );

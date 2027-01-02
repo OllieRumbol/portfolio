@@ -122,7 +122,7 @@ The site SHALL have these sections. The order and the split into pages are desig
 
 | Section | Content | Source |
 | --- | --- | --- |
-| Introduction | Name, job title, short summary, links to GitHub and LinkedIn | Rewritten. See 6.1.2 and the notes below this table. |
+| Introduction | Name, short summary, links to GitHub and LinkedIn | Rewritten. See 6.1.2 and the notes below this table. |
 | Experience | Logistics UK, PageSuite, AXA PPP | Existing text, reviewed. Logistics UK is new. See 6.1.3. |
 | Skills | Current skills, grouped | Reviewed. See 6.1.4. |
 | Education | University of Kent, John Wallis Academy | Existing text, reviewed. |
@@ -136,6 +136,7 @@ The Introduction:
 * In its place is a short summary of three or four sentences. It says what the owner does and how he works: full stack, .NET and React, small teams, project delivery, and his use of Claude. It leads the reader to Experience, Projects and Claude.
 * The paragraph under the owner's name is rewritten. It no longer says ".NET Developer", and it matches the job title "Full Stack Developer".
 * The summary states no opinion about one technology against another, because such text dates quickly.
+* The Introduction does not show the job title. The owner chose this on 2027-01-02. The job title stays in the footer of every page and on the Experience page.
 
 The site SHALL NOT have an Articles section. Its files, data and route are deleted.
 
@@ -363,7 +364,7 @@ The exact content of each row is checked against the setup at the design step.
 
 | Input | Expected result | Notes |
 | --- | --- | --- |
-| A recruiter opens the site on a phone | Name, job title, summary and the links to GitHub and LinkedIn are visible without sideways scrolling | |
+| A recruiter opens the site on a phone | Name, summary and the links to GitHub and LinkedIn are visible without sideways scrolling | |
 | A reader opens `/#/cv` from an old link | They see a page with working navigation, not a blank page and not the old CV | |
 | A reader opens the Claude section and reads only the top | They see one diagram and a summary of fewer than 100 words | |
 | A reader opens `/#/articles` from an old link | They see a page with working navigation, not a blank page | |
@@ -384,7 +385,7 @@ The exact content of each row is checked against the setup at the design step.
 5. **Visual direction.** On 2026-11-11 the owner compared four rendered mock-ups of the home page and chose direction D. On 2026-11-12 he approved its third version. The reference is `docs/design/mockups/d-modern-v3.html`.
    * Every page follows its look: one typeface, rounded cards, generous space, and green as the only accent.
    * Each featured project has a small drawing that reacts to the reader. The reaction comes from what the project does, and it is drawn and animated with care. It is not decoration.
-   * The title of the home page is the owner's name, very large and centred. The "o" in Bourne is the centre of a target, and an arrow lands in it when the page loads. The owner chose this on 2026-11-12 from three rendered options, in `docs/design/mockups/hero-options.html`. Because the title uses the arrow, the Picktime Automation card shows the booking itself, not an arrow.
+   * The title of the home page is the owner's name, very large and centred. The "o" in Bourne is the centre of a target, and an arrow lands in it when the page loads. The owner chose this on 2026-11-12 from three rendered options, in `docs/design/mockups/hero-options.html`. On a phone, "Oliver" and "Bourne" are on two lines, and the arrow comes in from above-right, as on desktop. Under the name are the first sentence of the summary, then the buttons, then the rest of the summary. The owner chose this on 2027-01-02, option F in `docs/design/mockups/hero-phone-options.html`. Because the title uses the arrow, the Picktime Automation card shows the booking itself, not an arrow.
    * Elements in a row line up: the same top, the same height, and titles on one line.
    * The home page does not use the layout of the JWT Validator site: a headline on the left with a card on the right.
    * The owner approved two more page designs on 2026-11-18, in the same style: the Projects page, `docs/design/mockups/projects-v3.html`, and the Claude page, `docs/design/mockups/claude.html`. The owner approved the Experience page design on 2026-11-18, `docs/design/mockups/experience.html`. The four pages link to each other, and together they are the approved design for the whole site. The owner approved the not-found page design on 2026-11-18, `docs/design/mockups/not-found.html`: the 0 in 404 is the target from the home page title, and the arrow lands in the outer ring, not the centre.
