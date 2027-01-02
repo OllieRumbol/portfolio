@@ -166,6 +166,9 @@
     .opt-f .lede { font-size: 1.2rem; max-width: 26ch; }
     .opt-f .more { max-width: 36ch; }
   }
+  @media (max-width: 374px) {
+    .opt-f .actions .button { padding: 0 15px; }
+  }
 
   /* ---- Option G: the surname carries the page, set to the left ---- */
   .opt-g .hero { text-align: left; padding-top: clamp(40px, 7vw, 96px); }
@@ -257,7 +260,8 @@
         "The same page as E, with no job title. On the phone, the arrow now comes in from above-right, as it does on desktop. There is a little more space between “Oliver” and “Bourne”, and the arrow is a fifth shorter, so its flights stay clear of “Oliver”.",
         ["Phone: the name is 103 px at 412 px, on two lines, centred.",
          "Desktop: the same as E.",
-         "Added by the owner on 2027-01-02: above 640 px the name is 15% of the screen width, not 13%, up to its largest size of 10.5rem. So a tablet’s one-line name is not much smaller than a phone’s two-line name."]],
+         "Added by the owner on 2027-01-02: above 640 px the name is 15% of the screen width, not 13%, up to its largest size of 10.5rem. So a tablet’s one-line name is not much smaller than a phone’s two-line name.",
+         "Added by the owner on 2027-01-02: below 375 px the buttons have 15 px padding at each side, not 20 px, so they stay side by side."]],
       ["g", "G. The surname carries the page",
         "The bolder one. “Oliver” is a smaller line above a very large “Bourne”, and the target sits in the surname, with more room round it. Everything is set to the left. On desktop, the rest of the summary sits beside the first sentence, with a green line on its left, so the page reads in two columns under the name.",
         ["Phone: “Bourne” is 111 px at 412 px, and fills most of the width.",

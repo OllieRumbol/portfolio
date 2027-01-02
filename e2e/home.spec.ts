@@ -274,6 +274,46 @@ test.describe("on a phone at 375 px (spec section 6.2)", () => {
   });
 });
 
+// The owner, 2027-01-02: on the narrowest phones the two contact buttons stay side by side,
+// as at every other width, with their text inside them. The footer lists its links apart.
+for (const address of ["", "projects/", "claude/"]) {
+  for (const width of [360, 374]) {
+    test(`at ${width} px on "/${address}", each pair of contact buttons is on one line`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(address);
+
+      const pairs = await page.evaluate((label) => {
+        const primaries = [...document.querySelectorAll("main a")].filter(
+          (link) => link.textContent.trim() === label,
+        );
+        return primaries.map((primary) => {
+          const buttons = [...primary.parentElement!.children];
+          return {
+            count: buttons.length,
+            tops: buttons.map((button) => button.getBoundingClientRect().top),
+            rightEdge: Math.max(
+              ...buttons.map((button) => button.getBoundingClientRect().right),
+            ),
+            textFits: buttons.every(
+              (button) => button.scrollWidth <= button.clientWidth,
+            ),
+          };
+        });
+      }, contactLabel);
+
+      expect(pairs.length).toBeGreaterThan(0);
+      for (const pair of pairs) {
+        expect(pair.count).toBe(2);
+        expect(Math.abs(pair.tops[0] - pair.tops[1])).toBeLessThan(1);
+        expect(pair.rightEdge).toBeLessThanOrEqual(width);
+        expect(pair.textFits).toBe(true);
+      }
+    });
+  }
+}
+
 test.describe("the career strip", () => {
   test.use({ viewport: { width: 1280, height: 900 } });
 
